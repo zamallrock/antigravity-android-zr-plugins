@@ -1,0 +1,17 @@
+{
+  "name": "zr-remotion",
+  "displayName": "ZR Remotion",
+  "version": "4.0.550-zr",
+  "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+    "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+    "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+  ],
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://www.remotion.dev",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins"
+}

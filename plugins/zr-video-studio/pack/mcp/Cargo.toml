@@ -1,0 +1,17 @@
+[package]
+name = "zr-video-mcp"
+version = "3.0.3"
+edition = "2021"
+authors = ["zamallrock <zamallrock@users.noreply.github.com>"]
+description = "Native Android ARM64 Rust MCP Server & CLI for ZR Video Studio 3D (Blender 5.0 Cycles + GPU MediaCodec + Rust Audio/SFX DSP)"
+
+[[bin]]
+name = "zr-video-mcp"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

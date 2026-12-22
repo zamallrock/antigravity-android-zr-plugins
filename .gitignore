@@ -1,0 +1,12 @@
+# Exclude temporary build artifacts, local catalog, and unpacked raw binaries outside .zip archives
+*.tmp
+*.log
+*.pyc
+__pycache__/
+.DS_Store
+catalog_local.json
+plugins/*/pack/mcp/bin/*-mcp
+plugins/*/pack/mcp/bin/craft-zr-plus
+plugins/*/pack/mcp/bin/github-mcp-server
+plugins/*/pack/mcp/bin/craft-anything-cli
+plugins/*/pack/mcp/bin/ghidra-arm64/

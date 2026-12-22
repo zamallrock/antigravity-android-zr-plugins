@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "zr-video-studio": {
+      "command": "/system/bin/sh",
+      "args": [
+        "-c",
+        "H=\"${HOME:-/data/user/0/com.agy.zr/files}\"; for d in \"$H/.gemini/config/plugins/zr-video-studio\" \"$H/.gemini/config/plugins\"/*; do [ -f \"$d/mcp/bin/zr-video-mcp\" ] && exec /system/bin/sh \"$d/mcp/bin/start-mcp.sh\" \"$@\"; done; exit 1",
+        "start-mcp.sh"
+      ]
+    }
+  }
+}

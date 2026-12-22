@@ -1,0 +1,167 @@
+#!/system/bin/sh
+# github-mcp-setup - 1-command Android ARM64 Git + GitHub OAuth & MCP configurator (v2.1.1-android)
+set -eu
+
+SELF_REAL="$0"
+if command -v readlink >/dev/null 2>&1; then
+    RESOLVED="$(readlink -f "$0" 2>/dev/null || true)"
+    [ -n "$RESOLVED" ] && SELF_REAL="$RESOLVED"
+fi
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$SELF_REAL")" && pwd)"
+case "$SCRIPT_DIR" in
+    */.gemini/*) HOME="${SCRIPT_DIR%%/.gemini/*}" ;;
+    *) HOME="${HOME:-/data/user/0/com.agy.zr/files}" ;;
+esac
+PREFIX="${PREFIX:-$HOME/usr}"
+export HOME PREFIX
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+mkdir -p "$TMPDIR" "$HOME/.config/github-mcp" 2>/dev/null || true
+chmod 0700 "$HOME/.config/github-mcp" 2>/dev/null || true
+
+export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+PRELOAD_LIST=""
+[ -f "$PREFIX/lib/libagy-go-dns.so" ] && PRELOAD_LIST="$PREFIX/lib/libagy-go-dns.so"
+[ -f "$PREFIX/lib/libtermux-exec.so" ] && PRELOAD_LIST="${PRELOAD_LIST:+$PRELOAD_LIST:}$PREFIX/lib/libtermux-exec.so"
+[ -n "$PRELOAD_LIST" ] && export LD_PRELOAD="$PRELOAD_LIST"
+[ -f "$PREFIX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem" && export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+[ -f "$PREFIX/etc/tls/openssl.cnf" ] && export OPENSSL_CONF="$PREFIX/etc/tls/openssl.cnf"
+export GODEBUG="netdns=cgo"
+export GIT_CONFIG_NOSYSTEM=1
+export GIT_EXEC_PATH="$PREFIX/libexec/git-core"
+export GIT_TEMPLATE_DIR="$PREFIX/share/git-core/templates"
+export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
+
+MODE="oauth"
+CUSTOM_TOKEN=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --status|status) MODE="status"; shift ;;
+        --token=*) MODE="token"; CUSTOM_TOKEN="${1#*=}"; shift ;;
+        --token) MODE="token"; CUSTOM_TOKEN="${2:-}"; shift 2 2>/dev/null || shift ;;
+        *) shift ;;
+    esac
+done
+
+echo "============================================================"
+echo " GitHub Native ARM64 (v2.1.1-android)  -  Setup & OAuth Bridge"
+echo "============================================================"
+
+echo "[1/3] Checking native ARM64 git & gh CLI..."
+NEED_PKG=""
+[ -x "$PREFIX/bin/git" ] || NEED_PKG="$NEED_PKG git"
+[ -x "$PREFIX/bin/gh" ] || NEED_PKG="$NEED_PKG gh"
+if [ -n "$NEED_PKG" ]; then
+    echo "  -> Installing via pkg:$NEED_PKG"
+    pkg update
+    if grep -q "apt install" "$PREFIX/bin/pkg" 2>/dev/null; then
+        # shellcheck disable=SC2086
+        pkg install -y $NEED_PKG
+    else
+        # shellcheck disable=SC2086
+        pkg install $NEED_PKG
+    fi
+    if command -v agy-fix-paths >/dev/null 2>&1; then
+        agy-fix-paths "$PREFIX/bin" "$PREFIX/libexec/git-core" >/dev/null 2>&1 || true
+    fi
+fi
+
+# Configure Bionic-safe Git defaults (fixes remote-https, TLS CA, and /bin/sh credential helper issues)
+git config --global http.sslCAInfo "$PREFIX/etc/tls/cert.pem" 2>/dev/null || true
+git config --global init.templateDir "$PREFIX/share/git-core/templates" 2>/dev/null || true
+git config --global --unset-all credential.helper 2>/dev/null || true
+
+for rc in "$HOME/.bashrc" "$HOME/.profile"; do
+    if [ -f "$rc" ] && ! grep -q "GIT_EXEC_PATH=" "$rc" 2>/dev/null; then
+        cat >> "$rc" <<'RCEOF'
+export GODEBUG="netdns=cgo"
+export GIT_CONFIG_NOSYSTEM=1
+export GIT_EXEC_PATH="$PREFIX/libexec/git-core"
+export GIT_TEMPLATE_DIR="$PREFIX/share/git-core/templates"
+RCEOF
+    fi
+done
+
+sync_credentials() {
+    tok="$1"
+    login_user="${2:-oauth2}"
+    case "$tok$login_user" in
+        *[[:space:]]*)
+            echo "Error: token/login must not contain whitespace" >&2
+            return 1
+            ;;
+    esac
+    umask 077
+    printf '%s\n' "$tok" > "$HOME/.config/github-mcp/token"
+    chmod 0600 "$HOME/.config/github-mcp/token"
+    # Update ~/.netrc (block-aware for multi-line entries) for native libcurl HTTPS git push/clone
+    if [ -f "$HOME/.netrc" ]; then
+        awk '
+            /^[[:space:]]*machine[[:space:]]+/ {
+                skip = ($2 == "github.com" || $2 == "api.github.com")
+            }
+            !skip { print }
+        ' "$HOME/.netrc" > "$HOME/.netrc.tmp" 2>/dev/null || true
+        mv -f "$HOME/.netrc.tmp" "$HOME/.netrc"
+    fi
+    printf 'machine github.com login %s password %s\nmachine api.github.com login %s password %s\n' \
+        "$login_user" "$tok" "$login_user" "$tok" >> "$HOME/.netrc"
+    chmod 0600 "$HOME/.netrc"
+}
+
+if [ "$MODE" = "token" ]; then
+    if [ -z "$CUSTOM_TOKEN" ]; then
+        echo "Usage: github-mcp-setup --token <GITHUB_PAT>" >&2
+        exit 1
+    fi
+    echo "[2/3] Verifying provided token against api.github.com..."
+    USER_LOGIN="$(printf 'header = "Authorization: Bearer %s"\n' "$CUSTOM_TOKEN" | curl -fsSL -K - https://api.github.com/user | sed -n -E 's/.*"login"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' | head -n 1)"
+    if [ -z "$USER_LOGIN" ]; then
+        echo "Error: Token validation failed against https://api.github.com/user" >&2
+        exit 1
+    fi
+    sync_credentials "$CUSTOM_TOKEN" "$USER_LOGIN"
+    echo "[3/3] Authenticated as @$USER_LOGIN! Token synced to GitHub MCP & Bionic Git (.netrc)."
+    exit 0
+fi
+
+# Check if already logged in via gh, saved token, or ~/.netrc
+EXISTING_TOK="$(gh auth token 2>/dev/null || true)"
+if [ -z "$EXISTING_TOK" ] && [ -s "$HOME/.config/github-mcp/token" ]; then
+    EXISTING_TOK="$(tr -d '\r\n ' < "$HOME/.config/github-mcp/token")"
+fi
+if [ -z "$EXISTING_TOK" ] && [ -s "$HOME/.netrc" ]; then
+    EXISTING_TOK="$(sed -n -E 's/.*machine[[:space:]]+github\.com[[:space:]]+login[[:space:]]+[^[:space:]]+[[:space:]]+password[[:space:]]+([^[:space:]]+).*/\1/p' "$HOME/.netrc" | head -n 1 || true)"
+fi
+
+if [ "$MODE" = "status" ]; then
+    if [ -n "$EXISTING_TOK" ]; then
+        USER_LOGIN="$(printf 'header = "Authorization: Bearer %s"\n' "$EXISTING_TOK" | curl -fsSL -K - https://api.github.com/user 2>/dev/null | sed -n -E 's/.*"login"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' | head -n 1 || true)"
+        echo "Status: READY (authenticated as @${USER_LOGIN:-unknown})"
+        exit 0
+    fi
+    echo "Status: NOT_AUTHENTICATED (run 'github-mcp-setup' to sign in)"
+    exit 1
+fi
+
+if [ -z "$EXISTING_TOK" ]; then
+    echo "[2/3] Starting GitHub OAuth Device Flow in your Android browser..."
+    if [ -x "$HOME/runtime/bin/xdg-open" ]; then
+        export BROWSER="$HOME/runtime/bin/xdg-open"
+    elif [ -x "$PREFIX/bin/xdg-open" ]; then
+        export BROWSER="$PREFIX/bin/xdg-open"
+    else
+        export BROWSER="xdg-open"
+    fi
+    printf '\n' | gh auth login --hostname github.com --git-protocol https --web --insecure-storage
+    EXISTING_TOK="$(gh auth token)"
+else
+    echo "[2/3] Existing GitHub session detected!"
+fi
+
+USER_LOGIN="$(gh api user --jq '.login' 2>/dev/null || echo 'oauth2')"
+sync_credentials "$EXISTING_TOK" "$USER_LOGIN"
+git config --global user.name "$USER_LOGIN" 2>/dev/null || true
+git config --global user.email "${USER_LOGIN}@users.noreply.github.com" 2>/dev/null || true
+
+echo "[3/3] Ready! Authenticated as @$USER_LOGIN."
+echo "      All 91 native ARM64 GitHub MCP tools + 'git push' / 'gh' are configured!"

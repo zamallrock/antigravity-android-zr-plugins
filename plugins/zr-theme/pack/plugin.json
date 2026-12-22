@@ -1,0 +1,13 @@
+{
+  "name": "zr-theme",
+  "displayName": "ZR Theme",
+  "version": "1.0.13-zr",
+  "description": "Three dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with WCAG AA body, syntax, and button-fill contrast, transparent RGBA Home artwork, and reactive dual-monitor Chat robot driven by pure-std Rust hooks.",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
+  "repository": "https://github.com/zamallrock/antigravity-zr-theme"
+}

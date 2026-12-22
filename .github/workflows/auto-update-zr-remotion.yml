@@ -1,0 +1,536 @@
+name: Auto-Update ZR Remotion
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force_version:
+        description: "Optional Remotion npm version override (e.g. 4.0.550; leave empty to auto-detect latest from npm)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Run full npm compatibility check, Android NDK build, E2E MCP safety gate, and zip verification without committing or pushing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update-zr-remotion
+  cancel-in-progress: false
+
+jobs:
+  update-zr-remotion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Detect latest upstream Remotion npm release
+        id: detect
+        env:
+          FORCE_VERSION: ${{ github.event.inputs.force_version }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, urllib.request
+
+          pj = json.load(open("plugins/zr-remotion/pack/plugin.json", encoding="utf-8"))
+          current_ver = pj["version"].strip()
+          current_core = current_ver.split("-", 1)[0]
+
+          forced = os.environ.get("FORCE_VERSION", "").strip().lstrip("vV")
+          if forced:
+              if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", forced):
+                  raise SystemExit(f"Invalid force_version format: {forced!r} (expected X.Y.Z)")
+              ver = forced
+          else:
+              req = urllib.request.Request(
+                  "https://registry.npmjs.org/remotion/latest",
+                  headers={"User-Agent": "antigravity-android-zr-plugins-updater"},
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              ver = str(data["version"]).strip()
+              if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+                  raise SystemExit(f"Unexpected upstream Remotion npm version: {ver!r}")
+
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+          needs_update = dry_run or bool(forced) or (ver != current_core)
+
+          print(f"current_ver={current_ver}")
+          print(f"current_core={current_core}")
+          print(f"upstream_ver={ver}")
+          print(f"target_plugin_ver={ver}-zr")
+          print(f"needs_update={'true' if needs_update else 'false'}")
+          print(f"dry_run={'true' if dry_run else 'false'}")
+          PY
+
+      - name: Skip if already up to date
+        if: steps.detect.outputs.needs_update == 'false'
+        run: |
+          echo "ZR Remotion is already up to date (${{ steps.detect.outputs.current_ver }} == npm remotion@${{ steps.detect.outputs.upstream_ver }})."
+
+      - name: Verify upstream npm packages, ARM64 musl compositor, and Android patch compatibility (fail-closed)
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          python3 - <<'PY'
+          import io, json, os, re, sys, tarfile, urllib.parse, urllib.request
+
+          ver = os.environ["UPSTREAM_VER"]
+          required_pkgs = [
+              "remotion",
+              "@remotion/bundler",
+              "@remotion/captions",
+              "@remotion/cli",
+              "@remotion/noise",
+              "@remotion/paths",
+              "@remotion/player",
+              "@remotion/renderer",
+              "@remotion/shapes",
+              "@remotion/transitions",
+              "@remotion/compositor-linux-arm64-musl",
+              "@remotion/studio",
+          ]
+          failures = []
+          tarballs = {}
+
+          def fetch_bytes(url, timeout=60):
+              req = urllib.request.Request(url, headers={"User-Agent": "antigravity-android-zr-plugins-updater"})
+              with urllib.request.urlopen(req, timeout=timeout) as resp:
+                  return resp.read()
+
+          for pkg in required_pkgs:
+              enc = urllib.parse.quote(pkg, safe="@/")
+              url = f"https://registry.npmjs.org/{enc}/{ver}"
+              try:
+                  meta = json.loads(fetch_bytes(url, timeout=30).decode("utf-8"))
+                  if meta.get("version") != ver:
+                      failures.append(f"{pkg}: version mismatch (got {meta.get('version')!r}, expected {ver!r})")
+                  tb = meta.get("dist", {}).get("tarball", "")
+                  if not tb:
+                      failures.append(f"{pkg}@{ver}: missing dist.tarball URL")
+                  else:
+                      tarballs[pkg] = tb
+              except Exception as exc:
+                  failures.append(f"{pkg}@{ver}: npm lookup failed ({exc})")
+
+          def inspect_tar(pkg, wanted_files):
+              raw = fetch_bytes(tarballs[pkg], timeout=90)
+              found = {}
+              with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tf:
+                  names = {m.name for m in tf.getmembers()}
+                  for wf in wanted_files:
+                      if wf in names:
+                          f = tf.extractfile(wf)
+                          if f is not None:
+                              found[wf] = f.read()
+              return names, found
+
+          # 1. Compositor ARM64 musl binaries
+          comp_pkg = "@remotion/compositor-linux-arm64-musl"
+          if comp_pkg in tarballs:
+              try:
+                  names, _ = inspect_tar(comp_pkg, [])
+                  for req_bin in ("package/remotion", "package/ffmpeg", "package/ffprobe"):
+                      if req_bin not in names:
+                          failures.append(f"{comp_pkg}@{ver}: missing required binary {req_bin}")
+                  print(f"Compositor {comp_pkg}@{ver}: checked ({len(names)} entries)")
+              except Exception as exc:
+                  failures.append(f"{comp_pkg}@{ver}: tarball check failed ({exc})")
+
+          # 2. Android Chromium patch regex compatibility in @remotion/renderer
+          rend_pkg = "@remotion/renderer"
+          if rend_pkg in tarballs:
+              try:
+                  _, files = inspect_tar(rend_pkg, [
+                      "package/dist/browser/Browser.js",
+                      "package/dist/browser/DOMWorld.js",
+                      "package/dist/esm/index.mjs",
+                  ])
+                  p1_re = re.compile(r"browserContextId:\s*undefined,?\s*\}\);")
+                  p2_re = "requestAnimationFrame(onRaf);"
+                  p1_hits = [k for k, v in files.items() if p1_re.search(v.decode("utf-8", "replace"))]
+                  p2_hits = [k for k, v in files.items() if p2_re in v.decode("utf-8", "replace")]
+                  if not p1_hits:
+                      failures.append(f"{rend_pkg}@{ver}: Android patch #1 (browserContextId Target.activateTarget) did not match")
+                  if not p2_hits:
+                      failures.append(f"{rend_pkg}@{ver}: Android patch #2 (DOMWorld requestAnimationFrame(onRaf)) did not match")
+                  print(f"Renderer patches: p1={p1_hits}, p2={p2_hits}")
+              except Exception as exc:
+                  failures.append(f"{rend_pkg}@{ver}: tarball check failed ({exc})")
+
+          # 3. Android studio renderEntry patch compatibility in @remotion/studio
+          studio_pkg = "@remotion/studio"
+          if studio_pkg in tarballs:
+              try:
+                  _, files = inspect_tar(studio_pkg, [
+                      "package/dist/esm/renderEntry.mjs",
+                      "package/dist/renderEntry.js",
+                  ])
+                  p3_a = re.compile(r"requestAnimationFrame\(\(\)\s*=>\s*\{\s*globalContinueRender\(delay\);\s*\}\);")
+                  p3_b = re.compile(r"requestAnimationFrame\(\(\)\s*=>\s*\{\s*\(0,\s*remotion_1\.continueRender\)\(delay\);\s*\}\);")
+                  p3_hits = [
+                      k for k, v in files.items()
+                      if p3_a.search(v.decode("utf-8", "replace")) or p3_b.search(v.decode("utf-8", "replace"))
+                  ]
+                  if not p3_hits:
+                      failures.append(f"{studio_pkg}@{ver}: Android patch #3 (renderEntry rAF 20ms fallback) did not match")
+                  print(f"Studio patch: p3={p3_hits}")
+              except Exception as exc:
+                  failures.append(f"{studio_pkg}@{ver}: tarball check failed ({exc})")
+
+          if failures:
+              report = "\n".join(f"- {f}" for f in failures)
+              open(os.path.join(os.environ["RUNNER_TEMP"], "gate_failure.txt"), "w", encoding="utf-8").write(report)
+              print("UPSTREAM COMPATIBILITY GATE FAILED:\n" + report, file=sys.stderr)
+              sys.exit(1)
+
+          print(f"UPSTREAM COMPATIBILITY GATE PASS: all {len(required_pkgs)} npm packages, ARM64 musl compositor, and 3 Android patches verified for {ver}!")
+          PY
+
+      - name: Configure Rust toolchain and Android NDK (aarch64-linux-android)
+        if: steps.detect.outputs.needs_update == 'true'
+        run: |
+          set -euo pipefail
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-linux-android
+
+          NDK_DIR=""
+          for cand in "${ANDROID_NDK_LATEST_HOME:-}" "${ANDROID_NDK_HOME:-}" /usr/local/lib/android/sdk/ndk/*; do
+            if [ -n "$cand" ] && [ -d "$cand/toolchains/llvm/prebuilt/linux-x86_64/bin" ]; then
+              NDK_DIR="$cand"
+            fi
+          done
+          test -n "$NDK_DIR" || { echo "Android NDK not found on runner" >&2; exit 1; }
+          NDK_BIN="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          CLANG="$NDK_BIN/aarch64-linux-android24-clang"
+          AR="$NDK_BIN/llvm-ar"
+          STRIP="$NDK_BIN/llvm-strip"
+          for tool in "$CLANG" "$AR" "$STRIP"; do
+            test -x "$tool" || { echo "Missing NDK tool: $tool" >&2; exit 1; }
+          done
+          echo "Using Android NDK: $NDK_DIR"
+          {
+            echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CLANG"
+            echo "CC_aarch64_linux_android=$CLANG"
+            echo "AR_aarch64_linux_android=$AR"
+            echo "NDK_STRIP=$STRIP"
+          } >> "$GITHUB_ENV"
+
+      - name: Bump zr-remotion-mcp version and build ARM64 + host binaries
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re
+          new = os.environ["UPSTREAM_VER"]
+          cargo_p = "plugins/zr-remotion/pack/mcp/Cargo.toml"
+          ctxt = open(cargo_p, encoding="utf-8").read()
+          ctxt = re.sub(r'(?m)^version\s*=\s*"[^"]+"', f'version = "{new}"', ctxt, count=1)
+          open(cargo_p, "w", encoding="utf-8").write(ctxt)
+
+          main_p = "plugins/zr-remotion/pack/mcp/src/main.rs"
+          mtxt = open(main_p, encoding="utf-8").read()
+          mtxt = re.sub(r'(?m)^const SERVER_VERSION: &str = "[^"]+";', f'const SERVER_VERSION: &str = "{new}";', mtxt, count=1)
+          mtxt = re.sub(r"\(zr-remotion v[0-9.]+\)", f"(zr-remotion v{new})", mtxt)
+          open(main_p, "w", encoding="utf-8").write(mtxt)
+          PY
+
+          RUST_DIR="$GITHUB_WORKSPACE/plugins/zr-remotion/pack/mcp"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/zr-remotion-target"
+          cd "$RUST_DIR"
+
+          CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${GITHUB_WORKSPACE}=." \
+          cargo build --release --target aarch64-linux-android
+          ARM_BIN="$CARGO_TARGET_DIR/aarch64-linux-android/release/zr-remotion-mcp"
+          "$NDK_STRIP" "$ARM_BIN" || true
+          chmod 755 "$ARM_BIN"
+          cp -f "$ARM_BIN" "$RUNNER_TEMP/zr-remotion-mcp.arm64"
+
+          readelf -h "$RUNNER_TEMP/zr-remotion-mcp.arm64" | grep -q "Machine:.*AArch64" || { echo "Not AArch64" >&2; exit 1; }
+          readelf -h "$RUNNER_TEMP/zr-remotion-mcp.arm64" | grep -q "Type:.*DYN" || { echo "Not PIE (DYN)" >&2; exit 1; }
+          NEEDED="$(readelf -d "$RUNNER_TEMP/zr-remotion-mcp.arm64" | awk '/NEEDED/ {print $5}' | tr -d '[]')"
+          echo "NEEDED: $NEEDED"
+          if echo "$NEEDED" | grep -qE 'libc\.so\.6|ld-linux|libstdc\+\+'; then
+            echo "Forbidden non-Bionic dynamic library detected!" >&2
+            exit 1
+          fi
+
+          cargo build --release
+          cp -f "$CARGO_TARGET_DIR/release/zr-remotion-mcp" "$RUNNER_TEMP/zr-remotion-mcp.host"
+          chmod 755 "$RUNNER_TEMP/zr-remotion-mcp.host"
+
+      - name: Live E2E MCP Safety Gate (x86_64 binary)
+        id: e2e
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          python3 - "$RUNNER_TEMP/zr-remotion-mcp.host" <<'PY'
+          import json, os, subprocess, sys
+
+          bin_path = sys.argv[1]
+          ver = os.environ["UPSTREAM_VER"]
+          failures = []
+
+          proc = subprocess.Popen(
+              [bin_path],
+              stdin=subprocess.PIPE,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.PIPE,
+              text=True,
+          )
+          try:
+              def send(obj):
+                  proc.stdin.write(json.dumps(obj) + "\n")
+                  proc.stdin.flush()
+
+              def recv_id(tid):
+                  while True:
+                      line = proc.stdout.readline()
+                      if not line:
+                          raise RuntimeError(f"EOF waiting for id={tid}")
+                      line = line.strip()
+                      if not line.startswith("{"):
+                          continue
+                      m = json.loads(line)
+                      if m.get("id") == tid:
+                          return m
+
+              send({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ci-gate", "version": "1"}}})
+              init = recv_id(1)
+              send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+              send({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+              tl = recv_id(2)
+              send({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "remotion_status", "arguments": {}}})
+              st = recv_id(3)
+              proc.stdin.close()
+              proc.wait(timeout=15)
+
+              info = init.get("result", {}).get("serverInfo", {})
+              if info.get("name") != "zr-remotion" or info.get("version") != ver:
+                  failures.append(f"Unexpected serverInfo: {info}")
+              tools = tl.get("result", {}).get("tools", [])
+              names = [t["name"] for t in tools if isinstance(t, dict) and "name" in t]
+              if len(names) != 10 or len(set(names)) != 10:
+                  failures.append(f"Expected 10 unique tools, got {len(names)}: {names}")
+              over = sorted(n for n in names if len(n) > 40)
+              if over:
+                  failures.append(f"Tool name(s) > 40 chars: {over}")
+              if "error" in st or st.get("result", {}).get("isError"):
+                  failures.append(f"remotion_status errored: {st}")
+          except Exception as exc:
+              try:
+                  proc.kill()
+              except Exception:
+                  pass
+              failures.append(f"MCP E2E exception: {exc}")
+
+          if failures:
+              report = "\n".join(f"- {f}" for f in failures)
+              open(os.path.join(os.environ["RUNNER_TEMP"], "gate_failure.txt"), "w", encoding="utf-8").write(report)
+              print("SAFETY GATE FAILED:\n" + report, file=sys.stderr)
+              sys.exit(1)
+
+          print(f"E2E SAFETY GATE PASS: server=zr-remotion v{ver}, 10 unique tools (<= 40 chars), remotion_status OK")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("total_tools=10\n")
+          PY
+
+      - name: Open review issue on safety gate failure (non-dry-run only)
+        if: failure() && steps.detect.outputs.needs_update == 'true' && steps.detect.outputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          if [ -f "$RUNNER_TEMP/gate_failure.txt" ]; then
+            TITLE="[Auto-Update] ZR Remotion v${UPSTREAM_VER} needs manual review"
+            EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')"
+            BODY=$(printf "Automated update to upstream **remotion@%s** stopped at the fail-closed compatibility/safety gate so \`main\` was not modified.\n\n### Findings\n%s\n\nWorkflow run: %s/%s/actions/runs/%s\n" \
+              "$UPSTREAM_VER" "$(cat "$RUNNER_TEMP/gate_failure.txt")" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "$BODY"
+            else
+              gh issue create --title "$TITLE" --body "$BODY"
+            fi
+          fi
+
+      - name: Sync metadata, zr-remotion-setup, catalog.json, README, and repack plugins/zr-remotion/zr-remotion.zip
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          CURRENT_CORE: ${{ steps.detect.outputs.current_core }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+        run: |
+          set -euo pipefail
+          PACK_DIR="plugins/zr-remotion/pack"
+          cp -f "$RUNNER_TEMP/zr-remotion-mcp.arm64" "$PACK_DIR/mcp/bin/zr-remotion-mcp"
+          chmod 755 "$PACK_DIR/mcp/bin/zr-remotion-mcp"
+
+          python3 - <<'PY'
+          import datetime, json, os, re, zipfile
+
+          cur_core = os.environ["CURRENT_CORE"]
+          new_core = os.environ["UPSTREAM_VER"]
+          new_ver = os.environ["TARGET_VER"]
+          pack_dir = "plugins/zr-remotion/pack"
+          zip_path = "plugins/zr-remotion/zr-remotion.zip"
+
+          # 1. Update plugin.json
+          pj_path = os.path.join(pack_dir, "plugin.json")
+          pj = json.load(open(pj_path, encoding="utf-8"))
+          pj["version"] = new_ver
+          with open(pj_path, "w", encoding="utf-8") as f:
+              json.dump(pj, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          # 2. Update pinned Remotion version across pack files
+          def patch_text(path):
+              txt = open(path, encoding="utf-8").read()
+              txt = txt.replace(f"{cur_core}-zr", new_ver)
+              txt = txt.replace(f"v{cur_core}", f"v{new_core}")
+              txt = txt.replace(f'"{cur_core}"', f'"{new_core}"')
+              txt = txt.replace(f"setup v{cur_core}", f"setup v{new_core}")
+              open(path, "w", encoding="utf-8").write(txt)
+
+          for rel in [
+              "README.md",
+              "install-plugin.sh",
+              "mcp/bin/zr-remotion-setup",
+              "mcp/runtime/engine-driver.mjs",
+              "skills/zr-remotion/SKILL.md",
+          ]:
+              patch_text(os.path.join(pack_dir, rel))
+
+          # 3. Update root README.md ZR Remotion row
+          root_readme = open("README.md", encoding="utf-8").read()
+          root_readme, n_row = re.subn(
+              r"(\*\*ZR Remotion\*\* \(`zr-remotion`\) \| `)[0-9.]+-zr(` \| 10 \| Shared Remotion `v)[0-9.]+(`)",
+              rf"\g<1>{new_ver}\g<2>{new_core}\g<3>",
+              root_readme,
+          )
+          if n_row != 1:
+              raise SystemExit(f"Expected 1 ZR Remotion row in README.md, updated {n_row}")
+          open("README.md", "w", encoding="utf-8").write(root_readme)
+
+          # 4. Sync catalog.json
+          cat_path = "catalog.json"
+          cat = json.load(open(cat_path, encoding="utf-8"))
+          readme_txt = open(os.path.join(pack_dir, "README.md"), encoding="utf-8").read()
+          rules_txt = open(os.path.join(pack_dir, "rules", "AGENTS.md"), encoding="utf-8").read()
+          pid = "antigravity-android-zr/plugin/zr-remotion"
+          logo_url = f"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v={new_ver}"
+          arch_url = f"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/zr-remotion.zip?v={new_ver}"
+          cat["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          for c in cat["search"]["customizations"]:
+              if c["id"] == pid:
+                  c["version"] = new_ver
+                  c["description"] = pj["description"]
+                  c["logo"] = logo_url
+                  c["source"]["archive"]["url"] = arch_url
+
+          det = cat["details"][pid]
+          det["customization"]["version"] = new_ver
+          det["customization"]["description"] = pj["description"]
+          det["customization"]["logo"] = logo_url
+          det["customization"]["source"]["archive"]["url"] = arch_url
+
+          pl = det["plugin"]
+          pl["version"] = new_ver
+          pl["description"] = pj["description"]
+          pl["logo"] = logo_url
+          pl["readme"] = readme_txt
+          for srv in pl.get("mcpServers", []):
+              srv["pluginVersion"] = new_ver
+          if pl.get("rules"):
+              pl["rules"][0]["textMemory"]["content"] = rules_txt
+
+          with open(cat_path, "w", encoding="utf-8") as f:
+              json.dump(cat, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          # 5. Repack plugins/zr-remotion/zr-remotion.zip
+          tmp_zip = zip_path + ".tmp"
+          written = set()
+          with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
+              for dp, dirs, files in os.walk(pack_dir):
+                  dirs[:] = sorted(d for d in dirs if d not in ("target", "__pycache__", ".git"))
+                  for fn in sorted(files):
+                      if fn.endswith(".pyc") or fn == ".DS_Store":
+                          continue
+                      full = os.path.join(dp, fn)
+                      rel = os.path.relpath(full, pack_dir).replace("\\", "/")
+                      is_exec = rel.startswith("bin/") or rel.startswith("mcp/bin/") or "/bin/" in rel or rel.endswith(".sh")
+                      zi = zipfile.ZipInfo(rel)
+                      zi.compress_type = zipfile.ZIP_DEFLATED
+                      zi.external_attr = ((0o100755 if is_exec else 0o100644) << 16)
+                      with open(full, "rb") as f:
+                          zout.writestr(zi, f.read())
+                      written.add(rel)
+
+          os.replace(tmp_zip, zip_path)
+          with zipfile.ZipFile(zip_path, "r") as zchk:
+              assert zchk.testzip() is None, "CRC check failed!"
+              names = set(zchk.namelist())
+              for req in [
+                  "LICENSE", "NOTICE", "README.md", "plugin.json", "mcp_config.json",
+                  "install-plugin.sh", "mcp/bin/start-mcp.sh", "mcp/bin/zr-remotion-mcp",
+                  "mcp/bin/zr-remotion-setup", "mcp/runtime/android-preload.cjs",
+                  "mcp/runtime/engine-driver.mjs", "skills/zr-remotion/SKILL.md",
+                  "rules/AGENTS.md",
+              ]:
+                  assert req in names, f"Missing required zip entry: {req}"
+              for info in zchk.infolist():
+                  if not info.is_dir():
+                      r = info.filename
+                      if r.startswith("bin/") or r.startswith("mcp/bin/") or "/bin/" in r or r.endswith(".sh"):
+                          assert ((info.external_attr >> 16) & 0o111) == 0o111, f"Missing +x on {r}"
+          print(f"Repacked {zip_path}: {len(written)} files, {os.path.getsize(zip_path)} bytes, CRC & 0755 OK")
+          PY
+          sha256sum plugins/zr-remotion/zr-remotion.zip
+
+      - name: Commit and push updated plugin to main
+        if: steps.detect.outputs.needs_update == 'true' && steps.detect.outputs.dry_run != 'true'
+        env:
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md catalog.json plugins/zr-remotion/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(zr-remotion): auto-update pinned Remotion to v${UPSTREAM_VER} (${TARGET_VER})" \
+            -m "Verified all 12 npm packages, ARM64 musl compositor binaries, 3 Android Chromium patch regexes, and live E2E MCP safety gate."
+          git push origin main
+
+      - name: Write workflow summary
+        if: always()
+        env:
+          NEEDS_UPDATE: ${{ steps.detect.outputs.needs_update }}
+          CURRENT_VER: ${{ steps.detect.outputs.current_ver }}
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+          DRY_RUN: ${{ steps.detect.outputs.dry_run }}
+        run: |
+          {
+            echo "## ZR Remotion Auto-Updater"
+            echo "- **Current plugin version:** \`${CURRENT_VER}\`"
+            echo "- **Upstream npm release:** \`remotion@${UPSTREAM_VER}\` -> \`${TARGET_VER}\`"
+            echo "- **Dry run:** \`${DRY_RUN:-false}\`"
+            echo "- **Update triggered:** \`${NEEDS_UPDATE}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

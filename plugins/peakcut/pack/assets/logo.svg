@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="zr_bg" x1="28" y1="28" x2="484" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10152B"/>
+      <stop offset="55%" stop-color="#080A16"/>
+      <stop offset="100%" stop-color="#05060D"/>
+    </linearGradient>
+    <radialGradient id="zr_aurora_tl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 120) rotate(45) scale(290)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zr_aurora_br" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 380) rotate(45) scale(265)">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#FB7185" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zr_tile_rim" x1="30" y1="30" x2="482" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#64748B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.56"/>
+    </linearGradient>
+    <linearGradient id="zr_medal_bg" x1="330" y1="330" x2="454" y2="454" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18122E"/>
+      <stop offset="100%" stop-color="#070510"/>
+    </linearGradient>
+    <linearGradient id="zr_medal_ring" x1="318" y1="318" x2="466" y2="466" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="zr_top" x1="560" y1="305" x2="455" y2="642" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="zr_leg" x1="600" y1="560" x2="780" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#7E22CE"/>
+    </linearGradient>
+    <linearGradient id="zr_zbot" x1="295" y1="684" x2="580" y2="684" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="zr_zdiag" x1="520" y1="381" x2="215" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9D5FF"/>
+      <stop offset="48%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="pk_frame" x1="120" y1="78" x2="324" y2="406" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="pk_sil" x1="222" y1="158" x2="222" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Antigravity ZR Base Squircle Tile -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_aurora_tl)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_aurora_br)"/>
+  <rect x="30" y="30" width="452" height="452" rx="106" stroke="url(#zr_tile_rim)" stroke-width="4"/>
+  <path d="M 148 33 H 364" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Hero Plugin Glyph -->
+  <rect x="122" y="76" width="200" height="334" rx="36" fill="#0B0F1F" stroke="url(#pk_frame)" stroke-width="7"/>
+  <!-- Pure-vector LIVE pill -->
+  <rect x="146" y="100" width="76" height="28" rx="14" fill="#F43F5E"/>
+  <circle cx="164" cy="114" r="6" fill="#FFFFFF"/>
+  <rect x="178" y="110" width="16" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="198" y="110" width="12" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.68"/>
+  <!-- Cyan auto_face tracking reticle -->
+  <g stroke="#22D3EE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 164 174 V 154 H 184"/>
+    <path d="M 280 174 V 154 H 260"/>
+    <path d="M 164 266 V 286 H 184"/>
+    <path d="M 280 266 V 286 H 260"/>
+  </g>
+  <!-- Speaker silhouette -->
+  <circle cx="222" cy="196" r="26" fill="url(#pk_sil)"/>
+  <path d="M 178 272 C 178 242, 198 228, 222 228 C 246 228, 266 242, 266 272 Z" fill="url(#pk_sil)"/>
+  <!-- Dynamic karaoke waveform bars -->
+  <rect x="156" y="334" width="16" height="36" rx="8" fill="#A855F7"/>
+  <rect x="184" y="318" width="16" height="52" rx="8" fill="#22D3EE"/>
+  <rect x="212" y="308" width="16" height="62" rx="8" fill="#FBBF24"/>
+  <rect x="240" y="324" width="16" height="46" rx="8" fill="#22D3EE"/>
+  <rect x="268" y="338" width="16" height="32" rx="8" fill="#FB7185"/>
+
+  <!-- Official ZR Reactor Medallion Badge -->
+  <circle cx="392" cy="392" r="86" fill="#05060D"/>
+  <circle cx="392" cy="392" r="74" fill="url(#zr_medal_bg)" stroke="url(#zr_medal_ring)" stroke-width="5.5"/>
+  <circle cx="392" cy="392" r="64" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(392 392) scale(0.188) translate(-501.5 -512)">
+    <path d="M 544 554 L 672 554 L 830 730 L 700 730 Z" fill="url(#zr_leg)"/>
+    <path d="M 205 294 L 658 294 A 138 138 0 0 1 658 570 L 552 570 L 497 642 L 380 642 L 506 483 L 651 483 A 51 51 0 0 0 651 381 L 261 381 Z" fill="url(#zr_top)"/>
+    <path d="M 288 730 L 362 638 L 580 638 L 580 730 Z" fill="url(#zr_zbot)"/>
+    <path d="M 445 381 L 564 381 L 292 730 L 173 730 Z" fill="url(#zr_zdiag)"/>
+  </g>
+</svg>

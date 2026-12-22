@@ -1,0 +1,17 @@
+[package]
+name = "peakcut-mcp"
+version = "1.0.1"
+edition = "2021"
+authors = ["zamallrock <zamallrock@users.noreply.github.com>"]
+description = "Native Android ARM64 Rust MCP Server & CLI for PeakCut Pro: Hot Live Stream & VOD AI Clipper Studio"
+
+[[bin]]
+name = "peakcut-mcp"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

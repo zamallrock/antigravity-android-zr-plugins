@@ -1,0 +1,17 @@
+{
+  "name": "peakcut",
+  "displayName": "ZR PeakCut",
+  "version": "1.0.1-zr",
+  "description": "12 native ARM64 Rust MCP tools and PeakCut Pro engine for Android: real-time live stream clipping (YouTube, Twitch, Kick) and VOD/podcast clipping into vertical Shorts with active face tracking (auto_face), split-screen, karaoke captions, GPU h264_mediacodec, offline sherpa-onnx + Cloud Whisper, and local Web Studio (127.0.0.1:8765).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Launch the PeakCut Pro Web Studio on 127.0.0.1:8765 and check Android GPU encoding and offline speech model status",
+    "Monitor a live Twitch, Kick, or YouTube stream in real time with active face tracking and dynamic karaoke captions",
+    "Clip the top viral highlights from this YouTube VOD into vertical Shorts with auto_face and export them to Android Gallery"
+  ],
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins"
+}

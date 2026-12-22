@@ -1,0 +1,18 @@
+{
+  "name": "github",
+  "displayName": "ZR GitHub",
+  "version": "2.4.1-android-zr",
+  "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+  "suggestedPrompts": [
+    "Check my GitHub authentication status and list my recent repositories",
+    "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+    "Create a new branch, commit updated files, and open a pull request"
+  ],
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+  "license": "MIT",
+  "logo": "assets/logo.svg"
+}

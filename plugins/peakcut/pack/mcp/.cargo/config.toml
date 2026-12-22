@@ -1,0 +1,6 @@
+[build]
+rustflags = [
+  "-L", "/data/user/0/com.agy.zr/files/usr/lib",
+  "-C", "link-arg=-Wl,-rpath,/data/user/0/com.agy.zr/files/usr/lib",
+  "-C", "target-feature=+lse"
+]

@@ -1,0 +1,543 @@
+name: Auto-Update ZR GitHub MCP
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force_tag:
+        description: "Optional upstream tag override (e.g. v2.4.1; leave empty to auto-detect latest from github/github-mcp-server)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Run full download, SHA-256 verify, DNS patch, E2E MCP safety gate, and zip verification without committing or pushing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update-github
+  cancel-in-progress: false
+
+jobs:
+  update-github-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Detect latest upstream github/github-mcp-server release
+        id: detect
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_TAG: ${{ github.event.inputs.force_tag }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, urllib.request
+
+          pj_path = "plugins/github/pack/plugin.json"
+          pj = json.load(open(pj_path, encoding="utf-8"))
+          current_ver = pj["version"].strip()
+          current_core = current_ver.split("-", 1)[0]
+
+          forced = os.environ.get("FORCE_TAG", "").strip()
+          if forced:
+              ver = forced.lstrip("vV")
+              if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+                  raise SystemExit(f"Invalid force_tag format: {forced!r} (expected vX.Y.Z or X.Y.Z)")
+              tag = f"v{ver}"
+              api_url = f"https://api.github.com/repos/github/github-mcp-server/releases/tags/{tag}"
+          else:
+              api_url = "https://api.github.com/repos/github/github-mcp-server/releases/latest"
+
+          headers = {"User-Agent": "antigravity-android-zr-plugins-updater"}
+          tok = os.environ.get("GH_TOKEN", "").strip()
+          if tok:
+              headers["Authorization"] = f"Bearer {tok}"
+
+          req = urllib.request.Request(api_url, headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              rel = json.loads(resp.read().decode("utf-8"))
+
+          tag = rel["tag_name"].strip()
+          ver = tag.lstrip("vV")
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+              raise SystemExit(f"Unexpected upstream release tag: {tag!r}")
+
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+          needs_update = dry_run or bool(forced) or (ver != current_core)
+
+          arm64_url = ""
+          x64_url = ""
+          sums_url = ""
+          for a in rel.get("assets", []):
+              name = a.get("name", "")
+              url = a.get("browser_download_url", "")
+              if name == "github-mcp-server_Linux_arm64.tar.gz":
+                  arm64_url = url
+              elif name == "github-mcp-server_Linux_x86_64.tar.gz":
+                  x64_url = url
+              elif name == f"github-mcp-server_{ver}_checksums.txt":
+                  sums_url = url
+              elif not sums_url and name.endswith("checksums.txt"):
+                  sums_url = url
+
+          if needs_update:
+              missing = [k for k, v in (("arm64_url", arm64_url), ("x64_url", x64_url), ("sums_url", sums_url)) if not v]
+              if missing:
+                  raise SystemExit(f"Missing required upstream release asset URL(s): {missing}")
+
+          print(f"current_ver={current_ver}")
+          print(f"current_core={current_core}")
+          print(f"upstream_tag={tag}")
+          print(f"upstream_ver={ver}")
+          print(f"target_plugin_ver={ver}-android-zr")
+          print(f"needs_update={'true' if needs_update else 'false'}")
+          print(f"dry_run={'true' if dry_run else 'false'}")
+          print(f"arm64_url={arm64_url}")
+          print(f"x64_url={x64_url}")
+          print(f"sums_url={sums_url}")
+          PY
+
+      - name: Skip if already up to date
+        if: steps.detect.outputs.needs_update == 'false'
+        run: |
+          echo "ZR GitHub MCP is already up to date (${{ steps.detect.outputs.current_ver }} == upstream ${{ steps.detect.outputs.upstream_tag }})."
+
+      - name: Download, SHA-256 verify, and extract ARM64 + x86_64 binaries
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          ARM64_URL: ${{ steps.detect.outputs.arm64_url }}
+          X64_URL: ${{ steps.detect.outputs.x64_url }}
+          SUMS_URL: ${{ steps.detect.outputs.sums_url }}
+        run: |
+          set -euo pipefail
+          DL_DIR="$RUNNER_TEMP/gh-mcp"
+          rm -rf "$DL_DIR"
+          mkdir -p "$DL_DIR/arm64" "$DL_DIR/x64"
+
+          ARM_TAR="github-mcp-server_Linux_arm64.tar.gz"
+          X64_TAR="github-mcp-server_Linux_x86_64.tar.gz"
+          curl -fsSL "$ARM64_URL" -o "$DL_DIR/$ARM_TAR"
+          curl -fsSL "$X64_URL" -o "$DL_DIR/$X64_TAR"
+          curl -fsSL "$SUMS_URL" -o "$DL_DIR/checksums.txt"
+
+          cd "$DL_DIR"
+          for tar_name in "$ARM_TAR" "$X64_TAR"; do
+            LINE="$(grep -E "[ *]${tar_name}$" checksums.txt | head -n 1 || true)"
+            test -n "$LINE" || { echo "Missing checksum entry for $tar_name" >&2; exit 1; }
+            echo "$LINE" | sha256sum -c -
+          done
+
+          tar -xzf "$DL_DIR/$ARM_TAR" -C "$DL_DIR/arm64"
+          tar -xzf "$DL_DIR/$X64_TAR" -C "$DL_DIR/x64"
+          ARM_BIN="$(find "$DL_DIR/arm64" -type f -name 'github-mcp-server' | head -n 1 || true)"
+          X64_BIN="$(find "$DL_DIR/x64" -type f -name 'github-mcp-server' | head -n 1 || true)"
+          test -n "$ARM_BIN" || { echo "ARM64 github-mcp-server binary not found in tarball" >&2; exit 1; }
+          test -n "$X64_BIN" || { echo "x86_64 github-mcp-server binary not found in tarball" >&2; exit 1; }
+
+          cp -f "$ARM_BIN" "$RUNNER_TEMP/github-mcp-server.arm64"
+          cp -f "$X64_BIN" "$RUNNER_TEMP/github-mcp-server.x64"
+          chmod 755 "$RUNNER_TEMP/github-mcp-server.arm64" "$RUNNER_TEMP/github-mcp-server.x64"
+          ls -lh "$RUNNER_TEMP/github-mcp-server.arm64" "$RUNNER_TEMP/github-mcp-server.x64"
+
+      - name: Patch ARM64 binary DNS path (/etc/resolv.conf -> /proc/self/fd/99) and verify ELF
+        if: steps.detect.outputs.needs_update == 'true'
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/github-mcp-server.arm64" <<'PY'
+          import os, sys
+
+          path = sys.argv[1]
+          old = b"/etc/resolv.conf"
+          new = b"/proc/self/fd/99"
+          assert len(old) == len(new) == 16
+
+          data = open(path, "rb").read()
+          hits = data.count(old)
+          if hits < 1:
+              raise SystemExit("Fail-closed: expected b'/etc/resolv.conf' not found in ARM64 binary")
+
+          patched = data.replace(old, new)
+          assert len(patched) == len(data), "Binary length changed after DNS patch!"
+          assert patched.count(old) == 0, "Leftover b'/etc/resolv.conf' after patch!"
+          assert patched.count(new) >= hits, "Replacement count mismatch after patch!"
+
+          tmp = path + ".tmp"
+          with open(tmp, "wb") as f:
+              f.write(patched)
+          os.chmod(tmp, 0o755)
+          os.replace(tmp, path)
+          print(f"DNS patch OK: replaced {hits} occurrence(s) of /etc/resolv.conf -> /proc/self/fd/99 ({len(patched)} bytes)")
+          PY
+
+          BIN="$RUNNER_TEMP/github-mcp-server.arm64"
+          readelf -h "$BIN" | grep -q "Machine:.*AArch64" || { echo "Not AArch64: $BIN" >&2; exit 1; }
+          NEEDED="$(readelf -d "$BIN" 2>/dev/null | awk '/NEEDED/ {print $5}' | tr -d '[]' || true)"
+          echo "NEEDED: ${NEEDED:-<static>}"
+          if [ -n "$NEEDED" ] && echo "$NEEDED" | grep -qE 'libc\.so\.6|ld-linux|libstdc\+\+'; then
+            echo "Forbidden non-Bionic dynamic library detected in $BIN!" >&2
+            exit 1
+          fi
+
+      - name: Live E2E MCP Safety Gate (x86_64 binary)
+        id: e2e
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          python3 - "$RUNNER_TEMP/github-mcp-server.x64" <<'PY'
+          import json, os, subprocess, sys
+
+          bin_path = sys.argv[1]
+          upstream_ver = os.environ["UPSTREAM_VER"]
+          failures = []
+
+          ver_proc = subprocess.run([bin_path, "--version"], text=True, capture_output=True, timeout=15)
+          ver_out = (ver_proc.stdout or "") + (ver_proc.stderr or "")
+          print(ver_out.strip())
+          if ver_proc.returncode != 0 or upstream_ver not in ver_out:
+              failures.append(f"--version check failed (rc={ver_proc.returncode}, expected {upstream_ver!r}): {ver_out[:200]!r}")
+
+          env = os.environ.copy()
+          env["GITHUB_PERSONAL_ACCESS_TOKEN"] = "ghp_ci_gate_dummy_token_0000000000000000"
+          # Keep stdin open until responses arrive; closing stdin immediately exits before tools/list flushes.
+          proc = subprocess.Popen(
+              [bin_path, "stdio", "--toolsets=all"],
+              stdin=subprocess.PIPE,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.PIPE,
+              text=True,
+              env=env,
+          )
+          stderr_out = ""
+          by_id = {}
+          try:
+              def send(obj):
+                  proc.stdin.write(json.dumps(obj) + "\n")
+                  proc.stdin.flush()
+
+              def recv_id(target_id):
+                  while True:
+                      line = proc.stdout.readline()
+                      if not line:
+                          raise RuntimeError(f"EOF waiting for id={target_id}")
+                      line = line.strip()
+                      if not line.startswith("{"):
+                          continue
+                      try:
+                          msg = json.loads(line)
+                      except json.JSONDecodeError:
+                          continue
+                      if msg.get("id") == target_id:
+                          return msg
+
+              send({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ci-gate", "version": "1"}}})
+              by_id[1] = recv_id(1)
+              send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+              send({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+              by_id[2] = recv_id(2)
+              proc.stdin.close()
+              stderr_out = proc.stderr.read()
+              proc.wait(timeout=15)
+          except Exception as exc:
+              try:
+                  proc.kill()
+              except Exception:
+                  pass
+              try:
+                  stderr_out = proc.stderr.read()
+              except Exception:
+                  pass
+              failures.append(f"MCP stdio failed: {exc}; stderr={stderr_out[:400]!r}")
+          else:
+              if proc.returncode != 0:
+                  failures.append(f"MCP stdio exited with rc={proc.returncode}, stderr={stderr_out[:400]!r}")
+
+          tools = by_id.get(2, {}).get("result", {}).get("tools", [])
+          names = [t["name"] for t in tools if isinstance(t, dict) and "name" in t]
+          total_tools = len(names)
+          max_tool_len = max((len(n) for n in names), default=0)
+
+          if total_tools < 50:
+              failures.append(f"Expected >= 50 tools with --toolsets=all, got {total_tools} (stderr={stderr_out[:300]!r})")
+
+          if len(set(names)) != total_tools:
+              seen = set()
+              dups = sorted({n for n in names if n in seen or seen.add(n)})
+              failures.append(f"Duplicate tool names found: {dups}")
+
+          over = sorted((n, len(n)) for n in names if len(n) > 50)
+          if over:
+              failures.append(f"Tool name(s) > 50 chars (exceeds Antigravity 64-char limit with 'github_github_' prefix): {over}")
+
+          if failures:
+              report = "\n".join(f"- {f}" for f in failures)
+              open(os.path.join(os.environ["RUNNER_TEMP"], "gate_failure.txt"), "w", encoding="utf-8").write(report)
+              print("SAFETY GATE FAILED:\n" + report, file=sys.stderr)
+              sys.exit(1)
+
+          print(f"E2E SAFETY GATE PASS: {total_tools} unique tools, max name len = {max_tool_len} (<= 50)")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"total_tools={total_tools}\n")
+              out.write(f"max_tool_len={max_tool_len}\n")
+          PY
+
+      - name: Open review issue on safety gate failure (non-dry-run only)
+        if: failure() && steps.detect.outputs.needs_update == 'true' && steps.detect.outputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+        run: |
+          if [ -f "$RUNNER_TEMP/gate_failure.txt" ]; then
+            TITLE="[Auto-Update] GitHub MCP ${UPSTREAM_TAG} needs manual review"
+            EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')"
+            BODY=$(printf "Automated update to upstream **github/github-mcp-server %s** stopped at the fail-closed E2E safety gate so \`main\` was not modified.\n\n### Findings\n%s\n\nWorkflow run: %s/%s/actions/runs/%s\n" \
+              "$UPSTREAM_TAG" "$(cat "$RUNNER_TEMP/gate_failure.txt")" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "$BODY"
+            else
+              gh issue create --title "$TITLE" --body "$BODY"
+            fi
+          fi
+
+      - name: Sync metadata, catalog.json, README, and repack plugins/github/github.zip
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          CURRENT_VER: ${{ steps.detect.outputs.current_ver }}
+          CURRENT_CORE: ${{ steps.detect.outputs.current_core }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          TOTAL_TOOLS: ${{ steps.e2e.outputs.total_tools }}
+        run: |
+          set -euo pipefail
+          PACK_DIR="plugins/github/pack"
+          cp -f "$RUNNER_TEMP/github-mcp-server.arm64" "$PACK_DIR/mcp/bin/github-mcp-server"
+          chmod 755 "$PACK_DIR/mcp/bin/github-mcp-server"
+
+          python3 - <<'PY'
+          import datetime, json, os, re, zipfile
+
+          cur_ver = os.environ["CURRENT_VER"]
+          new_core = os.environ["UPSTREAM_VER"]
+          new_ver = os.environ["TARGET_VER"]
+          total_tools = int(os.environ["TOTAL_TOOLS"])
+          cur_no_zr = cur_ver[:-3] if cur_ver.endswith("-zr") else cur_ver
+          new_no_zr = new_ver[:-3] if new_ver.endswith("-zr") else new_ver
+
+          pack_dir = "plugins/github/pack"
+          zip_path = "plugins/github/github.zip"
+
+          # 1. Update plugin.json
+          pj_path = os.path.join(pack_dir, "plugin.json")
+          pj = json.load(open(pj_path, encoding="utf-8"))
+          old_desc = pj["description"]
+          m_old_tools = re.search(r"(\d+)\s+native ARM64 GitHub MCP tools", old_desc)
+          if not m_old_tools:
+              raise SystemExit(f"Could not parse existing tool count from plugin.json description: {old_desc!r}")
+          old_tools = int(m_old_tools.group(1))
+
+          pj["version"] = new_ver
+          pj["description"] = re.sub(
+              r"^\d+\s+native ARM64 GitHub MCP tools",
+              f"{total_tools} native ARM64 GitHub MCP tools",
+              old_desc,
+          )
+          with open(pj_path, "w", encoding="utf-8") as f:
+              json.dump(pj, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          # 2. Update text files inside pack/
+          def patch_text(path):
+              txt = open(path, encoding="utf-8").read()
+              txt = txt.replace(cur_ver, new_ver)
+              txt = txt.replace(cur_no_zr, new_no_zr)
+              txt = re.sub(r"v\d+\.\d+\.\d+(?![\w-])", f"v{new_core}", txt)
+              txt = re.sub(rf"\b{old_tools}\b", str(total_tools), txt)
+              open(path, "w", encoding="utf-8").write(txt)
+
+          for rel in [
+              "README.md",
+              "install-plugin.sh",
+              "mcp/bin/start-mcp.sh",
+              "rules/AGENTS.md",
+              "skills/github/SKILL.md",
+          ]:
+              patch_text(os.path.join(pack_dir, rel))
+
+          # 3. Update root README.md dynamically by summing MCP tool counts in table rows
+          root_readme = open("README.md", encoding="utf-8").read()
+          root_readme, n_row = re.subn(
+              r"(\*\*ZR GitHub\*\* \(`github`\) \| `)[0-9.]+-android-zr(` \| )\d+( \|)",
+              rf"\g<1>{new_ver}\g<2>{total_tools}\g<3>",
+              root_readme,
+          )
+          if n_row != 1:
+              raise SystemExit(f"Expected 1 ZR GitHub row in README.md, updated {n_row}")
+
+          catalog_total_tools = 0
+          for m in re.finditer(r"^\|\s*<img .*?\|\s*\*\*.*?\*\*\s*\(`[^`]+`\)\s*\|\s*`[^`]+`\s*\|\s*(\d+)\s*\|", root_readme, flags=re.M):
+              catalog_total_tools += int(m.group(1))
+          if catalog_total_tools < total_tools:
+              raise SystemExit(f"Parsed invalid catalog_total_tools={catalog_total_tools} from README.md")
+
+          root_readme = re.sub(
+              r"MCP%20tools-\d+-22D3EE",
+              f"MCP%20tools-{catalog_total_tools}-22D3EE",
+              root_readme,
+          )
+          root_readme = re.sub(
+              r'alt="\d+ MCP tools"',
+              f'alt="{catalog_total_tools} MCP tools"',
+              root_readme,
+          )
+          root_readme = re.sub(
+              r"## Included plugins \(8 plugins, \d+ MCP tools",
+              f"## Included plugins (8 plugins, {catalog_total_tools} MCP tools",
+              root_readme,
+          )
+          root_readme = re.sub(
+              r"all \d+ GitHub tools appear\.",
+              f"all {total_tools} GitHub tools appear.",
+              root_readme,
+          )
+          open("README.md", "w", encoding="utf-8").write(root_readme)
+
+          # 4. Sync catalog.json
+          cat_path = "catalog.json"
+          cat = json.load(open(cat_path, encoding="utf-8"))
+          readme_txt = open(os.path.join(pack_dir, "README.md"), encoding="utf-8").read()
+          rules_txt = open(os.path.join(pack_dir, "rules", "AGENTS.md"), encoding="utf-8").read()
+          skill_txt = open(os.path.join(pack_dir, "skills", "github", "SKILL.md"), encoding="utf-8").read()
+          m_sk = re.search(r"(?m)^description:\s*(.+)$", skill_txt)
+          skill_desc = m_sk.group(1).strip() if m_sk else ""
+
+          pid = "antigravity-android-zr/plugin/github"
+          logo_url = f"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v={new_ver}"
+          arch_url = f"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v={new_ver}"
+          cat["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          for c in cat["search"]["customizations"]:
+              if c["id"] == pid:
+                  c["version"] = new_ver
+                  c["description"] = pj["description"]
+                  c["logo"] = logo_url
+                  c["source"]["archive"]["url"] = arch_url
+
+          det = cat["details"][pid]
+          det["customization"]["version"] = new_ver
+          det["customization"]["description"] = pj["description"]
+          det["customization"]["logo"] = logo_url
+          det["customization"]["source"]["archive"]["url"] = arch_url
+
+          pl = det["plugin"]
+          pl["version"] = new_ver
+          pl["description"] = pj["description"]
+          pl["logo"] = logo_url
+          pl["readme"] = readme_txt
+          if pl.get("skills") and skill_desc:
+              pl["skills"][0]["description"] = skill_desc
+          for srv in pl.get("mcpServers", []):
+              srv["pluginVersion"] = new_ver
+          if pl.get("rules"):
+              pl["rules"][0]["textMemory"]["content"] = rules_txt
+
+          with open(cat_path, "w", encoding="utf-8") as f:
+              json.dump(cat, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          # 5. Repack plugins/github/github.zip with 0755 on executables & verify DNS patch
+          tmp_zip = zip_path + ".tmp"
+          written = set()
+          with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
+              for dp, dirs, files in os.walk(pack_dir):
+                  dirs[:] = sorted(d for d in dirs if d not in ("target", "__pycache__", ".git"))
+                  for fn in sorted(files):
+                      if fn.endswith(".pyc") or fn == ".DS_Store":
+                          continue
+                      full = os.path.join(dp, fn)
+                      rel = os.path.relpath(full, pack_dir).replace("\\", "/")
+                      is_exec = rel.startswith("bin/") or rel.startswith("mcp/bin/") or "/bin/" in rel or rel.endswith(".sh")
+                      zi = zipfile.ZipInfo(rel)
+                      zi.compress_type = zipfile.ZIP_DEFLATED
+                      zi.external_attr = ((0o100755 if is_exec else 0o100644) << 16)
+                      with open(full, "rb") as f:
+                          zout.writestr(zi, f.read())
+                      written.add(rel)
+
+          os.replace(tmp_zip, zip_path)
+          with zipfile.ZipFile(zip_path, "r") as zchk:
+              assert zchk.testzip() is None, "CRC check failed!"
+              names = set(zchk.namelist())
+              for req in [
+                  "LICENSE",
+                  "NOTICE",
+                  "README.md",
+                  "plugin.json",
+                  "mcp_config.json",
+                  "install-plugin.sh",
+                  "mcp/bin/github-mcp-server",
+                  "mcp/bin/github-mcp-setup",
+                  "mcp/bin/start-mcp.sh",
+                  "rules/AGENTS.md",
+                  "skills/github/SKILL.md",
+              ]:
+                  assert req in names, f"Missing required zip entry: {req}"
+              for info in zchk.infolist():
+                  if not info.is_dir():
+                      r = info.filename
+                      if r.startswith("bin/") or r.startswith("mcp/bin/") or "/bin/" in r or r.endswith(".sh"):
+                          assert ((info.external_attr >> 16) & 0o111) == 0o111, f"Missing +x on {r}"
+              zbin = zchk.read("mcp/bin/github-mcp-server")
+              assert b"/proc/self/fd/99" in zbin, "Patched DNS path missing inside zipped binary!"
+              assert b"/etc/resolv.conf" not in zbin, "Unpatched /etc/resolv.conf still inside zipped binary!"
+
+          print(f"Repacked {zip_path}: {len(written)} files, {os.path.getsize(zip_path)} bytes, total MCP tools across catalog={catalog_total_tools}, CRC/0755/DNS patch verified!")
+          PY
+          sha256sum plugins/github/github.zip
+
+      - name: Commit and push updated plugin to main
+        if: steps.detect.outputs.needs_update == 'true' && steps.detect.outputs.dry_run != 'true'
+        env:
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+          TOTAL_TOOLS: ${{ steps.e2e.outputs.total_tools }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md catalog.json plugins/github/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(github): auto-update upstream to ${UPSTREAM_TAG} (${TARGET_VER}, ${TOTAL_TOOLS} tools)" \
+            -m "Verified SHA-256 against upstream checksums, patched /etc/resolv.conf -> /proc/self/fd/99 for Android DNS, and passed live E2E MCP safety gate."
+          git push origin main
+
+      - name: Write workflow summary
+        if: always()
+        env:
+          NEEDS_UPDATE: ${{ steps.detect.outputs.needs_update }}
+          CURRENT_VER: ${{ steps.detect.outputs.current_ver }}
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+          TOTAL_TOOLS: ${{ steps.e2e.outputs.total_tools }}
+          MAX_TOOL_LEN: ${{ steps.e2e.outputs.max_tool_len }}
+          DRY_RUN: ${{ steps.detect.outputs.dry_run }}
+        run: |
+          {
+            echo "## ZR GitHub MCP Auto-Updater"
+            echo "- **Current plugin version:** \`${CURRENT_VER}\`"
+            echo "- **Upstream release:** \`${UPSTREAM_TAG}\` -> \`${TARGET_VER}\`"
+            echo "- **Dry run:** \`${DRY_RUN:-false}\`"
+            echo "- **Update triggered:** \`${NEEDS_UPDATE}\`"
+            if [ -n "${TOTAL_TOOLS:-}" ]; then
+              echo "- **Verified tools:** \`${TOTAL_TOOLS}\` (max name len: \`${MAX_TOOL_LEN}\`)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

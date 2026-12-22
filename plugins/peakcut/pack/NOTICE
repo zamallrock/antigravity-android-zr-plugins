@@ -1,0 +1,39 @@
+Antigravity ZR Android Plugins
+Copyright 2026 zamallrock
+
+The Apache License, Version 2.0 in LICENSE covers only the original packaging,
+catalog metadata (catalog.json), documentation, ZR SVG logos, setup scripts,
+and original Rust source code authored in this repository (such as
+plugins/zr-ponytail/rust-src/zr_ponytail_hook.rs).
+
+Bundled upstream software, skills, and prebuilt binaries remain the property
+of their respective authors and are distributed under their original terms for
+non-commercial personal, educational, and research use:
+
+1. github/github-mcp-server (MIT)
+   https://github.com/github/github-mcp-server
+
+2. storytold/craft-anything (Apache-2.0) and NSA Ghidra (Apache-2.0)
+   https://github.com/storytold/craft-anything
+   https://github.com/NationalSecurityAgency/ghidra
+
+3. DietrichGebert/ponytail (MIT)
+   https://github.com/DietrichGebert/ponytail
+   Original Ponytail rules, seven slash skills, and methodology ported into
+   ZR Ponytail (see plugins/zr-ponytail/pack/LICENSE).
+
+4. haziqahmedqasmi/PeakCut (MIT)
+   https://github.com/haziqahmedqasmi/PeakCut
+
+5. Yhoanes/antigravity-android-plugins
+   https://github.com/Yhoanes/antigravity-android-plugins
+   Original Android ARM64 Rust MCP servers and Android Bionic adaptations.
+   Copyright (c) 2026 Yhoanes.
+
+6. Additional upstream engines and tools integrated by individual plugins:
+   - Remotion (https://github.com/remotion-dev/remotion)
+   - Blender (https://www.blender.org)
+   - FFmpeg (https://ffmpeg.org)
+   - yt-dlp (https://github.com/yt-dlp/yt-dlp)
+   - sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx)
+   - Termux User Repository (https://github.com/termux-user-repository/tur)

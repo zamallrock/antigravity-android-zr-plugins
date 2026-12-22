@@ -1,0 +1,93 @@
+#!/system/bin/sh
+# zr-video-setup v3.0.3 - Native ARM64 Bionic FFmpeg, Pillow, NumPy, Neural TTS & Blender 5.0 setup.
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+case "$SCRIPT_DIR" in
+    */.gemini/*) HOME="${SCRIPT_DIR%%/.gemini/*}" ;;
+    *) HOME="${HOME:-/data/user/0/com.agy.zr/files}" ;;
+esac
+PREFIX="${PREFIX:-$HOME/usr}"
+export HOME PREFIX
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+mkdir -p "$TMPDIR" 2>/dev/null || true
+
+export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+PRELOAD_LIST=""
+if [ -f "$PREFIX/lib/libagy-go-dns.so" ]; then
+    PRELOAD_LIST="$PREFIX/lib/libagy-go-dns.so"
+fi
+if [ -f "$PREFIX/lib/libtermux-exec.so" ]; then
+    PRELOAD_LIST="${PRELOAD_LIST:+$PRELOAD_LIST:}$PREFIX/lib/libtermux-exec.so"
+fi
+if [ -n "$PRELOAD_LIST" ]; then
+    export LD_PRELOAD="$PRELOAD_LIST"
+fi
+if [ -f "$PREFIX/etc/tls/cert.pem" ]; then
+    export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem"
+    export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+fi
+if [ -f "$PREFIX/etc/tls/openssl.cnf" ]; then
+    export OPENSSL_CONF="$PREFIX/etc/tls/openssl.cnf"
+fi
+if [ -d "$PREFIX/etc/fonts" ]; then
+    export FONTCONFIG_PATH="$PREFIX/etc/fonts"
+fi
+export PATH="$PREFIX/bin:$HOME/runtime/bin:$HOME/.gemini/antigravity-app/bin:$HOME/.local/bin:/system/bin"
+
+echo "============================================================"
+echo " ZR Video Studio 3D v3.0 - Android ARM64 Environment Setup"
+echo "============================================================"
+
+echo "[1/4] Checking native ARM64 python, pip, ffmpeg, python-pillow & python-numpy..."
+NEED_PKG=""
+command -v python3 >/dev/null 2>&1 || NEED_PKG="$NEED_PKG python"
+if ! command -v pip >/dev/null 2>&1 && ! (command -v python3 >/dev/null 2>&1 && python3 -m pip --version >/dev/null 2>&1); then
+    NEED_PKG="$NEED_PKG python-pip"
+fi
+command -v ffmpeg >/dev/null 2>&1 || NEED_PKG="$NEED_PKG ffmpeg"
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c "import PIL" >/dev/null 2>&1; then
+    NEED_PKG="$NEED_PKG python-pillow"
+fi
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c "import numpy" >/dev/null 2>&1; then
+    NEED_PKG="$NEED_PKG python-numpy"
+fi
+
+if [ -n "$NEED_PKG" ]; then
+    echo "  -> Installing precompiled ARM64 packages via pkg:$NEED_PKG"
+    pkg update
+    if grep -q "apt install" "$PREFIX/bin/pkg" 2>/dev/null; then
+        # shellcheck disable=SC2086
+        pkg install -y $NEED_PKG
+    else
+        # shellcheck disable=SC2086
+        pkg install $NEED_PKG
+    fi
+else
+    echo "  -> python, pip, ffmpeg, Pillow, and NumPy already installed!"
+fi
+
+if ffmpeg -hide_banner -encoders 2>/dev/null | grep -q "h264_mediacodec"; then
+    echo "  -> Hardware GPU encoder detected: h264_mediacodec (nv12 MediaCodec NDK ready!)"
+else
+    echo "  -> Software H.264 encoder active: libx264"
+fi
+
+echo "[2/4] Checking Neural TTS Voiceover engine (edge-tts)..."
+if python3 -c "import edge_tts" >/dev/null 2>&1 || command -v edge-tts >/dev/null 2>&1; then
+    echo "  -> edge-tts already installed!"
+else
+    echo "  -> Installing pure-Python edge-tts wheel..."
+    python3 -m pip install --quiet edge-tts 2>/dev/null || \
+        python3 -m pip install --quiet --break-system-packages edge-tts || \
+        echo "  -> Note: pip edge-tts skipped; instrumental music synthesis still works 100%."
+fi
+
+if [ -x "$SCRIPT_DIR/zr-blender-setup" ]; then
+    echo "[Blender 3D] Initializing Blender 5.0 Headless ARM64 wrapper..."
+    /system/bin/sh "$SCRIPT_DIR/zr-blender-setup" || echo "  -> Note: Run 'zr-blender-setup' anytime to set up Blender 5.0."
+fi
+
+echo "============================================================"
+echo " Ready! All 12 MCP tools in zr-video-studio v3.0.3 online."
+echo "============================================================"

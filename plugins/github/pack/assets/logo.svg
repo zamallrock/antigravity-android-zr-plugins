@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="zr_bg" x1="28" y1="28" x2="484" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10152B"/>
+      <stop offset="55%" stop-color="#080A16"/>
+      <stop offset="100%" stop-color="#05060D"/>
+    </linearGradient>
+    <radialGradient id="zr_aurora_tl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 120) rotate(45) scale(290)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zr_aurora_br" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 380) rotate(45) scale(265)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#22D3EE" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zr_tile_rim" x1="30" y1="30" x2="482" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#64748B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.56"/>
+    </linearGradient>
+    <linearGradient id="zr_medal_bg" x1="330" y1="330" x2="454" y2="454" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18122E"/>
+      <stop offset="100%" stop-color="#070510"/>
+    </linearGradient>
+    <linearGradient id="zr_medal_ring" x1="318" y1="318" x2="466" y2="466" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="zr_top" x1="560" y1="305" x2="455" y2="642" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="zr_leg" x1="600" y1="560" x2="780" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#7E22CE"/>
+    </linearGradient>
+    <linearGradient id="zr_zbot" x1="295" y1="684" x2="580" y2="684" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="zr_zdiag" x1="520" y1="381" x2="215" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9D5FF"/>
+      <stop offset="48%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="gh_arc" x1="90" y1="90" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="55%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="gh_octo" x1="224" y1="130" x2="224" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Antigravity ZR Base Squircle Tile -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_aurora_tl)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_aurora_br)"/>
+  <rect x="30" y="30" width="452" height="452" rx="106" stroke="url(#zr_tile_rim)" stroke-width="4"/>
+  <path d="M 148 33 H 364" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Hero Plugin Glyph -->
+  <circle cx="224" cy="224" r="142" stroke="url(#gh_arc)" stroke-width="5" stroke-dasharray="230 48" stroke-linecap="round" opacity="0.72"/>
+  <path d="M 104 148 C 122 106, 174 82, 224 82" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="104" cy="148" r="11" fill="#22D3EE"/>
+  <circle cx="104" cy="148" r="19" stroke="#22D3EE" stroke-opacity="0.38" stroke-width="2.5"/>
+  <circle cx="332" cy="128" r="10" fill="#FBBF24"/>
+  <circle cx="332" cy="128" r="18" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="2.5"/>
+  <g transform="translate(88 92) scale(2.125)">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M64 26C42.45 26 25 43.45 25 65C25 82.25 36.18 96.87 51.68 102.03C53.63 102.39 54.35 101.19 54.35 100.16C54.35 99.23 54.31 96.15 54.29 92.89C43.44 95.25 41.15 88.29 41.15 88.29C39.38 83.79 36.82 82.59 36.82 82.59C33.28 80.17 37.09 80.22 37.09 80.22C41.01 80.49 43.07 84.24 43.07 84.24C46.55 90.21 52.21 88.49 54.44 87.48C54.79 84.96 55.8 83.24 56.92 82.26C48.26 81.28 39.15 77.93 39.15 62.99C39.15 58.73 40.67 55.25 43.16 52.52C42.76 51.54 41.42 47.58 43.54 42.22C43.54 42.22 46.81 41.17 54.26 46.22C57.44 45.34 60.73 44.89 64.02 44.88C67.33 44.89 70.66 45.34 73.78 46.22C81.22 41.17 84.48 42.22 84.48 42.22C86.61 47.58 85.27 51.54 84.87 52.52C87.37 55.25 88.88 58.73 88.88 62.99C88.88 77.97 79.75 81.27 71.06 82.23C72.46 83.44 73.71 85.82 73.71 89.47C73.71 94.7 73.66 98.91 73.66 100.16C73.66 101.2 74.37 102.42 76.35 102.02C91.83 96.85 103 82.24 103 65C103 43.45 85.55 26 64 26Z" fill="url(#gh_octo)"/>
+  </g>
+
+  <!-- Official ZR Reactor Medallion Badge -->
+  <circle cx="392" cy="392" r="86" fill="#05060D"/>
+  <circle cx="392" cy="392" r="74" fill="url(#zr_medal_bg)" stroke="url(#zr_medal_ring)" stroke-width="5.5"/>
+  <circle cx="392" cy="392" r="64" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(392 392) scale(0.188) translate(-501.5 -512)">
+    <path d="M 544 554 L 672 554 L 830 730 L 700 730 Z" fill="url(#zr_leg)"/>
+    <path d="M 205 294 L 658 294 A 138 138 0 0 1 658 570 L 552 570 L 497 642 L 380 642 L 506 483 L 651 483 A 51 51 0 0 0 651 381 L 261 381 Z" fill="url(#zr_top)"/>
+    <path d="M 288 730 L 362 638 L 580 638 L 580 730 Z" fill="url(#zr_zbot)"/>
+    <path d="M 445 381 L 564 381 L 292 730 L 173 730 Z" fill="url(#zr_zdiag)"/>
+  </g>
+</svg>

@@ -1,0 +1,593 @@
+name: Auto-Update ZR Craft Anything
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force_tag:
+        description: "Optional upstream tag override (e.g. v0.7.0; leave empty to auto-detect latest from storytold/craft-anything)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Run full Android ARM64 cross-compile, E2E MCP safety gate, and zip verification without committing or pushing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update-craft-anything
+  cancel-in-progress: false
+
+jobs:
+  update-craft-anything:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Detect latest upstream storytold/craft-anything release
+        id: detect
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_TAG: ${{ github.event.inputs.force_tag }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, urllib.request
+
+          pj_path = "plugins/craft-anything/pack/plugin.json"
+          pj = json.load(open(pj_path, encoding="utf-8"))
+          current_ver = pj["version"].strip()
+          current_core = current_ver.split("-", 1)[0]
+
+          forced = os.environ.get("FORCE_TAG", "").strip()
+          if forced:
+              ver = forced.lstrip("vV")
+              if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+                  raise SystemExit(f"Invalid force_tag format: {forced!r} (expected vX.Y.Z or X.Y.Z)")
+              tag = f"v{ver}"
+              api_url = f"https://api.github.com/repos/storytold/craft-anything/releases/tags/{tag}"
+          else:
+              api_url = "https://api.github.com/repos/storytold/craft-anything/releases/latest"
+
+          headers = {"User-Agent": "antigravity-android-zr-plugins-updater"}
+          tok = os.environ.get("GH_TOKEN", "").strip()
+          if tok:
+              headers["Authorization"] = f"Bearer {tok}"
+
+          req = urllib.request.Request(api_url, headers=headers)
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              rel = json.loads(resp.read().decode("utf-8"))
+
+          tag = rel["tag_name"].strip()
+          ver = tag.lstrip("vV")
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+              raise SystemExit(f"Unexpected upstream release tag: {tag!r}")
+
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+          needs_update = dry_run or bool(forced) or (ver != current_core)
+
+          linux_asset_url = ""
+          sums_url = ""
+          for a in rel.get("assets", []):
+              name = a.get("name", "")
+              if name == f"craft-anything-{ver}-linux-x86_64.tar.gz":
+                  linux_asset_url = a.get("browser_download_url", "")
+              elif name == "SHA256SUMS.txt":
+                  sums_url = a.get("browser_download_url", "")
+
+          print(f"current_ver={current_ver}")
+          print(f"current_core={current_core}")
+          print(f"upstream_tag={tag}")
+          print(f"upstream_ver={ver}")
+          print(f"target_plugin_ver={ver}-zr")
+          print(f"needs_update={'true' if needs_update else 'false'}")
+          print(f"dry_run={'true' if dry_run else 'false'}")
+          print(f"linux_asset_url={linux_asset_url}")
+          print(f"sums_url={sums_url}")
+          PY
+
+      - name: Skip if already up to date
+        if: steps.detect.outputs.needs_update == 'false'
+        run: |
+          echo "ZR Craft Anything is already up to date (${{ steps.detect.outputs.current_ver }} == upstream ${{ steps.detect.outputs.upstream_tag }})."
+
+      - name: Configure Rust toolchain and Android NDK (aarch64-linux-android)
+        if: steps.detect.outputs.needs_update == 'true'
+        run: |
+          set -euo pipefail
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-linux-android
+          rustc --version
+          cargo --version
+
+          NDK_DIR=""
+          for cand in "${ANDROID_NDK_LATEST_HOME:-}" "${ANDROID_NDK_HOME:-}" /usr/local/lib/android/sdk/ndk/*; do
+            if [ -n "$cand" ] && [ -d "$cand/toolchains/llvm/prebuilt/linux-x86_64/bin" ]; then
+              NDK_DIR="$cand"
+            fi
+          done
+          test -n "$NDK_DIR" || { echo "Android NDK not found on runner" >&2; exit 1; }
+          NDK_BIN="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          CLANG="$NDK_BIN/aarch64-linux-android24-clang"
+          AR="$NDK_BIN/llvm-ar"
+          STRIP="$NDK_BIN/llvm-strip"
+          for tool in "$CLANG" "$AR" "$STRIP"; do
+            test -x "$tool" || { echo "Missing NDK tool: $tool" >&2; exit 1; }
+          done
+          echo "Using Android NDK: $NDK_DIR"
+          {
+            echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CLANG"
+            echo "CC_aarch64_linux_android=$CLANG"
+            echo "AR_aarch64_linux_android=$AR"
+            echo "NDK_STRIP=$STRIP"
+          } >> "$GITHUB_ENV"
+
+      - name: Clone and cross-compile upstream craft-anything-cli (aarch64-linux-android)
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+        run: |
+          set -euo pipefail
+          SRC_DIR="$RUNNER_TEMP/craft-upstream"
+          rm -rf "$SRC_DIR"
+          git clone --depth 1 --branch "$UPSTREAM_TAG" https://github.com/storytold/craft-anything.git "$SRC_DIR"
+
+          cd "$SRC_DIR"
+          CARGO_PROFILE_RELEASE_LTO=thin \
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS=4 \
+          CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${SRC_DIR}=." \
+          cargo build --release --target aarch64-linux-android -p craft-anything-cli --bin craft-anything-cli
+
+          BIN="$SRC_DIR/target/aarch64-linux-android/release/craft-anything-cli"
+          "$NDK_STRIP" "$BIN" || true
+          chmod 755 "$BIN"
+          cp -f "$BIN" "$RUNNER_TEMP/craft-anything-cli.arm64"
+          ls -lh "$RUNNER_TEMP/craft-anything-cli.arm64"
+
+      - name: Update craft-zr-plus version, run unit tests, and build ARM64 + host binaries
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          CURRENT_CORE: ${{ steps.detect.outputs.current_core }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re
+          cur = os.environ["CURRENT_CORE"]
+          new = os.environ["UPSTREAM_VER"]
+          if cur != new:
+              cargo_p = "plugins/craft-anything/pack/mcp/rust/Cargo.toml"
+              txt = open(cargo_p, encoding="utf-8").read()
+              txt = re.sub(r'(?m)^version\s*=\s*"[^"]+"', f'version = "{new}"', txt, count=1)
+              txt = txt.replace(f"Craft Anything v{cur}", f"Craft Anything v{new}")
+              open(cargo_p, "w", encoding="utf-8").write(txt)
+
+              main_p = "plugins/craft-anything/pack/mcp/rust/src/main.rs"
+              mtxt = open(main_p, encoding="utf-8").read()
+              mtxt = mtxt.replace(f"v{cur}", f"v{new}")
+              open(main_p, "w", encoding="utf-8").write(mtxt)
+          PY
+
+          RUST_DIR="$GITHUB_WORKSPACE/plugins/craft-anything/pack/mcp/rust"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/craft-zr-plus-target"
+          cd "$RUST_DIR"
+          cargo test
+
+          CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=${GITHUB_WORKSPACE}=." \
+          cargo build --release --target aarch64-linux-android
+          ARM_PLUS="$CARGO_TARGET_DIR/aarch64-linux-android/release/craft-zr-plus"
+          "$NDK_STRIP" "$ARM_PLUS" || true
+          chmod 755 "$ARM_PLUS"
+          cp -f "$ARM_PLUS" "$RUNNER_TEMP/craft-zr-plus.arm64"
+
+          # Host x86_64 binary for live E2E MCP safety gate
+          cargo build --release
+          cp -f "$CARGO_TARGET_DIR/release/craft-zr-plus" "$RUNNER_TEMP/craft-zr-plus.host"
+          chmod 755 "$RUNNER_TEMP/craft-zr-plus.host"
+
+      - name: Verify Android ARM64 ELF binaries (Bionic-only, PIE, AArch64)
+        if: steps.detect.outputs.needs_update == 'true'
+        run: |
+          set -euo pipefail
+          for bin in "$RUNNER_TEMP/craft-anything-cli.arm64" "$RUNNER_TEMP/craft-zr-plus.arm64"; do
+            echo "=== ELF check: $bin ==="
+            readelf -h "$bin" | grep -q "Machine:.*AArch64" || { echo "Not AArch64: $bin" >&2; exit 1; }
+            readelf -h "$bin" | grep -q "Type:.*DYN" || { echo "Not PIE (DYN): $bin" >&2; exit 1; }
+            NEEDED="$(readelf -d "$bin" | awk '/NEEDED/ {print $5}' | tr -d '[]')"
+            echo "$NEEDED"
+            if echo "$NEEDED" | grep -qE 'libc\.so\.6|ld-linux|libstdc\+\+'; then
+              echo "Forbidden non-Bionic dynamic library detected in $bin!" >&2
+              exit 1
+            fi
+          done
+
+      - name: Prepare host x86_64 upstream craft-anything-cli for live E2E safety gate
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          LINUX_ASSET_URL: ${{ steps.detect.outputs.linux_asset_url }}
+          SUMS_URL: ${{ steps.detect.outputs.sums_url }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          set -euo pipefail
+          HOST_DIR="$RUNNER_TEMP/host-upstream"
+          mkdir -p "$HOST_DIR"
+          FOUND=""
+          if [ -n "$LINUX_ASSET_URL" ]; then
+            TAR_NAME="craft-anything-${UPSTREAM_VER}-linux-x86_64.tar.gz"
+            curl -fsSL "$LINUX_ASSET_URL" -o "$HOST_DIR/$TAR_NAME"
+            if [ -n "$SUMS_URL" ]; then
+              curl -fsSL "$SUMS_URL" -o "$HOST_DIR/SHA256SUMS.txt"
+              EXPECTED="$(grep -E "[ *]${TAR_NAME}$" "$HOST_DIR/SHA256SUMS.txt" | awk '{print $1}' | head -n 1 || true)"
+              if [ -z "$EXPECTED" ]; then
+                echo "Missing SHA-256 entry for ${TAR_NAME} in SHA256SUMS.txt" >&2
+                exit 1
+              fi
+              echo "${EXPECTED}  $HOST_DIR/$TAR_NAME" | sha256sum -c -
+            fi
+            tar -xzf "$HOST_DIR/$TAR_NAME" -C "$HOST_DIR"
+            FOUND="$(find "$HOST_DIR" -type f -name 'craft-anything-cli' | head -n 1 || true)"
+          fi
+          if [ -z "$FOUND" ]; then
+            echo "Host release binary not found in tarball; compiling host craft-anything-cli..."
+            cd "$RUNNER_TEMP/craft-upstream"
+            CARGO_PROFILE_RELEASE_LTO=thin \
+            CARGO_PROFILE_RELEASE_CODEGEN_UNITS=4 \
+            cargo build --release -p craft-anything-cli --bin craft-anything-cli
+            FOUND="$RUNNER_TEMP/craft-upstream/target/release/craft-anything-cli"
+          fi
+          cp -f "$FOUND" "$RUNNER_TEMP/craft-anything-cli.host"
+          chmod 755 "$RUNNER_TEMP/craft-anything-cli.host"
+          "$RUNNER_TEMP/craft-anything-cli.host" --version
+
+      - name: Live E2E MCP Safety Gate (fail-closed on long tools, collisions, or unhandled required prompts)
+        id: e2e
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+        run: |
+          python3 - "$RUNNER_TEMP/craft-zr-plus.host" "$RUNNER_TEMP/craft-anything-cli.host" "$RUNNER_TEMP/craft-zr-plus.arm64" <<'PY'
+          import json, os, subprocess, sys
+
+          zr_plus, upstream, arm64_bin = sys.argv[1], sys.argv[2], sys.argv[3]
+          failures = []
+
+          def run_mcp(reqs):
+              inp = "\n".join(json.dumps(r) for r in reqs) + "\n"
+              proc = subprocess.run([zr_plus, "mcp", upstream], input=inp, text=True, capture_output=True, timeout=60)
+              if proc.returncode != 0:
+                  raise RuntimeError(f"MCP exited with rc={proc.returncode}, stderr={proc.stderr[:500]}")
+              by_id = {}
+              for line in proc.stdout.splitlines():
+                  line = line.strip()
+                  if line.startswith("{"):
+                      m = json.loads(line)
+                      if "id" in m:
+                          by_id[m["id"]] = m
+              return by_id
+
+          base_reqs = [
+              {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci-gate","version":"1"}}},
+              {"jsonrpc":"2.0","method":"notifications/initialized"},
+              {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}},
+              {"jsonrpc":"2.0","id":3,"method":"prompts/list","params":{}},
+              {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"core_target_triage","arguments":{"path":arm64_bin}}},
+          ]
+          res = run_mcp(base_reqs)
+
+          tools = res[2]["result"]["tools"]
+          names = [t["name"] for t in tools]
+          total_tools = len(names)
+          upstream_tools = total_tools - 12
+
+          if len(set(names)) != total_tools:
+              seen = set()
+              dups = sorted({n for n in names if n in seen or seen.add(n)})
+              failures.append(f"Tool name collision(s) between upstream and craft-zr-plus: {dups}")
+
+          over = sorted(n for n in names if len(n) > 30)
+          if over:
+              failures.append(f"Tool name(s) > 30 chars (exceeds Antigravity 64-char limit, add alias in craft-zr-plus): {over}")
+
+          if "error" in res[4]:
+              failures.append(f"core_target_triage failed: {res[4]}")
+          else:
+              t4_txt = json.dumps(res[4]).lower()
+              if "arm64" not in t4_txt and "aarch64" not in t4_txt:
+                  failures.append(f"core_target_triage unexpected output: {t4_txt[:300]}")
+
+          prompts = res[3].get("result", {}).get("prompts", [])
+          req_prompts = [
+              p for p in prompts
+              if any(a.get("required") for a in p.get("arguments", []))
+          ]
+          if req_prompts:
+              p_reqs = [
+                  {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci-gate-prompts","version":"1"}}},
+                  {"jsonrpc":"2.0","method":"notifications/initialized"},
+              ]
+              for idx, p in enumerate(req_prompts, start=10):
+                  p_reqs.append({"jsonrpc":"2.0","id":idx,"method":"prompts/get","params":{"name":p["name"],"arguments":{}}})
+              p_res = run_mcp(p_reqs)
+              for idx, p in enumerate(req_prompts, start=10):
+                  ans = p_res.get(idx, {})
+                  if "error" in ans or not ans.get("result", {}).get("messages"):
+                      req_arg_names = [a["name"] for a in p.get("arguments", []) if a.get("required")]
+                      failures.append(
+                          f"Prompt '{p['name']}' (required args: {req_arg_names}) failed with empty args; "
+                          f"add defaults in PROMPT_REQUIRED_DEFAULTS in craft-zr-plus/src/main.rs. Response: {ans}"
+                      )
+
+          if failures:
+              report = "\n".join(f"- {f}" for f in failures)
+              open(os.path.join(os.environ["RUNNER_TEMP"], "gate_failure.txt"), "w", encoding="utf-8").write(report)
+              print("SAFETY GATE FAILED:\n" + report, file=sys.stderr)
+              sys.exit(1)
+
+          print(f"E2E SAFETY GATE PASS: {total_tools} total tools ({upstream_tools} upstream + 12 craft-zr-plus), all <= 30 chars, {len(req_prompts)} required-arg prompts verified!")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"total_tools={total_tools}\n")
+              out.write(f"upstream_tools={upstream_tools}\n")
+              out.write(f"required_prompts={len(req_prompts)}\n")
+          PY
+
+      - name: Open review issue on safety gate failure (non-dry-run only)
+        if: failure() && steps.detect.outputs.needs_update == 'true' && steps.detect.outputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+        run: |
+          if [ -f "$RUNNER_TEMP/gate_failure.txt" ]; then
+            TITLE="[Auto-Update] Craft Anything ${UPSTREAM_TAG} needs manual review"
+            EXISTING="$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')"
+            BODY=$(printf "Automated update to upstream **storytold/craft-anything %s** stopped at the fail-closed E2E safety gate so \`main\` was not modified.\n\n### Findings\n%s\n\nWorkflow run: %s/%s/actions/runs/%s\n" \
+              "$UPSTREAM_TAG" "$(cat "$RUNNER_TEMP/gate_failure.txt")" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "$BODY"
+            else
+              gh issue create --title "$TITLE" --body "$BODY"
+            fi
+          fi
+
+      - name: Sync metadata, catalog.json, README, and repack craft-anything.zip
+        if: steps.detect.outputs.needs_update == 'true'
+        env:
+          CURRENT_CORE: ${{ steps.detect.outputs.current_core }}
+          UPSTREAM_VER: ${{ steps.detect.outputs.upstream_ver }}
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          TOTAL_TOOLS: ${{ steps.e2e.outputs.total_tools }}
+          UPSTREAM_TOOLS: ${{ steps.e2e.outputs.upstream_tools }}
+        run: |
+          set -euo pipefail
+          PACK_DIR="plugins/craft-anything/pack"
+          rm -f "$PACK_DIR/mcp/bin/craft-plus-mcp"
+          cp -f "$RUNNER_TEMP/craft-zr-plus.arm64" "$PACK_DIR/mcp/bin/craft-zr-plus"
+          cp -f "$RUNNER_TEMP/craft-anything-cli.arm64" "$PACK_DIR/mcp/bin/craft-anything-cli"
+          chmod 755 "$PACK_DIR/mcp/bin/craft-zr-plus" "$PACK_DIR/mcp/bin/craft-anything-cli"
+
+          python3 - <<'PY'
+          import datetime, json, os, re, zipfile
+
+          cur_core = os.environ["CURRENT_CORE"]
+          new_core = os.environ["UPSTREAM_VER"]
+          new_ver = os.environ["TARGET_VER"]
+          total_tools = int(os.environ["TOTAL_TOOLS"])
+          upstream_tools = int(os.environ["UPSTREAM_TOOLS"])
+          other_mcp_tools = 96 + 10 + 12 + 12 + 12
+          catalog_total_tools = other_mcp_tools + total_tools
+
+          pack_dir = "plugins/craft-anything/pack"
+          zip_path = "plugins/craft-anything/craft-anything.zip"
+
+          # 1. Update plugin.json
+          pj_path = os.path.join(pack_dir, "plugin.json")
+          pj = json.load(open(pj_path, encoding="utf-8"))
+          old_desc = pj["description"]
+          m_old_tools = re.search(r"(\d+)\s+native ARM64 Rust MCP tools", old_desc)
+          old_total = int(m_old_tools.group(1)) if m_old_tools else 346
+          old_upstream = old_total - 12
+
+          pj["version"] = new_ver
+          pj["description"] = re.sub(
+              r"^\d+\s+native ARM64 Rust MCP tools \(upstream Craft Anything v[0-9.]+ \+ craft-zr-plus\)",
+              f"{total_tools} native ARM64 Rust MCP tools (upstream Craft Anything v{new_core} + craft-zr-plus)",
+              old_desc,
+          )
+          with open(pj_path, "w", encoding="utf-8") as f:
+              json.dump(pj, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          # 2. Update text files inside pack/
+          def patch_text(path):
+              txt = open(path, encoding="utf-8").read()
+              txt = txt.replace(f"{cur_core}-zr", new_ver)
+              txt = txt.replace(f"v{cur_core}", f"v{new_core}")
+              txt = re.sub(rf"\b{old_total}\b", str(total_tools), txt)
+              txt = re.sub(rf"\b{old_upstream}\b", str(upstream_tools), txt)
+              open(path, "w", encoding="utf-8").write(txt)
+
+          for rel in [
+              "README.md",
+              "install-plugin.sh",
+              "mcp/bin/start-mcp.sh",
+              "rules/AGENTS.md",
+              "skills/craft-anything/SKILL.md",
+              "skills/craft-rebuild/SKILL.md",
+              "skills/ghidra-arm64/SKILL.md",
+          ]:
+              patch_text(os.path.join(pack_dir, rel))
+
+          # 3. Update root README.md
+          root_readme = open("README.md", encoding="utf-8").read()
+          root_readme = re.sub(
+              r"MCP%20tools-\d+-22D3EE",
+              f"MCP%20tools-{catalog_total_tools}-22D3EE",
+              root_readme,
+          )
+          root_readme = re.sub(
+              r'alt="\d+ MCP tools"',
+              f'alt="{catalog_total_tools} MCP tools"',
+              root_readme,
+          )
+          root_readme = re.sub(
+              r"## Included plugins \(8 plugins, \d+ MCP tools",
+              f"## Included plugins (8 plugins, {catalog_total_tools} MCP tools",
+              root_readme,
+          )
+          root_readme = re.sub(
+              r"(\*\*ZR Craft Anything\*\* \(`craft-anything`\) \| `)[0-9.]+-zr(` \| )\d+( \| Pure-Rust upstream `v)[0-9.]+(`)",
+              rf"\g<1>{new_ver}\g<2>{total_tools}\g<3>{new_core}\g<4>",
+              root_readme,
+          )
+          open("README.md", "w", encoding="utf-8").write(root_readme)
+
+          # 4. Sync catalog.json
+          cat_path = "catalog.json"
+          cat = json.load(open(cat_path, encoding="utf-8"))
+          readme_txt = open(os.path.join(pack_dir, "README.md"), encoding="utf-8").read()
+          rules_txt = open(os.path.join(pack_dir, "rules", "AGENTS.md"), encoding="utf-8").read()
+          skill_txt = open(os.path.join(pack_dir, "skills", "craft-anything", "SKILL.md"), encoding="utf-8").read()
+          m_sk = re.search(r"(?m)^description:\s*(.+)$", skill_txt)
+          skill_desc = m_sk.group(1).strip() if m_sk else ""
+
+          logo_url = f"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v={new_ver}"
+          arch_url = f"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/craft-anything.zip?v={new_ver}"
+          cat["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          for c in cat["search"]["customizations"]:
+              if c["id"] == "antigravity-android-zr/plugin/craft-anything":
+                  c["version"] = new_ver
+                  c["description"] = pj["description"]
+                  c["logo"] = logo_url
+                  c["source"]["archive"]["url"] = arch_url
+
+          det = cat["details"]["antigravity-android-zr/plugin/craft-anything"]
+          det["customization"]["version"] = new_ver
+          det["customization"]["description"] = pj["description"]
+          det["customization"]["logo"] = logo_url
+          det["customization"]["source"]["archive"]["url"] = arch_url
+
+          pl = det["plugin"]
+          pl["version"] = new_ver
+          pl["description"] = pj["description"]
+          pl["logo"] = logo_url
+          pl["readme"] = readme_txt
+          for sk in pl["skills"]:
+              if sk["name"] == "craft-anything" and skill_desc:
+                  sk["description"] = skill_desc
+              elif sk["name"] == "craft-rebuild":
+                  sk["description"] = re.sub(r"v[0-9]+\.[0-9]+\.[0-9]+", f"v{new_core}", sk["description"])
+          for srv in pl["mcpServers"]:
+              srv["pluginVersion"] = new_ver
+          pl["rules"][0]["textMemory"]["content"] = rules_txt
+
+          with open(cat_path, "w", encoding="utf-8") as f:
+              json.dump(cat, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          # 5. Repack craft-anything.zip preserving ghidra-arm64 binaries and verifying CRC + 0755
+          preserved = {}
+          with zipfile.ZipFile(zip_path, "r") as zin:
+              for info in zin.infolist():
+                  if info.is_dir() or info.filename == "mcp/bin/craft-plus-mcp":
+                      continue
+                  disk = os.path.join(pack_dir, info.filename)
+                  if not os.path.exists(disk) and info.filename.startswith("mcp/bin/ghidra-arm64/"):
+                      preserved[info.filename] = zin.read(info.filename)
+
+          tmp_zip = zip_path + ".tmp"
+          written = set()
+          with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
+              for dp, dirs, files in os.walk(pack_dir):
+                  dirs[:] = sorted(d for d in dirs if d not in ("target", "__pycache__", ".git"))
+                  for fn in sorted(files):
+                      if fn.endswith(".pyc") or fn == ".DS_Store" or fn == "craft-plus-mcp":
+                          continue
+                      full = os.path.join(dp, fn)
+                      rel = os.path.relpath(full, pack_dir).replace("\\", "/")
+                      is_exec = rel.startswith("bin/") or rel.startswith("mcp/bin/") or "/bin/" in rel or rel.endswith(".sh")
+                      zi = zipfile.ZipInfo(rel)
+                      zi.compress_type = zipfile.ZIP_DEFLATED
+                      zi.external_attr = ((0o100755 if is_exec else 0o100644) << 16)
+                      with open(full, "rb") as f:
+                          zout.writestr(zi, f.read())
+                      written.add(rel)
+              for rel, data in sorted(preserved.items()):
+                  if rel in written:
+                      continue
+                  is_exec = rel.startswith("bin/") or rel.startswith("mcp/bin/") or "/bin/" in rel or rel.endswith(".sh")
+                  zi = zipfile.ZipInfo(rel)
+                  zi.compress_type = zipfile.ZIP_DEFLATED
+                  zi.external_attr = ((0o100755 if is_exec else 0o100644) << 16)
+                  zout.writestr(zi, data)
+                  written.add(rel)
+
+          os.replace(tmp_zip, zip_path)
+          with zipfile.ZipFile(zip_path, "r") as zchk:
+              assert zchk.testzip() is None
+              names = set(zchk.namelist())
+              for req in [
+                  "mcp/bin/craft-zr-plus",
+                  "mcp/bin/craft-anything-cli",
+                  "mcp/bin/ghidra-arm64/decompile",
+                  "mcp/bin/ghidra-arm64/sleigh",
+                  "LICENSE",
+                  "NOTICE",
+              ]:
+                  assert req in names, f"Missing required zip entry: {req}"
+              assert "mcp/bin/craft-plus-mcp" not in names
+              for info in zchk.infolist():
+                  if not info.is_dir():
+                      r = info.filename
+                      if r.startswith("bin/") or r.startswith("mcp/bin/") or "/bin/" in r or r.endswith(".sh"):
+                          assert ((info.external_attr >> 16) & 0o111) == 0o111, f"Missing +x on {r}"
+          print(f"Repacked {zip_path}: {len(written)} files, {os.path.getsize(zip_path)} bytes, CRC & 0755 verified!")
+          PY
+          sha256sum plugins/craft-anything/craft-anything.zip
+
+      - name: Commit and push updated plugin to main
+        if: steps.detect.outputs.needs_update == 'true' && steps.detect.outputs.dry_run != 'true'
+        env:
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+          TOTAL_TOOLS: ${{ steps.e2e.outputs.total_tools }}
+          UPSTREAM_TOOLS: ${{ steps.e2e.outputs.upstream_tools }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md catalog.json plugins/craft-anything/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(craft-anything): auto-update upstream to ${UPSTREAM_TAG} (${TARGET_VER}, ${TOTAL_TOOLS} tools)" \
+            -m "Cross-compiled upstream storytold/craft-anything ${UPSTREAM_TAG} (${UPSTREAM_TOOLS} tools) + craft-zr-plus (12 tools) for aarch64-linux-android and verified via live E2E MCP safety gate."
+          git push origin main
+
+      - name: Write workflow summary
+        if: always()
+        env:
+          NEEDS_UPDATE: ${{ steps.detect.outputs.needs_update }}
+          CURRENT_VER: ${{ steps.detect.outputs.current_ver }}
+          TARGET_VER: ${{ steps.detect.outputs.target_plugin_ver }}
+          UPSTREAM_TAG: ${{ steps.detect.outputs.upstream_tag }}
+          TOTAL_TOOLS: ${{ steps.e2e.outputs.total_tools }}
+          DRY_RUN: ${{ steps.detect.outputs.dry_run }}
+        run: |
+          {
+            echo "## ZR Craft Anything Auto-Updater"
+            echo "- **Current plugin version:** \`${CURRENT_VER}\`"
+            echo "- **Upstream release:** \`${UPSTREAM_TAG}\` -> \`${TARGET_VER}\`"
+            echo "- **Dry run:** \`${DRY_RUN:-false}\`"
+            echo "- **Update triggered:** \`${NEEDS_UPDATE}\`"
+            if [ -n "${TOTAL_TOOLS:-}" ]; then
+              echo "- **Verified unified MCP tools:** \`${TOTAL_TOOLS}\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

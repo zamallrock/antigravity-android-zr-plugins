@@ -1,0 +1,17 @@
+{
+  "name": "zr-ponytail",
+  "displayName": "ZR Ponytail",
+  "version": "5.4.1-zr",
+  "description": "Lazy senior dev mode for Antigravity ZR: smallest complete diff, reuse-first codebase map, 7 slash skills (/zrponytail, review, audit, debt, gain, task-to-pr, help), native ARM64 Rust lifecycle hooks (0 MB idle RAM, no Node.js required), and optional ZR Band above the chat input.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/zrponytail-help",
+    "/zrponytail-review uncommitted",
+    "/zrponytail-audit"
+  ],
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://github.com/DietrichGebert/ponytail",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins"
+}

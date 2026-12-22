@@ -1,0 +1,17 @@
+{
+  "name": "zr-video-studio",
+  "displayName": "ZR Video 3D",
+  "version": "3.0.3-zr",
+  "description": "12 native ARM64 Rust MCP tools for 2D video editing and 3D animation on Android: headless Blender 5.0 (Cycles + OpenImageDenoise), procedural 3D Director skill, 48 kHz stereo Rust music/SFX DSP, and 2:3, 9:16, or 16:9 GPU h264_mediacodec rendering.",
+  "author": {
+    "name": "zamallrock"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a custom 3D animated short from scratch in Blender 5.0 with multiple cameras, studio lighting, and procedural music",
+    "Design a 3D product commercial or architectural walkthrough in Blender 5.0 with visual keyframe verification",
+    "Edit my video clips into vertical format with automatic silence removal, captions, and ducked background music"
+  ],
+  "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins"
+}

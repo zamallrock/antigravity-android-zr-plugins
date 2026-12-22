@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "peakcut": {
+      "command": "/system/bin/sh",
+      "args": [
+        "-c",
+        "H=\"${HOME:-/data/user/0/com.agy.zr/files}\"; for d in \"$H/.gemini/config/plugins/peakcut\" \"$H/.gemini/config/plugins\"/*; do [ -f \"$d/mcp/bin/peakcut-mcp\" ] && exec /system/bin/sh \"$d/mcp/bin/start-mcp.sh\" \"$@\"; done; exit 1",
+        "start-mcp.sh"
+      ]
+    }
+  }
+}

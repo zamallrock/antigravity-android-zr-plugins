@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="zr_bg" x1="28" y1="28" x2="484" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10152B"/>
+      <stop offset="55%" stop-color="#080A16"/>
+      <stop offset="100%" stop-color="#05060D"/>
+    </linearGradient>
+    <radialGradient id="zr_aurora_tl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 120) rotate(45) scale(290)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zr_aurora_br" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 380) rotate(45) scale(265)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#22D3EE" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zr_tile_rim" x1="30" y1="30" x2="482" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#64748B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.56"/>
+    </linearGradient>
+
+    <!-- Swatch theme fans (ZR Obsidian, ZR Slate Purple, ZR Titanium) -->
+    <linearGradient id="sw_obs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D1933"/>
+      <stop offset="100%" stop-color="#0E0F16"/>
+    </linearGradient>
+    <linearGradient id="sw_slate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B1F4D"/>
+      <stop offset="100%" stop-color="#12101C"/>
+    </linearGradient>
+    <linearGradient id="sw_ti" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#272D3D"/>
+      <stop offset="100%" stop-color="#111319"/>
+    </linearGradient>
+
+    <!-- Monochrome Titanium Robot ZR gradients -->
+    <radialGradient id="rb_shell" cx="38%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#646D7E"/>
+      <stop offset="38%" stop-color="#353B48"/>
+      <stop offset="78%" stop-color="#191C25"/>
+      <stop offset="100%" stop-color="#0E1016"/>
+    </radialGradient>
+    <linearGradient id="rb_rim" x1="120" y1="140" x2="340" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#64748B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="rb_visor" x1="160" y1="205" x2="310" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11131D"/>
+      <stop offset="40%" stop-color="#07080E"/>
+      <stop offset="100%" stop-color="#040509"/>
+    </linearGradient>
+    <radialGradient id="rb_ant_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#E2E8F0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rb_eye_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="rb_ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A4150"/>
+      <stop offset="100%" stop-color="#141720"/>
+    </linearGradient>
+    <linearGradient id="rb_visor_gloss" x1="150" y1="200" x2="255" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Official ZR Medallion gradients -->
+    <linearGradient id="zr_medal_bg" x1="330" y1="330" x2="454" y2="454" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18122E"/>
+      <stop offset="100%" stop-color="#070510"/>
+    </linearGradient>
+    <linearGradient id="zr_medal_ring" x1="318" y1="318" x2="466" y2="466" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="zr_top" x1="560" y1="305" x2="455" y2="642" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="zr_leg" x1="600" y1="560" x2="780" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#7E22CE"/>
+    </linearGradient>
+    <linearGradient id="zr_zbot" x1="295" y1="684" x2="580" y2="684" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="zr_zdiag" x1="520" y1="381" x2="215" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9D5FF"/>
+      <stop offset="48%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Antigravity ZR Base Squircle Tile -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_aurora_tl)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_aurora_br)"/>
+  <rect x="30" y="30" width="452" height="452" rx="106" stroke="url(#zr_tile_rim)" stroke-width="4"/>
+  <path d="M 148 33 H 364" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 3 Dark Theme Swatch Fan Cards Behind Robot (Obsidian, Slate Purple, Titanium) -->
+  <g transform="rotate(-14 148 210)">
+    <rect x="86" y="106" width="118" height="162" rx="22" fill="url(#sw_obs)" stroke="#9333EA" stroke-width="3.5" stroke-opacity="0.82"/>
+    <rect x="104" y="124" width="44" height="8" rx="4" fill="#9333EA"/>
+  </g>
+  <g transform="rotate(14 334 210)">
+    <rect x="276" y="104" width="118" height="162" rx="22" fill="url(#sw_ti)" stroke="#64748B" stroke-width="3.5" stroke-opacity="0.82"/>
+    <rect x="322" y="122" width="44" height="8" rx="4" fill="#22D3EE" fill-opacity="0.9"/>
+  </g>
+  <rect x="176" y="84" width="128" height="148" rx="22" fill="url(#sw_slate)" stroke="#C084FC" stroke-width="3" stroke-opacity="0.72"/>
+
+  <!-- Ambient Violet Halo behind Robot ZR -->
+  <ellipse cx="236" cy="272" rx="146" ry="126" fill="#9333EA" fill-opacity="0.16"/>
+
+  <!-- Antenna & Glowing White Tip LED -->
+  <line x1="236" y1="168" x2="236" y2="118" stroke="#94A3B8" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="236" cy="112" r="30" fill="url(#rb_ant_glow)"/>
+  <circle cx="236" cy="112" r="13.5" fill="#F8FAFC"/>
+  <circle cx="232" cy="108" r="4.5" fill="#FFFFFF"/>
+
+  <!-- Subtle Hood / Shoulders hint -->
+  <path d="M 142 396 C 142 350, 182 326, 236 326 C 290 326, 330 350, 330 396 L 330 418 C 330 426, 324 432, 316 432 L 156 432 C 148 432, 142 426, 142 418 Z" fill="#141620" stroke="#3B3F54" stroke-width="3"/>
+  <!-- Mini Purple ZR Accent on hoodie chest -->
+  <g transform="translate(236 392) scale(0.068) translate(-501.5 -512)" opacity="0.92">
+    <path d="M 544 554 L 672 554 L 830 730 L 700 730 Z" fill="#C084FC"/>
+    <path d="M 205 294 L 658 294 A 138 138 0 0 1 658 570 L 552 570 L 497 642 L 380 642 L 506 483 L 651 483 A 51 51 0 0 0 651 381 L 261 381 Z" fill="#9333EA"/>
+    <path d="M 288 730 L 362 638 L 580 638 L 580 730 Z" fill="#7E22CE"/>
+    <path d="M 445 381 L 564 381 L 292 730 L 173 730 Z" fill="#D8B4FE"/>
+  </g>
+
+  <!-- Robot Ear Cups (Left & Right with White Ring LEDs) -->
+  <rect x="92" y="218" width="38" height="94" rx="19" fill="url(#rb_ear)" stroke="#64748B" stroke-width="3"/>
+  <rect x="103" y="232" width="12" height="66" rx="6" fill="none" stroke="#E2E8F0" stroke-width="3.5" stroke-opacity="0.88"/>
+  <rect x="342" y="218" width="38" height="94" rx="19" fill="url(#rb_ear)" stroke="#64748B" stroke-width="3"/>
+  <rect x="357" y="232" width="12" height="66" rx="6" fill="none" stroke="#E2E8F0" stroke-width="3.5" stroke-opacity="0.88"/>
+
+  <!-- Robot ZR Matte Titanium Helmet -->
+  <rect x="116" y="156" width="240" height="206" rx="94" fill="url(#rb_shell)" stroke="url(#rb_rim)" stroke-width="4.5"/>
+  <!-- Soft top shell highlight -->
+  <path d="M 164 184 C 194 166, 278 166, 308 184" stroke="#E2E8F0" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Glossy Dark Visor -->
+  <rect x="142" y="196" width="188" height="132" rx="54" fill="url(#rb_visor)" stroke="#475569" stroke-width="3"/>
+  <!-- Visor curved glass reflection -->
+  <path d="M 162 246 C 168 214, 198 202, 236 202 C 254 202, 272 206, 286 214 C 242 216, 198 232, 162 260 Z" fill="url(#rb_visor_gloss)"/>
+
+  <!-- Expressive Glowing White Eyes & Subtle Smirk (Signature Robot ZR) -->
+  <rect x="180" y="242" width="34" height="44" rx="15" fill="url(#rb_eye_glow)"/>
+  <rect x="258" y="242" width="34" height="44" rx="15" fill="url(#rb_eye_glow)"/>
+  <path d="M 222 296 Q 238 308 256 294" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Official ZR Reactor Medallion Badge -->
+  <circle cx="392" cy="392" r="86" fill="#05060D"/>
+  <circle cx="392" cy="392" r="74" fill="url(#zr_medal_bg)" stroke="url(#zr_medal_ring)" stroke-width="5.5"/>
+  <circle cx="392" cy="392" r="64" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(392 392) scale(0.188) translate(-501.5 -512)">
+    <path d="M 544 554 L 672 554 L 830 730 L 700 730 Z" fill="url(#zr_leg)"/>
+    <path d="M 205 294 L 658 294 A 138 138 0 0 1 658 570 L 552 570 L 497 642 L 380 642 L 506 483 L 651 483 A 51 51 0 0 0 651 381 L 261 381 Z" fill="url(#zr_top)"/>
+    <path d="M 288 730 L 362 638 L 580 638 L 580 730 Z" fill="url(#zr_zbot)"/>
+    <path d="M 445 381 L 564 381 L 292 730 L 173 730 Z" fill="url(#zr_zdiag)"/>
+  </g>
+</svg>

@@ -1,0 +1,254 @@
+#!/system/bin/sh
+# zr-remotion-setup v4.0.550  -  Native Android ARM64 Remotion 4.0 Engine + Musl Compositor + Chromium Installer
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
+case "$SCRIPT_DIR" in
+    */.gemini/*) HOME="${SCRIPT_DIR%%/.gemini/*}" ;;
+    *) HOME="${HOME:-/data/user/0/com.agy.zr/files}" ;;
+esac
+PREFIX="${PREFIX:-$HOME/usr}"
+PLUGIN_DIR="$HOME/.gemini/config/plugins/zr-remotion"
+ENGINE_DIR="$PREFIX/opt/remotion-engine"
+MUSL_DIR="$ENGINE_DIR/musl-runtime"
+TMPDIR="$PREFIX/tmp"
+
+export HOME PREFIX TMPDIR
+/system/bin/mkdir -p "$TMPDIR" "$ENGINE_DIR" "$MUSL_DIR" "$PREFIX/bin"
+
+if [ -f "$PREFIX/lib/libandroid-support.so" ]; then
+    export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    PRELOAD_LIST=""
+    [ -f "$PREFIX/lib/libagy-go-dns.so" ] && PRELOAD_LIST="$PREFIX/lib/libagy-go-dns.so"
+    [ -f "$PREFIX/lib/libtermux-exec.so" ] && PRELOAD_LIST="${PRELOAD_LIST:+$PRELOAD_LIST:}$PREFIX/lib/libtermux-exec.so"
+    [ -n "$PRELOAD_LIST" ] && export LD_PRELOAD="$PRELOAD_LIST"
+fi
+[ -f "$PREFIX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem" && export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+[ -f "$PREFIX/etc/tls/openssl.cnf" ] && export OPENSSL_CONF="$PREFIX/etc/tls/openssl.cnf"
+[ -d "$PREFIX/etc/fonts" ] && export FONTCONFIG_PATH="$PREFIX/etc/fonts"
+export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
+
+echo "================================================================="
+echo " ZR Remotion v4.0.550  -  ARM64 Engine Setup"
+echo "================================================================="
+
+echo "[1/4] Verifying native ARM64 nodejs, chromium & ffmpeg..."
+NEED_PKG=""
+command -v node >/dev/null 2>&1 || NEED_PKG="$NEED_PKG nodejs"
+[ -x "$PREFIX/bin/chromium" ] || [ -x "$PREFIX/bin/chromium-browser" ] || NEED_PKG="$NEED_PKG chromium"
+command -v ffmpeg >/dev/null 2>&1 || NEED_PKG="$NEED_PKG ffmpeg"
+
+if [ -n "$NEED_PKG" ]; then
+    echo "  -> Installing via pkg:$NEED_PKG"
+    if grep -q "apt install" "$PREFIX/bin/pkg" 2>/dev/null; then
+        case " $NEED_PKG " in
+            *" chromium "*)
+                if [ ! -f "$PREFIX/etc/apt/sources.list.d/tur.list" ] && [ ! -f "$PREFIX/etc/apt/sources.list.d/x11.list" ]; then
+                    echo "  -> Enabling tur-repo for lighter ARM64 Chromium (~100 MB smaller than x11-repo)..."
+                    pkg update
+                    pkg install -y tur-repo || pkg install -y x11-repo
+                fi
+                ;;
+        esac
+        pkg update
+        # shellcheck disable=SC2086
+        if ! pkg install -y $NEED_PKG; then
+            case " $NEED_PKG " in
+                *" chromium "*)
+                    echo "  -> Retrying Chromium via x11-repo fallback..."
+                    pkg install -y x11-repo && pkg update
+                    # shellcheck disable=SC2086
+                    pkg install -y $NEED_PKG
+                    ;;
+                *) exit 1 ;;
+            esac
+        fi
+    else
+        pkg update
+        # shellcheck disable=SC2086
+        pkg install $NEED_PKG
+    fi
+else
+    echo "  -> nodejs, chromium & ffmpeg already installed."
+fi
+
+# Configure low-RAM Android headless defaults for Termux chromium-launcher.sh
+if [ -x "$PREFIX/bin/chromium-browser" ] || [ -x "$PREFIX/bin/chromium" ]; then
+    /system/bin/mkdir -p "$PREFIX/etc/chromium" 2>/dev/null || true
+    if [ ! -f "$PREFIX/etc/chromium/zr-low-ram.conf" ]; then
+        cat > "$PREFIX/etc/chromium/zr-low-ram.conf" <<'CHREOF'
+# Antigravity ZR low-RAM Android defaults for headless Chromium
+CHROMIUM_FLAGS="${CHROMIUM_FLAGS:+$CHROMIUM_FLAGS }--no-sandbox --disable-dev-shm-usage --disable-extensions --disable-background-networking --renderer-process-limit=1"
+CHREOF
+    fi
+fi
+
+echo "[2/4] Installing shared Remotion 4.0 packages in $ENGINE_DIR..."
+cat > "$ENGINE_DIR/package.json" <<'EOF'
+{
+  "name": "zr-remotion-android-engine",
+  "version": "4.0.550",
+  "private": true,
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/captions": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/noise": "4.0.550",
+    "@remotion/paths": "4.0.550",
+    "@remotion/player": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/shapes": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "@types/react": "^19.0.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.550",
+    "typescript": "^5.8.2"
+  }
+}
+EOF
+
+cd "$ENGINE_DIR"
+npm install --no-audit --no-fund --prefer-offline
+
+REMOTION_VER="$(node -p "require('./node_modules/remotion/package.json').version")"
+echo "  -> Installed Remotion v$REMOTION_VER"
+
+# Ensure @esbuild/linux-arm64 resolves to @esbuild/android-arm64 when process.platform is spoofed to 'linux'
+if [ -d "$ENGINE_DIR/node_modules/@esbuild/android-arm64" ] && [ ! -e "$ENGINE_DIR/node_modules/@esbuild/linux-arm64" ]; then
+    ln -s android-arm64 "$ENGINE_DIR/node_modules/@esbuild/linux-arm64"
+fi
+
+echo "[3/4] Provisioning Alpine musl ARM64 micro-runtime (~2 MB) for Remotion Rust compositor..."
+ALPINE_BASE="https://dl-cdn.alpinelinux.org/alpine/v3.20/main/aarch64"
+WORK_TMP="$TMPDIR/remotion-musl-build-$$"
+/system/bin/mkdir -p "$WORK_TMP/extract"
+
+if [ ! -x "$MUSL_DIR/libc.musl-aarch64.so.1" ] || [ ! -f "$MUSL_DIR/libstdc++.so.6" ] || [ ! -f "$MUSL_DIR/libz.so.1" ]; then
+    curl -fsSL "$ALPINE_BASE/" -o "$WORK_TMP/index.html"
+    MUSL_APK="$(grep -oE 'href="musl-1\.[^"]*\.apk"' "$WORK_TMP/index.html" | cut -d'"' -f2 | grep -v -E 'dev|dbg|utils|fts|obstack|locales' | head -n 1)"
+    GCC_APK="$(grep -oE 'href="libgcc-[0-9][^"]*\.apk"' "$WORK_TMP/index.html" | cut -d'"' -f2 | grep -v -E 'dev|dbg' | head -n 1)"
+    STDCPP_APK="$(grep -i 'libstdc' "$WORK_TMP/index.html" | grep -oE 'href="[^"]*\.apk"' | cut -d'"' -f2 | grep -v -E 'dev|dbg' | head -n 1)"
+    ZLIB_APK="$(grep -oE 'href="zlib-1\.[^"]*\.apk"' "$WORK_TMP/index.html" | cut -d'"' -f2 | grep -v -E 'dev|dbg|doc|static' | head -n 1)"
+
+    for apk in "$MUSL_APK" "$GCC_APK" "$STDCPP_APK" "$ZLIB_APK"; do
+        echo "  -> Downloading $apk"
+        curl -fsSL "$ALPINE_BASE/$apk" -o "$WORK_TMP/pkg.apk"
+        tar -xzf "$WORK_TMP/pkg.apk" -C "$WORK_TMP/extract" 2>/dev/null || true
+    done
+    cp -a "$WORK_TMP"/extract/lib/*.so* "$WORK_TMP"/extract/usr/lib/*.so* "$MUSL_DIR"/ 2>/dev/null || true
+    if [ -f "$MUSL_DIR/ld-musl-aarch64.so.1" ] && [ ! -e "$MUSL_DIR/libc.musl-aarch64.so.1" ]; then
+        ln -s ld-musl-aarch64.so.1 "$MUSL_DIR/libc.musl-aarch64.so.1"
+    fi
+    chmod 0755 "$MUSL_DIR"/*.so* 2>/dev/null || true
+fi
+
+echo "[4/4] Installing & wrapping @remotion/compositor-linux-arm64-musl@$REMOTION_VER..."
+COMP_TGZ_URL="https://registry.npmjs.org/@remotion/compositor-linux-arm64-musl/-/compositor-linux-arm64-musl-${REMOTION_VER}.tgz"
+curl -fsSL "$COMP_TGZ_URL" -o "$WORK_TMP/compositor.tgz"
+/system/bin/mkdir -p "$WORK_TMP/comp"
+tar -xzf "$WORK_TMP/compositor.tgz" -C "$WORK_TMP/comp"
+
+RAW_COMP_DIR="$ENGINE_DIR/compositor-raw"
+/system/bin/rm -rf "$RAW_COMP_DIR"
+/system/bin/mkdir -p "$RAW_COMP_DIR"
+cp -a "$WORK_TMP/comp/package"/. "$RAW_COMP_DIR"/
+cp -a "$MUSL_DIR"/*.so* "$RAW_COMP_DIR"/
+chmod 0755 "$RAW_COMP_DIR/remotion" "$RAW_COMP_DIR/ffmpeg" "$RAW_COMP_DIR/ffprobe" "$RAW_COMP_DIR/libc.musl-aarch64.so.1"
+
+for variant in compositor-linux-arm64-musl compositor-linux-arm64-gnu; do
+    DEST_PKG="$ENGINE_DIR/node_modules/@remotion/$variant"
+    /system/bin/rm -rf "$DEST_PKG"
+    /system/bin/mkdir -p "$DEST_PKG"
+    cp -f "$RAW_COMP_DIR/index.js" "$RAW_COMP_DIR/index.mjs" "$RAW_COMP_DIR/index.d.ts" "$DEST_PKG"/ 2>/dev/null || true
+    cat > "$DEST_PKG/package.json" <<EOF
+{
+  "name": "@remotion/$variant",
+  "version": "$REMOTION_VER",
+  "main": "index.js",
+  "module": "index.mjs",
+  "types": "index.d.ts"
+}
+EOF
+    for tool in remotion ffmpeg ffprobe; do
+        cat > "$DEST_PKG/$tool" <<EOF
+#!/system/bin/sh
+unset LD_PRELOAD LD_LIBRARY_PATH 2>/dev/null || true
+export TMPDIR="$TMPDIR"
+exec "$RAW_COMP_DIR/libc.musl-aarch64.so.1" --library-path "$RAW_COMP_DIR" "$RAW_COMP_DIR/$tool" "\$@"
+EOF
+        chmod 0755 "$DEST_PKG/$tool"
+    done
+done
+
+/system/bin/rm -rf "$WORK_TMP"
+
+echo "[5/5] Applying Android ARM64 Headless Chromium rAF & single-surface stability patches..."
+node - "$ENGINE_DIR" <<'PATCH_EOF'
+const fs = require("fs");
+const path = require("path");
+const engine = process.argv[2];
+
+// 1. Activate newly created CDP page immediately so headless tabs never start occluded
+for (const rel of [
+  "node_modules/@remotion/renderer/dist/browser/Browser.js",
+  "node_modules/@remotion/renderer/dist/esm/index.mjs",
+]) {
+  const p = path.join(engine, rel);
+  if (!fs.existsSync(p)) continue;
+  let txt = fs.readFileSync(p, "utf8");
+  if (!txt.includes("Target.activateTarget', { targetId })") && !txt.includes('Target.activateTarget", { targetId })')) {
+    txt = txt.replace(
+      /browserContextId:\s*undefined,?\s*\}\);/,
+      (m) => `${m}\n        await this.connection.send('Target.activateTarget', { targetId }).catch(() => {});`
+    );
+    fs.writeFileSync(p, txt);
+  }
+}
+
+// 2. Use timer-driven polling in DOMWorld waitForFunction so <1GB MemAvailable never freezes rAF
+for (const rel of [
+  "node_modules/@remotion/renderer/dist/browser/DOMWorld.js",
+  "node_modules/@remotion/renderer/dist/esm/index.mjs",
+]) {
+  const p = path.join(engine, rel);
+  if (!fs.existsSync(p)) continue;
+  let txt = fs.readFileSync(p, "utf8");
+  if (txt.includes("requestAnimationFrame(onRaf);")) {
+    txt = txt.replace(/requestAnimationFrame\(onRaf\);/g, "setTimeout(onRaf, 8);");
+    fs.writeFileSync(p, txt);
+  }
+}
+
+// 3. Add 20ms fallback alongside requestAnimationFrame in studio renderEntry
+for (const rel of [
+  "node_modules/@remotion/studio/dist/esm/renderEntry.mjs",
+  "node_modules/@remotion/studio/dist/renderEntry.js",
+]) {
+  const p = path.join(engine, rel);
+  if (!fs.existsSync(p)) continue;
+  let txt = fs.readFileSync(p, "utf8");
+  if (!txt.includes("__zrCleared")) {
+    txt = txt
+      .replace(
+        /requestAnimationFrame\(\(\)\s*=>\s*\{\s*globalContinueRender\(delay\);\s*\}\);/,
+        "let __zrCleared = false; const __zrDone = () => { if (!__zrCleared) { __zrCleared = true; globalContinueRender(delay); } }; requestAnimationFrame(__zrDone); setTimeout(__zrDone, 20);"
+      )
+      .replace(
+        /requestAnimationFrame\(\(\)\s*=>\s*\{\s*\(0,\s*remotion_1\.continueRender\)\(delay\);\s*\}\);/,
+        "let __zrCleared = false; const __zrDone = () => { if (!__zrCleared) { __zrCleared = true; (0, remotion_1.continueRender)(delay); } }; requestAnimationFrame(__zrDone); setTimeout(__zrDone, 20);"
+      );
+    fs.writeFileSync(p, txt);
+  }
+}
+PATCH_EOF
+
+# Smoke-test ported compositor FFmpeg
+"$ENGINE_DIR/node_modules/@remotion/compositor-linux-arm64-musl/ffmpeg" -version | head -n 1
+
+echo "================================================================="
+echo " ZR Remotion v4.0.550 Engine READY!"
+echo " Engine Path : $ENGINE_DIR"
+echo " Remotion    : v$REMOTION_VER (ARM64 musl compositor + Chromium)"
+echo "================================================================="

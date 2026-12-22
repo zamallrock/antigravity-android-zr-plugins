@@ -1,0 +1,794 @@
+{
+  "schema": 1,
+  "marketplace": "antigravity-android-zr",
+  "updatedAt": "2026-12-21T05:11:27Z",
+  "search": {
+    "groups": [
+      {
+        "id": "built-for-android-zr",
+        "displayName": "Built for Antigravity ZR",
+        "description": "8 proven native ARM64 plugins in English ZR Edition for Antigravity ZR on stock Android.",
+        "memberIds": [
+          "antigravity-android-zr/plugin/zr-theme",
+          "antigravity-android-zr/plugin/github",
+          "antigravity-android-zr/plugin/zr-ponytail",
+          "antigravity-android-zr/plugin/zr-remotion",
+          "antigravity-android-zr/plugin/zr-video-studio",
+          "antigravity-android-zr/plugin/peakcut",
+          "antigravity-android-zr/plugin/craft-anything",
+          "antigravity-android-zr/plugin/zr-office"
+        ]
+      }
+    ],
+    "customizations": [
+      {
+        "id": "antigravity-android-zr/plugin/zr-theme",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Theme",
+        "description": "Three WCAG AA dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with true transparent RGBA Home robot, Animated WebP Chat robot on Desktop, and live-expressive dual-monitor Chat robot on Android powered by pure-std Rust hooks.",
+        "version": "1.0.13-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.13-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
+        "repository": "https://github.com/zamallrock/antigravity-zr-theme",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/zr-theme.zip?v=1.0.13-zr"
+          }
+        },
+        "suggestedPrompts": []
+      },
+      {
+        "id": "antigravity-android-zr/plugin/github",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR GitHub",
+        "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "version": "2.4.1-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.1-android-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.1-android-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Check my GitHub authentication status and list my recent repositories",
+          "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+          "Create a new branch, commit updated files, and open a pull request"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-ponytail",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Ponytail",
+        "description": "Lazy senior dev mode for Antigravity ZR: smallest complete diff, reuse-first 15-language codebase map, 7 slash skills (/zrponytail, review, audit, debt, gain, task-to-pr, help), native ARM64 Rust lifecycle hooks (0 MB idle RAM, no Node.js required), and optional ZR Band above the chat input.",
+        "version": "5.4.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-ponytail/pack/assets/logo.svg?v=5.4.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/DietrichGebert/ponytail",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-ponytail/zr-ponytail.zip?v=5.4.1-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "/zrponytail-help",
+          "/zrponytail-review uncommitted",
+          "/zrponytail-audit"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-remotion",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Remotion",
+        "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+        "version": "4.0.550-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v=4.0.550-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://www.remotion.dev",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/zr-remotion.zip?v=4.0.550-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+          "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+          "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-video-studio",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Video 3D",
+        "description": "12 native ARM64 Rust MCP tools for 2D video editing and 3D animation on Android: headless Blender 5.0 (Cycles + OpenImageDenoise), procedural 3D Director skill, 48 kHz stereo Rust music/SFX DSP, and 2:3, 9:16, or 16:9 GPU h264_mediacodec rendering.",
+        "version": "3.0.3-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-video-studio/pack/assets/logo.svg?v=3.0.3-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-video-studio/zr-video-studio.zip?v=3.0.3-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a custom 3D animated short from scratch in Blender 5.0 with multiple cameras, studio lighting, and procedural music",
+          "Design a 3D product commercial or architectural walkthrough in Blender 5.0 with visual keyframe verification",
+          "Edit my video clips into vertical format with automatic silence removal, captions, and ducked background music"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/peakcut",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR PeakCut",
+        "description": "12 native ARM64 Rust MCP tools and PeakCut Pro engine for Android: real-time live stream clipping (YouTube, Twitch, Kick) and VOD/podcast clipping into vertical Shorts with active face tracking (auto_face), split-screen, karaoke captions, GPU h264_mediacodec, offline sherpa-onnx + Cloud Whisper, and local Web Studio (127.0.0.1:8765).",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/peakcut/pack/assets/logo.svg?v=1.0.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/peakcut/peakcut.zip?v=1.0.1-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Launch the PeakCut Pro Web Studio on 127.0.0.1:8765 and check Android GPU encoding and offline speech model status",
+          "Monitor a live Twitch, Kick, or YouTube stream in real time with active face tracking and dynamic karaoke captions",
+          "Clip the top viral highlights from this YouTube VOD into vertical Shorts with auto_face and export them to Android Gallery"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/craft-anything",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Craft Anything",
+        "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+        "version": "0.7.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v=0.7.0-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.7.0-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+          "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+          "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-office",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Office",
+        "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/pack/assets/logo.svg?v=1.0.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/zr-office.zip?v=1.0.1-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+          "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+          "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+          "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+        ]
+      }
+    ]
+  },
+  "details": {
+    "antigravity-android-zr/plugin/github": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/github",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR GitHub",
+        "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "version": "2.4.1-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.1-android-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.1-android-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Check my GitHub authentication status and list my recent repositories",
+          "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+          "Create a new branch, commit updated files, and open a pull request"
+        ]
+      },
+      "plugin": {
+        "name": "github",
+        "displayName": "ZR GitHub",
+        "version": "2.4.1-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.1-android-zr",
+        "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "readme": "# ZR GitHub (`v2.4.1-android-zr`) - Native ARM64 MCP Server & Git/OAuth Bridge for Android\n\nNative **ARM64 (`aarch64`)** plugin for **Antigravity ZR for Android** that runs GitHub's official **`github-mcp-server` (`v2.4.1`) with all 96 MCP tools** locally without Docker, combining automatic credential discovery (`gh`, `.netrc`, PAT) with Android Bionic fixes for `git` and `gh`.\n\n## Why Native ARM64 on Android?\n\nOn desktop, running GitHub's local MCP server usually requires **Docker** (`ghcr.io/github/github-mcp-server`), which cannot run on stock Android devices. This **Built for Antigravity ZR** edition includes:\n\n| Component | Description |\n| :--- | :--- |\n| **`github-mcp-server` (`v2.4.1` ARM64)** | Native `aarch64` binary with all **21 toolsets enabled (96 MCP tools)**: Repositories, Branches, Commits, Pull Requests, Code Review, Issues, GitHub Actions CI/CD, Dependabot, Code Security, Discussions, Gists, and Projects. |\n| **Auto-Credential Discovery (`<2 ms`)** | `start-mcp.sh` automatically detects existing tokens from `~/.config/gh/hosts.yml`, `~/.netrc`, `~/.config/github-mcp/token`, or `GITHUB_PERSONAL_ACCESS_TOKEN` / `GH_TOKEN`. |\n| **`github-mcp-setup` (1 Command)** | Installs `git` and `gh` if missing, launches GitHub OAuth device flow (`https://github.com/login/device`) directly in your Android browser via `xdg-open`, and configures `GODEBUG=netdns=cgo`, `GIT_EXEC_PATH`, and `~/.netrc` (`0600`) so `git push` works reliably without `/bin/sh` or DNS failures. |\n| **Always-Green Zero-Day Mode** | On a fresh phone before signing in, the MCP server starts in `<1 s` with green status and exposes `github_android_status` to guide 1-command OAuth login. |\n\n## Quick Activation\n\n1. Install with one tap from **Plugins / Marketplace -> Built for Antigravity ZR -> GitHub ZR (ARM64)**.\n2. If you already signed in with `gh` on this device, **all 96 tools activate immediately**.\n3. If you have not linked your GitHub account yet, run once in terminal:\n\n```bash\ngithub-mcp-setup\n```\n",
+        "skills": [
+          {
+            "name": "github",
+            "description": "Native Android ARM64 GitHub MCP Server (v2.4.1, 96 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "github",
+            "originalServerName": "github",
+            "pluginName": "github",
+            "pluginVersion": "2.4.1-android-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# GitHub Native ARM64 Rules (Android)\n\nWhen the `github` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `github` MCP Tools for GitHub API Operations:**\n   - Use the `github` MCP server's 96 native ARM64 tools (`get_me`, `search_repositories`, `get_file_contents`, `create_or_update_file`, `push_files`, `list_pull_requests`, `create_pull_request`, `pull_request_read`, `list_issues`, `create_issue`, `actions_list`, `get_job_logs`, etc.) instead of scraping HTML or requiring Docker.\n   - If only `github_android_status` is listed (unauthenticated fresh install), run `github-mcp-setup` via `run_command` (which launches the Android browser OAuth device flow via `xdg-open` and syncs credentials automatically).\n\n2. **Android Bionic `git` & `gh` Environment Rules:**\n   - When running `git` or `gh` directly in `run_command` on Android (`com.agy.zr`), always ensure:\n     ```bash\n     export PREFIX=\"/data/user/0/com.agy.zr/files/usr\"\n     export PATH=\"$PREFIX/bin:/data/user/0/com.agy.zr/files/runtime/bin:$PATH\"\n     export GODEBUG=\"netdns=cgo\"\n     export GIT_CONFIG_NOSYSTEM=1\n     export GIT_EXEC_PATH=\"$PREFIX/libexec/git-core\"\n     export SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\"\n     ```\n   - Never rely on `!gh auth git-credential` in `.gitconfig` on Android (Git invokes `/bin/sh`, which does not exist on unrooted Android); `github-mcp-setup` configures `~/.netrc` (`0600`) so `git clone` and `git push` authenticate natively in-process via `libcurl`.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "suggestedPrompts": [
+          "Check my GitHub authentication status and list my recent repositories",
+          "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+          "Create a new branch, commit updated files, and open a pull request"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/peakcut": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/peakcut",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR PeakCut",
+        "description": "12 native ARM64 Rust MCP tools and PeakCut Pro engine for Android: real-time live stream clipping (YouTube, Twitch, Kick) and VOD/podcast clipping into vertical Shorts with active face tracking (auto_face), split-screen, karaoke captions, GPU h264_mediacodec, offline sherpa-onnx + Cloud Whisper, and local Web Studio (127.0.0.1:8765).",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/peakcut/pack/assets/logo.svg?v=1.0.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/peakcut/peakcut.zip?v=1.0.1-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Launch the PeakCut Pro Web Studio on 127.0.0.1:8765 and check Android GPU encoding and offline speech model status",
+          "Monitor a live Twitch, Kick, or YouTube stream in real time with active face tracking and dynamic karaoke captions",
+          "Clip the top viral highlights from this YouTube VOD into vertical Shorts with auto_face and export them to Android Gallery"
+        ]
+      },
+      "plugin": {
+        "name": "peakcut",
+        "displayName": "ZR PeakCut",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/peakcut/pack/assets/logo.svg?v=1.0.1-zr",
+        "description": "12 native ARM64 Rust MCP tools and PeakCut Pro engine for Android: real-time live stream clipping (YouTube, Twitch, Kick) and VOD/podcast clipping into vertical Shorts with active face tracking (auto_face), split-screen, karaoke captions, GPU h264_mediacodec, offline sherpa-onnx + Cloud Whisper, and local Web Studio (127.0.0.1:8765).",
+        "readme": "# ZR PeakCut (`v1.0.1-zr`) - Live & Vertical Shorts Clipper in Rust ARM64\n\nNative **ARM64 (`aarch64` + `LSE`)** plugin for **Antigravity ZR for Android** porting and extending [`haziqahmedqasmi/PeakCut`](https://github.com/haziqahmedqasmi/PeakCut) (`MIT`) with a **pure Rust MCP server (`509 KB`, `<10 MB` RAM, zero external crates)**, hardware **GPU `h264_mediacodec`** encoding, active-speaker tracking (**`auto_face`**), offline multilingual speech recognition, and **Hot Live Clipping** on active streams.\n\n## 5 Pro Enhancements Over Upstream PeakCut\n\n1. **Real-Time Hot Live Clipping (`YouTube Live`, `Twitch`, and `Kick`):**\n   - Records active streams into a continuous rolling buffer, tracks audio loudness peaks (`LOUD`), live chat bursts (`CHAT`), and spoken cue phrases (`\"clip that\"`), or cuts the last `N` seconds immediately via `peakcut_live_clip_now`.\n2. **Smart Active-Speaker Framing (`auto_face`) + `gameplay` PiP + `split`:**\n   - Single-pass `ffmpeg` horizontal speaker tracking using EMA smoothing and deadband stabilization so faces stay centered in podcasts and reactions without jitter.\n3. **Offline Bionic ASR + Instant Cloud Whisper:**\n   - Bundles native Android ARM64 Bionic **`sherpa-onnx v2.0.2`** (`$PREFIX/opt/sherpa-onnx`, zero `glibc` or `libsndfile` issues) with compact `int8` models (English Parakeet `103 MB`, Spanish FastConformer `102 MB`, 25-language Parakeet v3 `464 MB`), plus optional **Groq / OpenAI Whisper (`<2 s`, `0 MB` local storage)**.\n4. **GPU Hardware Encoding (`h264_mediacodec`) + Android Gallery Export:**\n   - Renders `1080x1920` Shorts with `libass` karaoke captions (`bounce`, `hype`, `clean`) and `-14 LUFS` loudness normalization on Android GPU, indexing `.mp4` outputs directly in `/storage/emulated/0/Movies/PeakCut/`.\n5. **Whop Content Rewards Campaign Prep:**\n   - Includes `peakcut_whop_campaign_prep` to validate campaign requirements (vertical aspect ratio, zero watermarks, duration, required hashtags) and estimate CPM earnings.\n\n## 12 Native Rust MCP Tools\n\n| Tool | Category | Native ARM64 Function |\n| :--- | :--- | :--- |\n| `peakcut_status` | Diagnostics | Checks `:8765` studio server, GPU `h264_mediacodec`, Bionic `sherpa-onnx`, `yt-dlp` + `node`, AI provider, and installed speech models. |\n| `peakcut_setup` | 1-Click Bootstrap | Installs `FastAPI`/`Uvicorn`/`SQLAlchemy`, configures Android ARM64 `sherpa-onnx`, and starts the Web Studio. |\n| `peakcut_studio_server` | Web Console | Starts, stops, or opens (`xdg-open`) the full Dashboard at `http://127.0.0.1:8765/app`. |\n| `peakcut_ai_configure` | AI Brain | Configures and tests `gemini`, `groq`, `openai`, `openrouter`, `anthropic`, `xai`, or `ollama`. |\n| `peakcut_speech_models` | Offline ASR | Lists, downloads, or removes local `int8` speech models (`en` 103 MB, `es` 102 MB, `multi` 464 MB, `ar` 107 MB). |\n| `peakcut_clip_vod` | VODs / Podcasts | Clips `YouTube`, `Twitch`, `Kick` URLs or local Android video files using `auto_face`, `split`, or `gameplay`. |\n| `peakcut_live_monitor` | Hot Live Clipping | Starts, lists, or stops real-time monitoring and highlight clipping while a stream is live. |\n| `peakcut_live_clip_now` | Instant Clip | Cuts, captions, and renders the last `5-180 s` of an active live stream on demand. |\n| `peakcut_jobs_list` | Queue & Scores | Inspects clipping jobs, virality scores (`0-100`), hooks, and `.mp4` paths on disk. |\n| `peakcut_clip_rerender` | Re-Edit | Re-renders any clip with updated layout (`auto_face`, `split`), caption style (`hype`, `bounce`, `clean`), hook, or trim points. |\n| `peakcut_export_gallery` | Android Gallery | Copies finished clips to `/storage/emulated/0/Movies/PeakCut/`. |\n| `peakcut_whop_campaign_prep` | Monetization | Generates campaign copy, validates anti-rejection rules, and projects CPM payouts for **Whop Content Rewards**. |\n\n## Terminal CLI (`$PREFIX/bin/peakcut`)\n\n```bash\npeakcut status\npeakcut setup\npeakcut studio open                         # Open http://127.0.0.1:8765/app in Android browser\npeakcut live start https://kick.com/channel # Monitor live stream for automatic highlights\npeakcut live clip-now 45                    # Grab an instant clip of the last 45 seconds\npeakcut clip /sdcard/Download/podcast.mp4 en\npeakcut export <job_id>\n```\n",
+        "skills": [
+          {
+            "name": "peakcut",
+            "description": "Turn live streams (real-time hot live clipping on Kick, Twitch, YouTube Live while broadcasting) and long VODs/podcasts into viral 9:16 Shorts/TikToks/Reels with active-speaker face tracking (auto_face), gameplay+facecam PiP, split-screen, English/multilingual bouncy libass karaoke captions, GPU h264_mediacodec encoding, and Whop Content Rewards prep."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "peakcut",
+            "originalServerName": "peakcut",
+            "pluginName": "peakcut",
+            "pluginVersion": "1.0.1-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# PeakCut Pro ZR: Live & AI Clipper Rules (Android ARM64 - Native Rust)\n\nWhen the `peakcut` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `peakcut` Rust MCP Tools for VOD & Hot Live Stream Clipping (`9:16`):**\n   - Check `peakcut_status` first; if `studio_running` is false or FastAPI dependencies are missing, call `peakcut_setup` (which configures FastAPI/Uvicorn, native Android Bionic `sherpa-onnx v2.0.2`, and starts `http://127.0.0.1:8765/app`).\n   - **Hot Live Clipping:** Use `peakcut_live_monitor` (`action: \"start\"`, `channel_url`, `lang: \"en\"` or `\"es\"`, `layout: \"auto_face\"` or `\"gameplay\"`) to record a live **YouTube, Twitch, or Kick** stream into a rolling buffer and automatically clip loudness spikes, chat bursts, and spoken `\"clip that\"` moments while the creator is still live. Use `peakcut_live_clip_now` (`seconds: 45`) whenever the user wants an immediate clip of what just happened.\n   - **VOD Clipping:** Use `peakcut_clip_vod` for YouTube/Twitch/Kick VOD links or local `.mp4`/`.mkv` files on Android storage. Default `layout` to `\"auto_face\"` (active-speaker face tracking in `9:16`), `\"split\"` (2-person podcast), or `\"gameplay\"` (game + webcam PiP).\n\n2. **ASR & AI Configuration Best Practices on Mobile:**\n   - Configuring `groq` or `openai` via `peakcut_ai_configure` automatically unlocks **2-second Cloud Whisper word-timestamp transcription** (`0 MB` local model needed), while `peakcut_speech_models` (`action: \"download\"`, `lang: \"es\"` `102 MB` or `\"en\"` `103 MB`) enables **100% free offline transcription** via `$PREFIX/opt/sherpa-onnx`. For YouTube VODs, PeakCut also reads YouTube's word-level `json3` captions directly in `<1s`.\n   - Always call `peakcut_export_gallery` when clips finish to copy them into `/storage/emulated/0/Movies/PeakCut/`, and use `peakcut_whop_campaign_prep` when preparing clips for Whop Content Rewards / creator bounties.\n\n3. **Android Sandbox Safety:**\n   - Never modify or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; wrappers live in `$PREFIX/bin/peakcut` and `$PREFIX/opt/sherpa-onnx/`.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "suggestedPrompts": [
+          "Launch the PeakCut Pro Web Studio on 127.0.0.1:8765 and check Android GPU encoding and offline speech model status",
+          "Monitor a live Twitch, Kick, or YouTube stream in real time with active face tracking and dynamic karaoke captions",
+          "Clip the top viral highlights from this YouTube VOD into vertical Shorts with auto_face and export them to Android Gallery"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/craft-anything": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/craft-anything",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Craft Anything",
+        "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+        "version": "0.7.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v=0.7.0-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.7.0-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+          "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+          "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+        ]
+      },
+      "plugin": {
+        "name": "craft-anything",
+        "displayName": "ZR Craft Anything",
+        "version": "0.7.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v=0.7.0-zr",
+        "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+        "readme": "# ZR Craft Anything (`v0.7.0-zr`) - Native Rust ARM64 + Optional Ghidra 12.1.4\n\nNative plugin for **Antigravity ZR for Android (`aarch64-linux-android`)** combining upstream **Craft Anything `v0.7.0`** (`334` pure-Rust tools) with **`craft-zr-plus`** (`12` specialized ARM64 tools) for **346 unified Rust MCP tools**, plus native **ARM64 Ghidra 12.1.4** binaries (`decompile` and `sleigh`).\n\n> [!TIP]\n> **Two-Tier Architecture (Low RAM & Zero Bloat):**\n> 1. **Tier 1 - Instant 100% Rust Engine (Ready immediately, 0 extra downloads, `<50 MB` RAM):** All **346 MCP tools** work out of the box with zero Java, Python, or Node.js overhead: Rust disassembler and pseudo-C decompiler, DEX/APK, Electron/JS, `.NET` and **NativeAOT**, **WASM**, **CUDA/PTX**, **ESP32/UF2/DeviceTree**, **Godot `.pck`**, **Unity `IL2CPP`**, **`.dol`/retro/firmware -> ELF** converter, and deterministic **RL `.har` mock server**.\n> 2. **Tier 2 - Native ARM64 Ghidra 12.1.4 Power-Up (On demand):** When you need deep C++ struct/vtable recovery, SLEIGH analysis, or batch headless decompilation with `ghidra_headless_run`, simply say **\"Install Ghidra\"** (or run `craft-ghidra-setup`).\n\n## What Is Included in `v0.7.0-zr`\n\n| Component | Description |\n| :--- | :--- |\n| **`craft-anything-cli` `v0.7.0` + `craft-zr-plus`** | Pure-Rust ARM64 `stdio` multiplexer and binary engine (`PIE`, linked only to Bionic `libc.so`/`libdl.so`) exposing **346 unified MCP tools** (`100% <= 64` prefixed characters; automatically maps `native_fn_references_list`, `native_fn_instructions_list`, and `native_rizin_session_cmd_run`, and fills missing `prompts/get` defaults). |\n| **`retro_to_elf_convert` Synthesizer (0 Java)** | Converts **GameCube/Wii (`.dol`)**, **16-bit DOS (`.com`)**, **ESP32 (`0xE9`)**, **UF2**, and **raw ROMs** into mapped standard **ELF** executables with virtual addresses and symbols ready for immediate Rust or Ghidra decompilation. |\n| **Specialized IoT, GPU & Game Parsers** | `firmware_esp_uf2_show`, `firmware_dtb_fit_show` (`.dtb` and U-Boot `FIT`), `gpu_cuda_ptx_show` (LZ4 `nvcc` fatbin + `PTX` kernels), `game_godot_pck_extract`, `game_il2cpp_meta_show` (`v24-v39`), `nativeaot_metadata_show`, `formats_beam_show`, and `js_release_audit`. |\n| **Docker-Free RL Mock Environments (`rl_har_env_*`)** | `rl_har_env_build` turns `.har` captures into OpenAPI + `reward_checks.json` packages, and `rl_har_env_serve` launches an in-memory deterministic Rust HTTP mock server (`127.0.0.1`, `<2 MB` RAM) with `/__rl/reset`, `/__rl/trace`, and `/__rl/evaluate`. |\n| **Ghidra 12.1.4 ARM64 + `ghidra_headless_run`** | Native ARM64 C++ `decompile` and `sleigh` binaries, `craft-ghidra-setup` installer, and mobile-safe `ghidra_headless_run` runner (`512M` default RAM cap with `-XX:+UseSerialGC` and dot-free `$PREFIX/tmp` scratch paths). |\n",
+        "skills": [
+          {
+            "name": "craft-anything",
+            "description": "Investigate how shipped software, firmware, consoles, GPUs, games, and web APIs work (ELF/PE/Mach-O, APK/DEX, Electron .asar, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, GameCube/Wii .dol, Erlang BEAM, and RL HAR mocks) using Craft Anything v0.7.0 + craft-zr-plus's 346 native Rust MCP tools."
+          },
+          {
+            "name": "craft-rebuild",
+            "description": "Study, port, and rebuild applications, games, consoles/firmware, Electron bundles, websites, or native tools into a clean modern codebase (including Android ARM64, Web, React/Vite, Rust, Godot 4, or Kotlin/Compose) using Craft Anything v0.7.0's Study -> Brief -> Build -> Check workflow in Deep or Clean-Room mode."
+          },
+          {
+            "name": "ghidra-arm64",
+            "description": "Install on demand, configure, and run native Android ARM64 Ghidra 12.1.4 (decompile, sleigh, analyzeHeadless, ghidra_headless_run, retro_to_elf_convert, and Craft Anything Deep Ghidra integration) inside Antigravity ZR for Android while respecting mobile RAM and storage constraints."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "craft-anything",
+            "originalServerName": "craft-anything",
+            "pluginName": "craft-anything",
+            "pluginVersion": "0.7.0-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# Craft Anything v0.7.0 + craft-zr-plus + Ghidra ARM64 Rules (Antigravity ZR - v0.7.0-zr)\n\nWhen the `craft-anything` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Craft Anything v0.7.0 + craft-zr-plus Native Rust MCP Tools (346 Tools, `<50 MB` RAM):**\n   - For compiled or packaged targets (`.so`, `.exe`, `.dll`, Mach-O, `.apk`/`.dex`, Electron `.asar`, `.NET` & **NativeAOT**, `.wasm`), use `core_target_open`, `core_target_triage`, and the format-specific MCP tools instead of ad-hoc `strings`/`hexdump` guesses.\n   - **Specialized Niche, Console/Firmware & RL Tools (100% Rust, 0 Java/Node/Docker):**\n     - **IoT / Embedded Firmware:** Use `firmware_esp_uf2_show` for ESP8266/ESP32 (`0xE9` app images, `esp_app_desc_t`, partition tables) and UF2 microcontroller images, and `firmware_dtb_fit_show` for DeviceTree (`.dtb`) and U-Boot `FIT` images.\n     - **GPU, Games, BEAM & JS Exposure:** Use `gpu_cuda_ptx_show` (CUDA `fatbin`/LZ4 PTX & kernels), `game_godot_pck_extract` (Godot 3/4 `.pck`), `game_il2cpp_meta_show` (Unity `global-metadata.dat` v24–v39), `nativeaot_metadata_show` (`.NET NativeAOT` & `ReadyToRun`), `formats_beam_show` (Erlang/Elixir `.beam`), and `js_release_audit` (source maps, leaked keys, Electron flags).\n     - **Consoles / Retro / Raw Firmware -> ELF Without Java:** Call `retro_to_elf_convert` on GameCube/Wii `.dol`, DOS `.com`, ESP32, UF2, or raw ROMs to synthesize a mapped standard `.elf` in `$PREFIX/tmp/craft-elf/`, then open it immediately with `core_target_open` + `native_functions_decompile` (or `ghidra_headless_run`).\n     - **RL & Stateful Mock API Environments:** Use `rl_har_env_build` to turn `.har` captures into OpenAPI + `reward_checks.json` packages, and `rl_har_env_serve` to run the deterministic stateful HTTP mock & RL evaluator on `127.0.0.1` in pure Rust without Docker.\n\n2. **Built-in Decompiler + Proactive Ghidra 12.1.4 ARM64 Recommendation:**\n   - `craft-anything` includes a fast, zero-dependency Rust disassembler and pseudo-C engine that works immediately out of the box with low RAM usage (`<50 MB`).\n   - Full **Ghidra 12.1.4** (`$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC`) is an optional power-up installed on demand (`ghidra_headless_run` and Deep mode). Whenever the user starts a reverse-engineering task and `$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC/support/analyzeHeadless` does not exist:\n     1. Perform initial triage/decompilation immediately using Craft Anything's built-in Rust tools (and `retro_to_elf_convert` when needed).\n     2. Proactively let the user know they can say **\"Install Ghidra\"** (`craft-ghidra-setup`) to unlock NSA's full C/C++ decompiler and `ghidra_headless_run`.\n\n3. **Android Sandbox & Dot-Free Paths:**\n   - Never modify, overwrite, or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live in `$PREFIX/bin` (`craft-zr-plus`, `craft-anything-cli`, `craft-ghidra-setup`, `analyzeHeadless`).\n   - Keep Ghidra and synthesized ELF scratch paths under dot-free directories (`$PREFIX/tmp`, `$PREFIX/tmp/craft-elf`, `$PREFIX/tmp/ghidra-projects`).\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "suggestedPrompts": [
+          "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+          "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+          "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/zr-ponytail": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-ponytail",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Ponytail",
+        "description": "Lazy senior dev mode for Antigravity ZR: smallest complete diff, reuse-first 15-language codebase map, 7 slash skills (/zrponytail, review, audit, debt, gain, task-to-pr, help), native ARM64 Rust lifecycle hooks (0 MB idle RAM, no Node.js required), and optional ZR Band above the chat input.",
+        "version": "5.4.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-ponytail/pack/assets/logo.svg?v=5.4.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/DietrichGebert/ponytail",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-ponytail/zr-ponytail.zip?v=5.4.1-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "/zrponytail-help",
+          "/zrponytail-review uncommitted",
+          "/zrponytail-audit"
+        ]
+      },
+      "plugin": {
+        "name": "zr-ponytail",
+        "displayName": "ZR Ponytail",
+        "version": "5.4.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-ponytail/pack/assets/logo.svg?v=5.4.1-zr",
+        "description": "Lazy senior dev mode for Antigravity ZR: smallest complete diff, reuse-first 15-language codebase map, 7 slash skills (/zrponytail, review, audit, debt, gain, task-to-pr, help), native ARM64 Rust lifecycle hooks (0 MB idle RAM, no Node.js required), and optional ZR Band above the chat input.",
+        "readme": "# ZR Ponytail (`v5.4.1-zr`) - Native Rust ARM64 Port\n\nPort of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT) engineered specifically for **Antigravity ZR on Android**:\n\n- **Zero idle RAM & zero dependencies:** Pure Rust ARM64 lifecycle hook binary (`bin/zr-ponytail-hook`, ~490 KB, stock Bionic `libc.so` only). Runs in `<5 ms` on hook events and exits immediately (no background daemon, no Node.js, no Python).\n- **Full Antigravity Lifecycle Hooks (`hooks.json`):** `SessionStart` injects the level-filtered ruleset + 15-language reuse-first codebase map; `PreInvocation` tracks `/zrponytail lite|full|ultra|off`, `/zrponytail default <mode>`, `/zrponytail band [on|off]`, and standalone `stop ponytail` / `normal mode`; `PostToolUse` and `Stop` record real token usage from `transcript.jsonl` (`input`, `cache`, `output`), reuse ratio, test pass/fail status, and agent turn time.\n- **All 7 Slash Skills:** `/zrponytail`, `/zrponytail-review`, `/zrponytail-audit`, `/zrponytail-debt`, `/zrponytail-gain`, `/zrponytail-task-to-pr`, and `/zrponytail-help`.\n- **ZR Band Support:** Automatically pairs with the compact 1-line ZR Ponytail Band above the chat input in Antigravity ZR when active.\n",
+        "skills": [
+          {
+            "name": "zrponytail",
+            "description": "Lazy senior dev mode: smallest complete diff, reuse-first rules, levels lite/full/ultra/off."
+          },
+          {
+            "name": "zrponytail-review",
+            "description": "Quality review of a diff: bugs, security, load, missing tests, speed, and what to cut."
+          },
+          {
+            "name": "zrponytail-audit",
+            "description": "Ranked quality audit of a whole repository."
+          },
+          {
+            "name": "zrponytail-debt",
+            "description": "Harvest shortcut: comments into a tracked debt ledger."
+          },
+          {
+            "name": "zrponytail-gain",
+            "description": "Display the published Ponytail 5 benchmark savings scoreboard."
+          },
+          {
+            "name": "zrponytail-task-to-pr",
+            "description": "Turn a task into a reviewed GitHub PR with fresh review rounds until clean."
+          },
+          {
+            "name": "zrponytail-help",
+            "description": "Quick reference card for ZR Ponytail levels, skills, band, and commands."
+          }
+        ],
+        "mcpServers": [],
+        "rules": [],
+        "suggestedPrompts": [
+          "/zrponytail-help",
+          "/zrponytail-review uncommitted",
+          "/zrponytail-audit"
+        ],
+        "hooksJson": "{\n  \"zr-ponytail\": {\n    \"SessionStart\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-ponytail-hook session-start\",\n        \"timeout\": 10\n      }\n    ],\n    \"PreInvocation\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-ponytail-hook pre-invocation\",\n        \"timeout\": 10\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"./bin/zr-ponytail-hook post-tool-use\",\n            \"timeout\": 5\n          }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-ponytail-hook stop\",\n        \"timeout\": 5\n      }\n    ]\n  }\n}"
+      }
+    },
+    "antigravity-android-zr/plugin/zr-theme": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-theme",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Theme",
+        "description": "Three WCAG AA dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with true transparent RGBA Home robot, Animated WebP Chat robot on Desktop, and live-expressive dual-monitor Chat robot on Android powered by pure-std Rust hooks.",
+        "version": "1.0.13-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.13-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
+        "repository": "https://github.com/zamallrock/antigravity-zr-theme",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/zr-theme.zip?v=1.0.13-zr"
+          }
+        },
+        "suggestedPrompts": []
+      },
+      "plugin": {
+        "name": "zr-theme",
+        "displayName": "ZR Theme",
+        "version": "1.0.13-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.13-zr",
+        "description": "Three WCAG AA dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with true transparent RGBA Home robot, Animated WebP Chat robot on Desktop, and live-expressive dual-monitor Chat robot on Android powered by pure-std Rust hooks.",
+        "readme": "# ZR Theme (`v1.0.13-zr`)\n\nOfficial Antigravity UI Theme Plugin by **zamallrock** for **Antigravity Desktop (Windows, macOS, Linux)** and **Antigravity ZR (Android)**.\n\nZero `app.asar` patching, WCAG AA verified dark palettes, true transparent RGBA Robot ZR artwork (no boxes, no horizontal bands, no circular halos), and smooth motion across Desktop and Android.\n\n![ZR Theme on Antigravity Desktop](https://raw.githubusercontent.com/zamallrock/antigravity-zr-theme/main/docs/images/zr-theme-desktop.jpg)\n\n![ZR Theme live on Antigravity ZR Android](https://raw.githubusercontent.com/zamallrock/antigravity-zr-theme/main/docs/images/zr-theme-android.jpg)\n\n## Presets Included (WCAG AA Verified)\n\n| Preset | Mode | Background | Card | Primary | Body Contrast | Button Contrast |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ZR Obsidian** | Dark | `#0E0F16` | `#171824` | `#9333EA` | `17.4:1` | `5.4:1` |\n| **ZR Slate Purple** | Dark | `#12101C` | `#1C182B` | `#9333EA` | `17.0:1` | `5.4:1` |\n| **ZR Titanium** | Dark | `#111319` | `#1B1E28` | `#9333EA` | `16.7:1` | `5.4:1` |\n\n## Cross-Platform Artwork & Motion\n\n- **Desktop PC (Windows, macOS, Linux):**\n  - **Home (`assets/home-zr-0.webp`):** `1600x900` (`16:9`) transparent RGBA Robot ZR framed above the greeting pill with zero unwanted zoom.\n  - **Chat (`assets/chat-zr-2b.webp`):** `1280x720` (`16:9`) transparent Animated WebP (`36` frames, `323 KB`, continuous 4-second loop) with natural eye blinks, scrolling code clipped strictly inside Monitor 2's bezel, subtle keyboard finger taps, and a pulsing antenna LED. Plays natively in Antigravity Desktop with zero JS injection.\n- **Android ([Antigravity ZR](https://github.com/zamallrock/antigravity-android-zr)):**\n  - **Mobile Home (`assets/home-zr-0-mobile.webp`):** dedicated `960x1440` portrait transparent RGBA Robot ZR centered cleanly on Mobile Home.\n  - **Live Chat Robot (`assets/live-zr-2b.webp` + `assets/live-zr-2b-think.webp`):** real-time dual-monitor canvas synced to typing, UI state, and the short-lived pure-Rust ARM64 lifecycle hook (`bin/zr-theme-hook`, `0 MB` idle RAM) across `Idle`, `Thinking` (hand-on-chin pose), `Typing / Tools`, and `Done` (`^ ^` eyes + emerald checkmark). Enabled by default when ZR Theme is active; toggle off anytime in **Settings > Application ZR** to stop the chat canvas and animation loop.\n\n## Install\n\n### Antigravity Desktop (Windows, macOS, Linux)\n\n```bash\nagy plugin install https://github.com/zamallrock/antigravity-zr-theme\n```\n\nThen open **Settings > Appearance > Preset** and choose **ZR Obsidian**, **ZR Slate Purple**, or **ZR Titanium**.\n\n### Antigravity ZR (Android)\n\nInstall **ZR Theme** directly from **Plugins > Marketplace > Built for Antigravity ZR**, then select **ZR Obsidian**, **ZR Slate Purple**, or **ZR Titanium** under **Settings > Appearance > Preset**.\n\n## Pure Rust Source\n\n- `rust-src/zr_theme_cli.rs`: cross-platform installer, status inspector, and WCAG 2.x contrast verifier for `themes/*.json`.\n- `rust-src/zr_theme_hook.rs`: native Antigravity lifecycle hook (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`) that atomically updates `robot-state.json` (pre-compiled as `bin/zr-theme-hook` with `hooks.json` inside the Android Marketplace package).\n\n## License\n\nCopyright 2026 zamallrock. Licensed under the [Apache License 2.0](https://github.com/zamallrock/antigravity-zr-theme/blob/main/LICENSE).\n",
+        "skills": [],
+        "mcpServers": [],
+        "rules": [],
+        "suggestedPrompts": [],
+        "hooksJson": "{\n  \"zr-theme\": {\n    \"SessionStart\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-theme-hook session-start\",\n        \"timeout\": 5\n      }\n    ],\n    \"PreInvocation\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-theme-hook pre-invocation\",\n        \"timeout\": 5\n      }\n    ],\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"./bin/zr-theme-hook pre-tool-use\",\n            \"timeout\": 5\n          }\n        ]\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"./bin/zr-theme-hook post-tool-use\",\n            \"timeout\": 5\n          }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-theme-hook stop\",\n        \"timeout\": 5\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "antigravity-android-zr/plugin/zr-office": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-office",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Office",
+        "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/pack/assets/logo.svg?v=1.0.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/zr-office.zip?v=1.0.1-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+          "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+          "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+          "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+        ]
+      },
+      "plugin": {
+        "name": "zr-office",
+        "displayName": "ZR Office",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/pack/assets/logo.svg?v=1.0.1-zr",
+        "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+        "readme": "# ZR Office (`v1.0.1-zr`) - Native Rust ARM64 Document Suite\n\nNative **Android ARM64 Bionic** MCP Server & CLI engineered in **100% pure Rust** (zero Python, zero LibreOffice, zero C-FFI dependencies) to create, read, format, normalize, and audit the complete Microsoft Office suite directly on Android:\n\n- **Word (`.docx`)**: Full creation with 6 built-in profiles (**APA 7 Letter (`apa7`)**, **APA 7 A4 (`apa7_a4`)**, **IEEE (`ieee`)**, **Vancouver (`vancouver`)**, **Teacher (`docente`)**, **Corporate (`corporativo`)**), cover pages, automatic TOC fields, headings, inline `**bold**`/`*italic*`, real Word lists, pure-white **APA 7 format** tables (`tblHeader` + `cantSplit`), embedded PNG/JPEG figures locked with `keepNext` + *`Note.`*, hanging-indent references, plus full **typographic QA auditing (`docx_audit`)** and **automated repair (`docx_normalize`)**.\n- **Excel (`.xlsx`)**: Multi-sheet workbooks with real Excel formulas (`=SUM`, `=AVERAGE`, `=IF`, arithmetic), currency/decimal/percent number formatting, frozen header panes, auto-filters, bold total rows, auto-fit column widths, and workbook reading.\n- **PowerPoint (`.pptx`)**: Clean 16:9 deck creation (4 editorial themes + pure-white APA tables + aspect-fit images), **surgical institutional template editing (`pptx_edit_template`)** that preserves 100% of university/corporate banners and logos, and deck auditing (`pptx_read_audit`).\n- **PDF 1.4 (`pdf_export`)**: Zero-dependency pure-Rust PDF generator with WinAnsi typography, Letter/A4 margins, APA horizontal-rule tables, page numbers, and optional print-ready HTML preview.\n\n## 12 Native Rust MCP Tools\n\n`office_status` · `office_list_templates` · `docx_create` · `docx_read` · `docx_audit` · `docx_normalize` · `xlsx_create` · `xlsx_read` · `pptx_create` · `pptx_edit_template` · `pptx_read_audit` · `pdf_export`\n\n## CLI Usage on Android\n\n```sh\nzr-office status\nzr-office templates\nzr-office audit-docx thesis.docx apa7\nzr-office read-docx report.docx\nzr-office read-xlsx budget.xlsx\nzr-office audit-pptx defense.pptx\n```\n\nBuilt for **Antigravity ZR for Android** and compatible via MCP stdio (both `Content-Length` and NDJSON framing) on Android ARM64.\n",
+        "skills": [
+          {
+            "name": "zr-office",
+            "description": "Complete native Rust ARM64 Microsoft Office Suite for Android (Word .docx, Excel .xlsx, PowerPoint .pptx, PDF 1.4). Use whenever the user wants to create, read, edit, format, normalize, or audit academic theses/monographs (APA 7, IEEE, Vancouver), teacher exams/rubrics/gradebooks, corporate reports/CVs/budgets, or institutional PowerPoint decks offline on Android."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "zr-office",
+            "originalServerName": "zr-office",
+            "pluginName": "zr-office",
+            "pluginVersion": "1.0.1-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZR Office - Document Quality Rules\n\nWhen creating, editing, or auditing Office documents (`.docx`, `.xlsx`, `.pptx`, `.pdf`) with `zr-office` on Antigravity ZR for Android, always follow these rules:\n\n1. **Use the Native Rust MCP Tools (`docx_create`, `docx_audit`, `docx_normalize`, `xlsx_create`, `pptx_create`, `pptx_edit_template`, `pdf_export`)** instead of improvising heavy Python scripts on Android.\n2. **Human Editorial Aesthetics (Zero Generic AI Styling):**\n   - In academic documents (`apa7`, `apa7_a4`, `ieee`, `vancouver`), always use pure-white **APA 7 format** tables (only top, under-header, and bottom thin black horizontal rules; no vertical borders and no dark navy header fills).\n   - Write titles and notes (`Note.`) concisely and naturally, without changelog phrasing (*\"includes...\"*, *\"updated with...\"*, *\"separated from...\"*) or excessive parenthetical jargon.\n   - When the user supplies an **institutional `.pptx` template** (university or corporate), always use **`pptx_edit_template`** to preserve existing headers, crests, colors, and untouched slides; never cover logos or add unrequested slides.\n3. **Mandatory Word Pagination Integrity:**\n   - Every `Figure N` and `Table N` must carry `keepNext` across its bold label, italic non-bold title, and image/table so it never splits across two pages.\n   - Every table must include `tblHeader` (repeating header row) and `cantSplit` on every row.\n4. **Live Formulas in Excel:**\n   - Never hardcode static calculated totals where an Excel formula belongs (`=SUM(...)`, `=AVERAGE(...)`, `=IF(...)`, `=B2*C2`).\n5. **Mandatory Pre-Delivery Audit:**\n   - Always run `docx_audit` (or `pptx_read_audit`) on the final output before delivering it to the user, and fix any paper size (Letter/A4), margin, mixed-font, or numbering findings.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "suggestedPrompts": [
+          "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+          "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+          "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+          "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/zr-remotion": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-remotion",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Remotion",
+        "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+        "version": "4.0.550-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v=4.0.550-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://www.remotion.dev",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/zr-remotion.zip?v=4.0.550-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+          "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+          "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+        ]
+      },
+      "plugin": {
+        "name": "zr-remotion",
+        "displayName": "ZR Remotion",
+        "version": "4.0.550-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v=4.0.550-zr",
+        "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+        "readme": "# ZR Remotion (`v4.0.550-zr`) - Native ARM64 Remotion 4.0 Studio\n\n**Ported Remotion 4.0 ARM64 engine for Android Bionic, native Rust MCP server (`<5 MB` RAM), and official Remotion skills** to build, preview live, and render programmatic **React & TypeScript videos at 60 FPS** directly on Android.\n\n## Android ARM64 Architecture\n\nOn Android (`com.agy.zr`), installing desktop Remotion packages directly fails because:\n1. Node reports `process.platform === \"android\"`, which blocks `@remotion/renderer` and `@remotion/cli`.\n2. The native Rust compositor (`@remotion/compositor-linux-arm64-musl`) requires `/lib/ld-linux-aarch64.so.1` along with `libc.musl`, `libstdc++`, and `libz`.\n3. Remotion attempts to download desktop Linux glibc Chrome Headless Shell, which crashes under Android SELinux.\n4. Shared storage paths such as `/sdcard/Video` are mounted `noexec`, preventing binaries inside `node_modules` from executing.\n\n**`zr-remotion` solves all four barriers automatically:**\n- **Shared Engine at `$PREFIX/opt/remotion-engine`:** Avoids downloading `400 MB` per project and lets lightweight `<50 KB` projects live directly in `/sdcard/Video`.\n- **Isolated `musl` ARM64 Micro-Runtime (`~2 MB`):** Runs Remotion 4.0's official Rust compositor and FFmpeg 7.1 (`remotionshm`) at native ARMv8.1-A speed.\n- **Preload Bridge (`android-preload.cjs`):** Maps `android -> linux-arm64`, keeps `@esbuild/android-arm64`, and routes headless rendering to native ARM64 Chromium (`--no-sandbox --disable-gpu --disable-dev-shm-usage`).\n- **Hardware MediaCodec:** Optionally encodes the final `.mp4` with `h264_mediacodec`.\n\n## 10 Native Rust MCP Tools (`zr-remotion`)\n\n| Tool | Function |\n| :--- | :--- |\n| `remotion_status` | Checks ARM64 engine health, Chromium, FFmpeg (`h264_mediacodec`), `musl` compositor, and active studio servers. |\n| `remotion_setup` | One-step installer for `chromium`, `ffmpeg`, `remotion-engine`, and the `musl` ARM64 runtime. |\n| `remotion_project_create` | Scaffolds lightweight React/TS projects (`saas_launch`, `apple_keynote`, `viral_reels_9_16`, `code_walkthrough`, `data_charts`). |\n| `remotion_composition_write` | Writes `.tsx` scenes and registers `<Composition>` entries in `src/Root.tsx`. |\n| `remotion_compositions_list` | Bundles and lists all registered compositions, dimensions, FPS, and `defaultProps`. |\n| `remotion_still_render` | Renders an exact keyframe to `.png`/`.jpeg` in `<2 s` for fast visual QA. |\n| `remotion_render_video` | Exports `.mp4`/`.webm`/`.gif` at 30/60 FPS with optional `gpu_mediacodec` acceleration. |\n| `remotion_studio_server` | Starts, inspects, or stops **Remotion Studio** on `127.0.0.1:3100` and opens it in Android browser via `xdg-open`. |\n| `remotion_captions_generate` | Generates word-by-word `@remotion/captions` data (plus optional TTS narration). |\n| `remotion_cli_exec` | Runs any official `@remotion/cli` command through the Android ARM64 bridge. |\n",
+        "skills": [
+          {
+            "name": "zr-remotion",
+            "description": "Native Android ARM64 Remotion 4.0 Studio & Official Remotion Skills guide. Use whenever creating, designing, previewing, or rendering programmatic React/TypeScript videos, SaaS product launches, Apple/Keynote trailers, 9:16 kinetic-caption Reels/TikToks, animated code walkthroughs, charts, maps, or motion graphics (`remotion_status`, `remotion_setup`, `remotion_project_create`, `remotion_composition_write`, `remotion_still_render`, `remotion_render_video`, `remotion_studio_server`, `remotion_captions_generate`)."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "zr-remotion",
+            "originalServerName": "zr-remotion",
+            "pluginName": "zr-remotion",
+            "pluginVersion": "4.0.550-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZR Remotion Rules (Native Rust ARM64 + Ported Remotion 4.0 Engine)\n\nWhen the `zr-remotion` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `zr-remotion` Rust MCP Tools for Programmatic React/TypeScript Videos:**\n   - Check `remotion_status` first; if `engine_ready` is `false`, call `remotion_setup` (or run `zr-remotion-setup`) once to configure the shared Remotion 4.0 engine in `$PREFIX/opt/remotion-engine`, the `musl`-bridged ARM64 Rust compositor, native `chromium`, and `ffmpeg` (`h264_mediacodec`).\n   - Scaffold projects with `remotion_project_create` (safe on `/sdcard/Video` and `/storage/emulated/0/Documents/` despite Android `noexec`, because `node_modules` stays inside `$PREFIX/opt/remotion-engine/node_modules`).\n   - Author scenes with `remotion_composition_write`, visually verify key frames in `<2s` using `remotion_still_render` + `read_file` before full renders, launch live browser previews with `remotion_studio_server`, and export final `.mp4` videos with `remotion_render_video` (with optional `gpu_mediacodec: true` hardware encoding).\n\n2. **Mandatory Remotion Frame-Deterministic Animation Rules:**\n   - **NEVER use CSS `transition`, CSS `@keyframes` / `animation`, Tailwind `animate-*` classes, `setTimeout`, or `requestAnimationFrame`** because headless parallel rendering evaluates frames out of order, so CSS/timer animations flicker or freeze.\n   - Drive **100% of motion** mathematically from `useCurrentFrame()` and `useVideoConfig()` (`fps`, `width`, `height`, `durationInFrames`) using `spring()`, `interpolate(..., { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })`, `Easing.bezier()`, `<Sequence>`, and `@remotion/transitions` (`<TransitionSeries>`).\n   - Keep `useCurrentFrame()` in leaf animated components rather than re-rendering massive static trees every frame.\n\n3. **Android Sandbox & Bionic Safety:**\n   - Never run raw `npm install remotion` directly inside `/sdcard/` (`noexec` filesystem blocks native binaries). Always rely on `zr-remotion`'s shared `$PREFIX/opt/remotion-engine` runtime.\n   - Never let Remotion download desktop Linux glibc Chrome Headless Shell; `zr-remotion` automatically routes all headless rendering through `/data/user/0/com.agy.zr/files/runtime/bin/chrome` (`--no-sandbox --disable-gpu --disable-dev-shm-usage`) and the `musl`-bridged `@remotion/compositor-linux-arm64-musl`.\n   - Never modify or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live exclusively in `$PREFIX/bin/{zr-remotion,zr-remotion-setup}`.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "suggestedPrompts": [
+          "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+          "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+          "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/zr-video-studio": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-video-studio",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Video 3D",
+        "description": "12 native ARM64 Rust MCP tools for 2D video editing and 3D animation on Android: headless Blender 5.0 (Cycles + OpenImageDenoise), procedural 3D Director skill, 48 kHz stereo Rust music/SFX DSP, and 2:3, 9:16, or 16:9 GPU h264_mediacodec rendering.",
+        "version": "3.0.3-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-video-studio/pack/assets/logo.svg?v=3.0.3-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-video-studio/zr-video-studio.zip?v=3.0.3-zr"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a custom 3D animated short from scratch in Blender 5.0 with multiple cameras, studio lighting, and procedural music",
+          "Design a 3D product commercial or architectural walkthrough in Blender 5.0 with visual keyframe verification",
+          "Edit my video clips into vertical format with automatic silence removal, captions, and ducked background music"
+        ]
+      },
+      "plugin": {
+        "name": "zr-video-studio",
+        "displayName": "ZR Video 3D",
+        "version": "3.0.3-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-video-studio/pack/assets/logo.svg?v=3.0.3-zr",
+        "description": "12 native ARM64 Rust MCP tools for 2D video editing and 3D animation on Android: headless Blender 5.0 (Cycles + OpenImageDenoise), procedural 3D Director skill, 48 kHz stereo Rust music/SFX DSP, and 2:3, 9:16, or 16:9 GPU h264_mediacodec rendering.",
+        "readme": "# ZR Video 3D (`v3.0.3-zr`) - Native Rust ARM64 + Headless Blender 5.0\n\n**`zr-video-studio` (`v3.0.3-zr`)** is a native **ARM64 Rust (`-O3`, `LTO`, `LSE`)** MCP server and CLI for **Antigravity ZR for Android**. It combines GPU-accelerated 2D video editing (`h264_mediacodec`), native **48 kHz stereo Rust music and SFX synthesis**, and real 3D animation with **Headless Blender 5.0.0 (`Cycles` + `OpenImageDenoise`)** via `ld-musl-aarch64.so.1` without root, X11, or `proot`.\n\n## Key Highlights in v3.0 (Rust + Blender 3D Edition)\n\n1. **100% Native ARM64 Rust MCP & CLI Binary (`mcp/bin/zr-video-mcp`):**\n   - Instant startup (`<1 ms`, `<4 MB` RAM), zero external crate dependencies, compiled with hardware `+lse` atomics.\n2. **Real 3D Engine with Headless Blender 5.0.0 (`blender_status`, `blender_setup`, `blender_render_scene`):**\n   - Runs real `import bpy, bmesh` with **Cycles** raytracing and **Intel OpenImageDenoise (`2.3.3`)** directly on ARM64 CPU cores.\n   - **Built-in 3D Presets:**\n     - `\"voxel_coder_laptop\"`: Beveled 3D studio laptop with individual keys, emissive screen synced to code/chat video, and articulated 3D voxel mascot with glowing eyes and glitch dissolve.\n     - `\"voxel_backrooms_loop\"`: Yellow 3D Backrooms maze with `retry()` wallpaper, overhead fluorescent lights, extruded 3D text (`ATTEMPT 44`), `CONTEXT` bar, ghost clones, and glowing `break;` portal.\n     - `\"studio_pedestal_3d\"` and `\"custom_bpy\"` (arbitrary Python `bpy` scripts plus `.glb` / `.blend` export).\n3. **Animated Code, Terminal & AI Chat Screens (`video_render_code_screen`):**\n   - Renders syntax-highlighted editor windows, `$ run tests -> Attempt 31 -> Thinking...` loops, and animated chat bubbles for standalone clips or projection onto the 3D laptop screen in Blender.\n4. **Native Rust Audio & SFX Studio (`audio_studio_generate`):**\n   - Synthesizes 6 royalty-free music styles (including `\"dark_synth_slowed\"`) and 6 procedural stereo SFX (`\"mech_typing\"`, `\"error_buzz\"`, `\"white_glitch\"`, `\"portal_flash\"`, `\"success_chime\"`, `\"footsteps\"`), plus character voice effects (`\"cute_voxel_bot\"`, `\"backrooms_echo\"`, `\"deep_ai\"`).\n\n## 12 Included MCP Tools\n\n1. `video_environment_status`: Rust diagnostics for ARM64, GPU `h264_mediacodec`, Blender 5.0, fonts, and media tools.\n2. `blender_status`: Checks Headless Blender 5.0, OpenImageDenoise, free RAM, and available 3D presets.\n3. `blender_setup`: On-demand installer for Blender 5.0 ARM64 into `$PREFIX/opt/blender-rootfs`.\n4. `blender_render_scene`: 3D scene builder and renderer (`preview_stills` for visual self-verification, GPU `animation` MP4, and `model_only` `.glb`/`.blend`).\n5. `video_render_code_screen`: Animated syntax-highlighted code, terminal retry loops, and AI chat dialogue screens.\n6. `audio_studio_generate`: Rust music and SFX synthesis plus timed character dialogue with DSP and captions.\n7. `video_probe_and_scenes`: Fast scene detection (`scdet`), silence detection, and freeze-frame inspection.\n8. `video_smart_autocut`: Automatic dead-air and silence removal.\n9. `video_universal_edit`: Multi-format editor (`16:9`, `9:16`, `2:3`, `1:1`, `4:5`, `source`) with `xfade` transitions, color grading, split-screen, facecam PiP, and subtitles.\n10. `video_utility_ops`: Mic cleanup to `-16 LUFS`, WhatsApp compression, thumbnails, audio extraction, and GIFs.\n11. `video_keynote_trailer`: 60 FPS Keynote trailers with titanium device frames and optical gradients.\n12. `video_render_viral_tiktok`: Fast short-form renderer with zoom punches and `.ass` subtitles.\n",
+        "skills": [
+          {
+            "name": "zr-video-studio",
+            "description": "Universal native Android ARM64 2D video editing and 3D animation studio with Headless Blender 5.0 (v3.0): 3D voxel characters, Backrooms scenes, and custom bpy with Cycles + OpenImageDenoise, animated code/chat screens, 16:9 YouTube, Vlogs, Podcasts, 2:3/9:16 Reels/TikToks, and 60 FPS Keynote trailers with GPU h264_mediacodec and character voices + SFX."
+          },
+          {
+            "name": "blender-3d-director",
+            "description": "Universal agentic 3D filmmaking, procedural modeling, joint rigging, cinematography, and visual self-correction workflow for Blender 5.0 Headless (custom_bpy + Cycles + OpenImageDenoise) on Android ARM64. Use whenever creating ANY custom 3D animated video from scratch  -  architectural walkthroughs, product commercials, vehicles, sci-fi/nature cinematics, stylized/clay/low-poly/voxel characters, mechanical explainers, or narrative shorts  -  without relying on fixed presets."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "zr-video-studio",
+            "originalServerName": "zr-video-studio",
+            "pluginName": "zr-video-studio",
+            "pluginVersion": "3.0.3-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZR Video Studio 3D v3.0 Rules (Universal 2D + Blender 5.0 3D Android Video Production)\n\nWhen editing, producing, or animating ANY 2D or 3D video on Android (or Desktop), **adapt automatically to the user's video genre and aspect ratio**:\n\n1. **Check Environment First:** Call `video_environment_status` (and `blender_status` for 3D animations) to detect `ffmpeg`, Android GPU acceleration (`h264_mediacodec`), `blender-headless` (`v5.0.0` Cycles + `OpenImageDenoise`), and `Pillow`/`edge_tts`. Run `zr-video-setup` or `blender_setup` (`zr-blender-setup`) if missing.\n2. **Choose the Right Engine for the Genre & Format:**\n   - **ANY Custom 3D Animation, Architectural Walkthrough, Product Commercial, Vehicle, Creature, or Narrative Short in Blender 5.0:**\n     1. Read the **`blender-3d-director`** skill first! Never restrict yourself to fixed presets when creating new worlds, characters, vehicles, buildings, or stories: author modular procedural `bpy` scenes (`preset='custom_bpy'`).\n     2. Always run the mandatory visual self-correction loop: call **`blender_render_scene`** with `render_mode='preview_stills'` first, **visually inspect every rendered `.png` keyframe with `read_file`** (checking framing, `Z=0` grounding, collisions, lighting contrast, focus, and zero magenta textures), refine your `bpy` script if needed, and only then run `render_mode='animation'`.\n     3. Pair with **`audio_studio_generate`** (`dialogue_lines`, `sfx_events`, and procedural music) and assemble multi-shot cinema cuts with **`video_universal_edit`**.\n   - **Camera Vlogs, YouTube (`16:9`), Tutorials, Interviews, Gaming/Facecam (`pip_corner`) & Podcasts (`split_vertical`):** Use **`video_universal_edit`** (`keep_clip_audio=true`, `enhance_speech=true`, `transition`, `color_grade`, `lower_thirds`, and auto-ducked `music_path`).\n   - **Fast Full-Bleed Reels / TikToks / Shorts (`9:16`):** Use **`video_universal_edit`** or **`video_render_viral_tiktok`**, preceded by **`video_smart_autocut`**.\n   - **App Launches, Tech Keynotes & Product Trailers (`9:16` or `16:9`):** Use **`video_keynote_trailer`**.\n   - **Mic Cleanup, WhatsApp Compression, YouTube Thumbnails, Audio Extraction & GIFs:** Use **`video_utility_ops`**.\n3. **Android Sandbox Safety:** Never modify or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live exclusively in `$PREFIX/bin` (`zr-video-setup`, `zr-blender-setup`, `blender-headless`).\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "suggestedPrompts": [
+          "Create a custom 3D animated short from scratch in Blender 5.0 with multiple cameras, studio lighting, and procedural music",
+          "Design a 3D product commercial or architectural walkthrough in Blender 5.0 with visual keyframe verification",
+          "Edit my video clips into vertical format with automatic silence removal, captions, and ducked background music"
+        ]
+      }
+    }
+  }
+}
