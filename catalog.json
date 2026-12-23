@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "marketplace": "antigravity-android-zr",
-  "updatedAt": "2026-12-23T09:22:00Z",
+  "updatedAt": "2026-12-23T12:35:34Z",
   "search": {
     "groups": [
       {
@@ -76,9 +76,9 @@
         "id": "antigravity-android-zr/plugin/github",
         "marketplace": "antigravity-android-zr",
         "displayName": "ZR GitHub",
-        "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
-        "version": "2.4.1-android-zr",
-        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.1-android-zr",
+        "description": "97 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "version": "2.4.2-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.2-android-zr",
         "author": {
           "name": "zamallrock",
           "url": "https://github.com/zamallrock"
@@ -90,7 +90,7 @@
         },
         "source": {
           "archive": {
-            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.1-android-zr"
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.2-android-zr"
           }
         },
         "suggestedPrompts": [
@@ -270,9 +270,9 @@
         "id": "antigravity-android-zr/plugin/github",
         "marketplace": "antigravity-android-zr",
         "displayName": "ZR GitHub",
-        "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
-        "version": "2.4.1-android-zr",
-        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.1-android-zr",
+        "description": "97 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "version": "2.4.2-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.2-android-zr",
         "author": {
           "name": "zamallrock",
           "url": "https://github.com/zamallrock"
@@ -284,7 +284,7 @@
         },
         "source": {
           "archive": {
-            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.1-android-zr"
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.2-android-zr"
           }
         },
         "suggestedPrompts": [
@@ -296,14 +296,14 @@
       "plugin": {
         "name": "github",
         "displayName": "ZR GitHub",
-        "version": "2.4.1-android-zr",
-        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.1-android-zr",
-        "description": "96 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
-        "readme": "# ZR GitHub (`v2.4.1-android-zr`) - Native ARM64 MCP Server & Git/OAuth Bridge for Android\n\nNative **ARM64 (`aarch64`)** plugin for **Antigravity ZR for Android** that runs GitHub's official **`github-mcp-server` (`v2.4.1`) with all 96 MCP tools** locally without Docker, combining automatic credential discovery (`gh`, `.netrc`, PAT) with Android Bionic fixes for `git` and `gh`.\n\n## Why Native ARM64 on Android?\n\nOn desktop, running GitHub's local MCP server usually requires **Docker** (`ghcr.io/github/github-mcp-server`), which cannot run on stock Android devices. This **Built for Antigravity ZR** edition includes:\n\n| Component | Description |\n| :--- | :--- |\n| **`github-mcp-server` (`v2.4.1` ARM64)** | Native `aarch64` binary with all **21 toolsets enabled (96 MCP tools)**: Repositories, Branches, Commits, Pull Requests, Code Review, Issues, GitHub Actions CI/CD, Dependabot, Code Security, Discussions, Gists, and Projects. |\n| **Auto-Credential Discovery (`<2 ms`)** | `start-mcp.sh` automatically detects existing tokens from `~/.config/gh/hosts.yml`, `~/.netrc`, `~/.config/github-mcp/token`, or `GITHUB_PERSONAL_ACCESS_TOKEN` / `GH_TOKEN`. |\n| **`github-mcp-setup` (1 Command)** | Installs `git` and `gh` if missing, launches GitHub OAuth device flow (`https://github.com/login/device`) directly in your Android browser via `xdg-open`, and configures `GODEBUG=netdns=cgo`, `GIT_EXEC_PATH`, and `~/.netrc` (`0600`) so `git push` works reliably without `/bin/sh` or DNS failures. |\n| **Always-Green Zero-Day Mode** | On a fresh phone before signing in, the MCP server starts in `<1 s` with green status and exposes `github_android_status` to guide 1-command OAuth login. |\n\n## Quick Activation\n\n1. Install with one tap from **Plugins / Marketplace -> Built for Antigravity ZR -> GitHub ZR (ARM64)**.\n2. If you already signed in with `gh` on this device, **all 96 tools activate immediately**.\n3. If you have not linked your GitHub account yet, run once in terminal:\n\n```bash\ngithub-mcp-setup\n```\n",
+        "version": "2.4.2-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.2-android-zr",
+        "description": "97 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "readme": "# ZR GitHub (`v2.4.2-android-zr`) - Native ARM64 MCP Server & Git/OAuth Bridge for Android\n\nNative **ARM64 (`aarch64`)** plugin for **Antigravity ZR for Android** that runs GitHub's official **`github-mcp-server` (`v2.4.2`) with all 97 MCP tools** locally without Docker, combining automatic credential discovery (`gh`, `.netrc`, PAT) with Android Bionic fixes for `git` and `gh`.\n\n## Why Native ARM64 on Android?\n\nOn desktop, running GitHub's local MCP server usually requires **Docker** (`ghcr.io/github/github-mcp-server`), which cannot run on stock Android devices. This **Built for Antigravity ZR** edition includes:\n\n| Component | Description |\n| :--- | :--- |\n| **`github-mcp-server` (`v2.4.2` ARM64)** | Native `aarch64` binary with all **21 toolsets enabled (97 MCP tools)**: Repositories, Branches, Commits, Pull Requests, Code Review, Issues, GitHub Actions CI/CD, Dependabot, Code Security, Discussions, Gists, and Projects. |\n| **Auto-Credential Discovery (`<2 ms`)** | `start-mcp.sh` automatically detects existing tokens from `~/.config/gh/hosts.yml`, `~/.netrc`, `~/.config/github-mcp/token`, or `GITHUB_PERSONAL_ACCESS_TOKEN` / `GH_TOKEN`. |\n| **`github-mcp-setup` (1 Command)** | Installs `git` and `gh` if missing, launches GitHub OAuth device flow (`https://github.com/login/device`) directly in your Android browser via `xdg-open`, and configures `GODEBUG=netdns=cgo`, `GIT_EXEC_PATH`, and `~/.netrc` (`0600`) so `git push` works reliably without `/bin/sh` or DNS failures. |\n| **Always-Green Zero-Day Mode** | On a fresh phone before signing in, the MCP server starts in `<1 s` with green status and exposes `github_android_status` to guide 1-command OAuth login. |\n\n## Quick Activation\n\n1. Install with one tap from **Plugins / Marketplace -> Built for Antigravity ZR -> GitHub ZR (ARM64)**.\n2. If you already signed in with `gh` on this device, **all 97 tools activate immediately**.\n3. If you have not linked your GitHub account yet, run once in terminal:\n\n```bash\ngithub-mcp-setup\n```\n",
         "skills": [
           {
             "name": "github",
-            "description": "Native Android ARM64 GitHub MCP Server (v2.4.1, 96 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker."
+            "description": "Native Android ARM64 GitHub MCP Server (v2.4.2, 97 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker."
           }
         ],
         "mcpServers": [
@@ -311,7 +311,7 @@
             "serverName": "github",
             "originalServerName": "github",
             "pluginName": "github",
-            "pluginVersion": "2.4.1-android-zr"
+            "pluginVersion": "2.4.2-android-zr"
           }
         ],
         "rules": [
@@ -324,7 +324,7 @@
             },
             "source": "CORTEX_MEMORY_SOURCE_USER",
             "textMemory": {
-              "content": "# GitHub Native ARM64 Rules (Android)\n\nWhen the `github` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `github` MCP Tools for GitHub API Operations:**\n   - Use the `github` MCP server's 96 native ARM64 tools (`get_me`, `search_repositories`, `get_file_contents`, `create_or_update_file`, `push_files`, `list_pull_requests`, `create_pull_request`, `pull_request_read`, `list_issues`, `create_issue`, `actions_list`, `get_job_logs`, etc.) instead of scraping HTML or requiring Docker.\n   - If only `github_android_status` is listed (unauthenticated fresh install), run `github-mcp-setup` via `run_command` (which launches the Android browser OAuth device flow via `xdg-open` and syncs credentials automatically).\n\n2. **Android Bionic `git` & `gh` Environment Rules:**\n   - When running `git` or `gh` directly in `run_command` on Android (`com.agy.zr`), always ensure:\n     ```bash\n     export PREFIX=\"/data/user/0/com.agy.zr/files/usr\"\n     export PATH=\"$PREFIX/bin:/data/user/0/com.agy.zr/files/runtime/bin:$PATH\"\n     export GODEBUG=\"netdns=cgo\"\n     export GIT_CONFIG_NOSYSTEM=1\n     export GIT_EXEC_PATH=\"$PREFIX/libexec/git-core\"\n     export SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\"\n     ```\n   - Never rely on `!gh auth git-credential` in `.gitconfig` on Android (Git invokes `/bin/sh`, which does not exist on unrooted Android); `github-mcp-setup` configures `~/.netrc` (`0600`) so `git clone` and `git push` authenticate natively in-process via `libcurl`.\n"
+              "content": "# GitHub Native ARM64 Rules (Android)\n\nWhen the `github` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `github` MCP Tools for GitHub API Operations:**\n   - Use the `github` MCP server's 97 native ARM64 tools (`get_me`, `search_repositories`, `get_file_contents`, `create_or_update_file`, `push_files`, `list_pull_requests`, `create_pull_request`, `pull_request_read`, `list_issues`, `create_issue`, `actions_list`, `get_job_logs`, etc.) instead of scraping HTML or requiring Docker.\n   - If only `github_android_status` is listed (unauthenticated fresh install), run `github-mcp-setup` via `run_command` (which launches the Android browser OAuth device flow via `xdg-open` and syncs credentials automatically).\n\n2. **Android Bionic `git` & `gh` Environment Rules:**\n   - When running `git` or `gh` directly in `run_command` on Android (`com.agy.zr`), always ensure:\n     ```bash\n     export PREFIX=\"/data/user/0/com.agy.zr/files/usr\"\n     export PATH=\"$PREFIX/bin:/data/user/0/com.agy.zr/files/runtime/bin:$PATH\"\n     export GODEBUG=\"netdns=cgo\"\n     export GIT_CONFIG_NOSYSTEM=1\n     export GIT_EXEC_PATH=\"$PREFIX/libexec/git-core\"\n     export SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\"\n     ```\n   - Never rely on `!gh auth git-credential` in `.gitconfig` on Android (Git invokes `/bin/sh`, which does not exist on unrooted Android); `github-mcp-setup` configures `~/.netrc` (`0600`) so `git clone` and `git push` authenticate natively in-process via `libcurl`.\n"
             },
             "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
           }

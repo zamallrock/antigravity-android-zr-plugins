@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# start-mcp.sh - Native ARM64 Bionic stdio MCP launcher for GitHub MCP Server (v2.4.1-android)
+# start-mcp.sh - Native ARM64 Bionic stdio MCP launcher for GitHub MCP Server (v2.4.2-android)
 set -u
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
@@ -141,7 +141,7 @@ while IFS= read -r line; do
     msg_method="$(printf '%s\n' "$line" | /system/bin/sed -n -E 's/.*"method"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' | /system/bin/head -n 1)"
     case "$msg_method" in
         initialize)
-            printf '{"jsonrpc":"2.0","id":%s,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"github","version":"2.4.1-android"}}}\n' "$msg_id"
+            printf '{"jsonrpc":"2.0","id":%s,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"github","version":"2.4.2-android"}}}\n' "$msg_id"
             ;;
         ping)
             printf '{"jsonrpc":"2.0","id":%s,"result":{}}\n' "$msg_id"
@@ -152,9 +152,9 @@ while IFS= read -r line; do
         tools/call)
             LIVE_TOK="$(resolve_github_token || true)"
             if [ -n "$LIVE_TOK" ]; then
-                printf '{"jsonrpc":"2.0","id":%s,"result":{"content":[{"type":"text","text":"{\\"server_version\\":\\"2.4.1-android\\",\\"ready\\":true,\\"authenticated\\":true,\\"note\\":\\"GitHub token detected. Restart Antigravity (or reload MCP) to activate all 96 native ARM64 GitHub MCP tools.\\"}"}]}}\n' "$msg_id"
+                printf '{"jsonrpc":"2.0","id":%s,"result":{"content":[{"type":"text","text":"{\\"server_version\\":\\"2.4.2-android\\",\\"ready\\":true,\\"authenticated\\":true,\\"note\\":\\"GitHub token detected. Restart Antigravity (or reload MCP) to activate all 97 native ARM64 GitHub MCP tools.\\"}"}]}}\n' "$msg_id"
             else
-                printf '{"jsonrpc":"2.0","id":%s,"result":{"content":[{"type":"text","text":"{\\"server_version\\":\\"2.4.1-android\\",\\"ready\\":false,\\"authenticated\\":false,\\"action_required\\":\\"Run `github-mcp-setup` via run_command (opens GitHub browser OAuth device login on Android) or pass `github-mcp-setup --token <PAT>` to enable all 96 native ARM64 GitHub MCP tools.\\"}"}]}}\n' "$msg_id"
+                printf '{"jsonrpc":"2.0","id":%s,"result":{"content":[{"type":"text","text":"{\\"server_version\\":\\"2.4.2-android\\",\\"ready\\":false,\\"authenticated\\":false,\\"action_required\\":\\"Run `github-mcp-setup` via run_command (opens GitHub browser OAuth device login on Android) or pass `github-mcp-setup --token <PAT>` to enable all 97 native ARM64 GitHub MCP tools.\\"}"}]}}\n' "$msg_id"
             fi
             ;;
         *)

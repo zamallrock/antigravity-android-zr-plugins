@@ -67,6 +67,6 @@ if [ -x "$PREFIX/bin/git" ]; then
 fi
 
 echo "============================================================"
-echo " GitHub Native ARM64 Plugin v2.4.1-android active!"
+echo " GitHub Native ARM64 Plugin v2.4.2-android active!"
 echo " Run 'github-mcp-setup' once if you haven't signed in yet."
 echo "============================================================"

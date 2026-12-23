@@ -1,15 +1,15 @@
 ---
 name: github
-description: Native Android ARM64 GitHub MCP Server (v2.4.1, 96 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker.
+description: Native Android ARM64 GitHub MCP Server (v2.4.2, 97 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker.
 ---
 
-# GitHub ZR Native ARM64 Plugin (`v2.4.1-android-zr`)
+# GitHub ZR Native ARM64 Plugin (`v2.4.2-android-zr`)
 
-This plugin runs GitHub's official **`github-mcp-server` (`v2.4.1`) natively on Android ARM64 (`aarch64`)** with zero Docker dependencies, automatic OAuth token discovery (`gh` / `~/.netrc` / PAT), and pre-configured Android Bionic `git` + `gh` fixes.
+This plugin runs GitHub's official **`github-mcp-server` (`v2.4.2`) natively on Android ARM64 (`aarch64`)** with zero Docker dependencies, automatic OAuth token discovery (`gh` / `~/.netrc` / PAT), and pre-configured Android Bionic `git` + `gh` fixes.
 
 ## 1. Checking Status & One-Command Authentication (`github-mcp-setup`)
 
-- If the user has already signed in via `gh auth login`, `~/.netrc`, or `~/.config/github-mcp/token`, **all 96 MCP tools load automatically** on startup.
+- If the user has already signed in via `gh auth login`, `~/.netrc`, or `~/.config/github-mcp/token`, **all 97 MCP tools load automatically** on startup.
 - If not yet signed in, run:
   ```bash
   github-mcp-setup
@@ -22,7 +22,7 @@ This plugin runs GitHub's official **`github-mcp-server` (`v2.4.1`) natively on 
     ```
   - Automatically configures `http.sslCAInfo`, `GIT_EXEC_PATH`, `GODEBUG=netdns=cgo`, and `~/.netrc` (`0600`) so local `git clone` / `git push` and `github-mcp-server` work directly together.
 
-## 2. Included Native Toolsets (96 Tools Enabled via `--toolsets=all`)
+## 2. Included Native Toolsets (97 Tools Enabled via `--toolsets=all`)
 
 | Toolset | Key Capabilities |
 | :--- | :--- |
