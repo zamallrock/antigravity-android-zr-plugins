@@ -26,12 +26,12 @@
 ## Login & Multi-Account (Android)
 
 1. Open **Settings > Application ZR > ZRagy (Gemini Web)**.
-2. Tap **+ Tambah Akun Gemini Web** and sign in via the built-in WebView (no manual cookie extraction needed).
+2. Tap **+ Add Gemini Web Account** and sign in via the built-in WebView (no manual cookie extraction needed).
 3. ZRagy automatically detects your email, stores credentials with `0600` permissions, and syncs all available model slash commands.
 4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).
-5. Optional: enable **Aktif otomatis di chat baru** to turn on safe Auto Mode for brand-new chats.
+5. Optional: enable **Auto-enable on new chats** to turn on safe Auto Mode for brand-new chats.
 
-Advanced fallback: tap **Opsi lanjutan: Impor cookies.txt** in Settings.
+Advanced fallback: tap **Advanced: Import cookies.txt** in Settings.
 
 ## Core Slash Commands (6) + Dynamic Account Models
 
