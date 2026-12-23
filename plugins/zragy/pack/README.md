@@ -5,14 +5,14 @@
 <h1 align="center">ZRagy (<code>v1.2.0-zr</code>)</h1>
 
 <p align="center">
-  Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your <strong>Gemini Web</strong> account quota (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
+  Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your separate <strong>Gemini Web</strong> token/quota pool (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
 </p>
 
 > Looking for **Antigravity Desktop** (macOS, Linux, Windows)? Use the 1-line CLI installer in [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.
 
 ## Why ZRagy?
 
-- **Save local Antigravity quota:** Offload daily chat, web research, image generation, video generation, and document/image analysis to your Gemini Web account without paid API keys.
+- **Separate token and quota pools:** Gemini Web and Antigravity have completely separate token/quota pools. Offloading daily chat, web research, Vision/file analysis, Nano Banana 3 images, and Google Veo videos to Gemini Web preserves your local Antigravity tokens for file edits, builds, and tests without paid API keys.
 - **Two-way context handoff:** Discuss and plan in Gemini Web (bound 1-to-1 to your Antigravity conversation ID), then run `/zragy-off` when you need local file edits, builds, or tests so the local model continues with full context.
 - **Built-in WebView login and failover:** Sign in directly in Settings without manual cookie extraction, switch accounts in one tap (green active dot), and fail over automatically on HTTP `429`.
 - **Lightweight native ARM64:** Three small stripped Pure Rust binaries linked only to `libc.so` and `libdl.so`.
@@ -62,6 +62,10 @@ All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from 
 - Config, accounts, relay bindings: `$HOME/.config/zragy/` (`0700` dirs, `0600` files)
 - Generated images (Nano Banana 3): `/storage/emulated/0/Pictures/ZRagy/`
 - Generated videos (Google Veo): `/storage/emulated/0/Movies/ZRagy/`
+
+## Tags
+
+`#ZRagy` `#Antigravity` `#AntigravityZR` `#GeminiWeb` `#NanoBanana` `#GoogleVeo` `#MCP` `#PureRust` `#Android`
 
 ## Source & License
 
