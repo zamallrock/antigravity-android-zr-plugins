@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# install-plugin.sh  -  Installs and configures ZR Remotion (v4.0.550-zr, Native Rust ARM64 + Ported Remotion 4.0)
+# install-plugin.sh  -  Installs and configures ZR Remotion (v4.0.551-zr, Native Rust ARM64 + Ported Remotion 4.0)
 set -eu
 
 SRC_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
@@ -38,6 +38,6 @@ EOF
 /system/bin/chmod 0755 "$PREFIX/bin/zr-remotion-setup" "$PREFIX/bin/zr-remotion"
 
 echo "================================================================="
-echo " Plugin ZR Remotion v4.0.550-zr (Native Rust ARM64) ready"
+echo " Plugin ZR Remotion v4.0.551-zr (Native Rust ARM64) ready"
 echo " Path: $TARGET_DIR"
 echo "================================================================="

@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# zr-remotion-setup v4.0.550  -  Native Android ARM64 Remotion 4.0 Engine + Musl Compositor + Chromium Installer
+# zr-remotion-setup v4.0.551  -  Native Android ARM64 Remotion 4.0 Engine + Musl Compositor + Chromium Installer
 set -eu
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
@@ -29,7 +29,7 @@ fi
 export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
 
 echo "================================================================="
-echo " ZR Remotion v4.0.550  -  ARM64 Engine Setup"
+echo " ZR Remotion v4.0.551  -  ARM64 Engine Setup"
 echo "================================================================="
 
 echo "[1/4] Verifying native ARM64 nodejs, chromium & ffmpeg..."
@@ -87,23 +87,23 @@ echo "[2/4] Installing shared Remotion 4.0 packages in $ENGINE_DIR..."
 cat > "$ENGINE_DIR/package.json" <<'EOF'
 {
   "name": "zr-remotion-android-engine",
-  "version": "4.0.550",
+  "version": "4.0.551",
   "private": true,
   "dependencies": {
-    "@remotion/bundler": "4.0.550",
-    "@remotion/captions": "4.0.550",
-    "@remotion/cli": "4.0.550",
-    "@remotion/noise": "4.0.550",
-    "@remotion/paths": "4.0.550",
-    "@remotion/player": "4.0.550",
-    "@remotion/renderer": "4.0.550",
-    "@remotion/shapes": "4.0.550",
-    "@remotion/transitions": "4.0.550",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/captions": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/noise": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "@remotion/player": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@remotion/shapes": "4.0.551",
+    "@remotion/transitions": "4.0.551",
     "@types/react": "^19.0.0",
     "lucide-react": "^0.511.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "4.0.550",
+    "remotion": "4.0.551",
     "typescript": "^5.8.2"
   }
 }
@@ -248,7 +248,7 @@ PATCH_EOF
 "$ENGINE_DIR/node_modules/@remotion/compositor-linux-arm64-musl/ffmpeg" -version | head -n 1
 
 echo "================================================================="
-echo " ZR Remotion v4.0.550 Engine READY!"
+echo " ZR Remotion v4.0.551 Engine READY!"
 echo " Engine Path : $ENGINE_DIR"
 echo " Remotion    : v$REMOTION_VER (ARM64 musl compositor + Chromium)"
 echo "================================================================="

@@ -3,7 +3,7 @@ name: zr-remotion
 description: Native Android ARM64 Remotion 4.0 Studio & Official Remotion Skills guide. Use whenever creating, designing, previewing, or rendering programmatic React/TypeScript videos, SaaS product launches, Apple/Keynote trailers, 9:16 kinetic-caption Reels/TikToks, animated code walkthroughs, charts, maps, or motion graphics (`remotion_status`, `remotion_setup`, `remotion_project_create`, `remotion_composition_write`, `remotion_still_render`, `remotion_render_video`, `remotion_studio_server`, `remotion_captions_generate`).
 ---
 
-# ZR Remotion (`zr-remotion` v4.0.550-zr - Native Rust MCP + Ported Remotion v4.0.550 Engine)
+# ZR Remotion (`zr-remotion` v4.0.551-zr - Native Rust MCP + Ported Remotion v4.0.551 Engine)
 
 This skill combines **Remotion's official v4.0 Agent Skills** (`remotion-best-practices`, `remotion-markup`, `remotion-saas`, `remotion-captions`, `remotion-studio`, `remotion-render`) with a **ported Android ARM64 Remotion 4.0 Engine** running natively inside Antigravity ZR for Android (`com.agy.zr`).
 

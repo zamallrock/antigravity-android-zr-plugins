@@ -1,7 +1,7 @@
 {
   "name": "zr-remotion",
   "displayName": "ZR Remotion",
-  "version": "4.0.550-zr",
+  "version": "4.0.551-zr",
   "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

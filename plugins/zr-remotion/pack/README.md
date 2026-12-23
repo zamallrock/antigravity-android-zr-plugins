@@ -1,4 +1,4 @@
-# ZR Remotion (`v4.0.550-zr`) - Native ARM64 Remotion 4.0 Studio
+# ZR Remotion (`v4.0.551-zr`) - Native ARM64 Remotion 4.0 Studio
 
 **Ported Remotion 4.0 ARM64 engine for Android Bionic, native Rust MCP server (`<5 MB` RAM), and official Remotion skills** to build, preview live, and render programmatic **React & TypeScript videos at 60 FPS** directly on Android.
 

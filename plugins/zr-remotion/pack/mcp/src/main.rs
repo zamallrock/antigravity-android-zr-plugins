@@ -1,4 +1,4 @@
-// main.rs - ZR Remotion (zr-remotion v4.0.550) Native Rust ARM64 MCP Server & CLI
+// main.rs - ZR Remotion (zr-remotion v4.0.551) Native Rust ARM64 MCP Server & CLI
 mod json;
 mod templates;
 
@@ -14,7 +14,7 @@ use std::thread;
 use std::time::Duration;
 
 const SERVER_NAME: &str = "zr-remotion";
-const SERVER_VERSION: &str = "4.0.550";
+const SERVER_VERSION: &str = "4.0.551";
 
 struct EnvPaths {
     home: PathBuf,
