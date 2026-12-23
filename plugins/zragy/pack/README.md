@@ -24,14 +24,13 @@
 4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).
 5. Optional: enable **Aktif otomatis di chat baru** to turn on safe Auto Mode for brand-new chats.
 
-Advanced fallback: tap **Opsi lanjutan: Impor cookies.txt** in Settings, or type `/zragy-login /path/to/cookies.txt` in chat.
+Advanced fallback: tap **Opsi lanjutan: Impor cookies.txt** in Settings.
 
-## Core Slash Commands (7) + Dynamic Account Models
+## Core Slash Commands (6) + Dynamic Account Models
 
 | Command | Action |
 | :--- | :--- |
 | `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |
-| `/zragy-login` | On Android, directs to **Settings > Application ZR > Gemini Web (ZRagy)** or imports `cookies.txt` when a path is given. On Desktop, opens an isolated browser window to sign in automatically. |
 | `/zragy-banana` | Lock the conversation to **Nano Banana 3** (`FEATURE_MODE_IMAGE_GENERATION = 14`) for image generation and editing. |
 | `/zragy-veo` | Lock the conversation to **Google Veo** (`FEATURE_MODE_VIDEO_GENERATION = 11`) for text-to-video and image-to-video (alias `/zragy-video`). |
 | `/zragy-off` | Turn off relay immediately and return to the local Antigravity model (keeps conversation binding intact). |
@@ -47,7 +46,7 @@ All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from 
 - `zragy_generate_video`: locked **Google Veo** text-to-video and image-to-video (`720p` H.264/AAC `.mp4`).
 - `zragy_history`: list, read, or bind existing Gemini Web conversations (`c_xxx`).
 - `zragy_model`: list, set default, or sync models and dynamic slash skills.
-- `zragy_account`: list, switch active account (`use`), remove (`remove`), or sign in (`login`, Desktop browser or `cookies_path`).
+- `zragy_account`: list, switch active account (`use`), or remove an account (`remove`).
 - `zragy_status`: return JSON status summary.
 - `zragy_task_start` / `zragy_task_status`: standalone Gemini Web queries without toggling the active chat relay.
 
