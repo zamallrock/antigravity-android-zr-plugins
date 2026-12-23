@@ -1,24 +1,37 @@
-# ZRagy (`v1.2.0-zr`) - Native Rust ARM64 Gemini Web Relay
+<p align="center">
+  <img src="assets/logo.png" alt="ZRagy Logo" width="320" />
+</p>
 
-Clean-room **Pure Rust** (`std`-only, zero external crates, Apache-2.0) plugin built for **Antigravity ZR on stock Android (no root)**. Connect your **Gemini Web** account quota (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
+<h1 align="center">ZRagy (<code>v1.2.0-zr</code>)</h1>
+
+<p align="center">
+  Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your <strong>Gemini Web</strong> account quota (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
+</p>
 
 > Looking for **Antigravity Desktop** (macOS, Linux, Windows)? Use the 1-line CLI installer in [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.
 
-## Installation & Login (Android)
+## Installation (Android)
 
-1. Install **ZRagy** from **Plugins > Marketplace > Built for Antigravity ZR**.
-2. Open **Settings > Application ZR > Gemini Web (ZRagy)**.
-3. Tap **+ Tambah Akun Gemini Web** and sign in via the built-in WebView (no manual cookie extraction needed).
-4. The active account shows a **green dot**. Tap any connected account row to switch instantly and sync its dynamic model slash commands.
-5. Optional: enable **Aktif otomatis di chat baru** to turn on Auto Mode for brand-new chats.
+1. Open **Antigravity ZR** on Android.
+2. Go to **Plugins > Marketplace > Built for Antigravity ZR**.
+3. Tap **Add** on **ZRagy** (precompiled native ARM64 binaries, zero extra Termux downloads).
 
-For advanced users, **Opsi lanjutan: Impor cookies.txt** is also available in Settings.
+## Login & Multi-Account (Android)
 
-## Core Slash Commands (6) + Dynamic Account Models
+1. Open **Settings > Application ZR > Gemini Web (ZRagy)**.
+2. Tap **+ Tambah Akun Gemini Web** and sign in via the built-in WebView (no manual cookie extraction needed).
+3. ZRagy automatically detects your email, stores credentials with `0600` permissions, and syncs all available model slash commands.
+4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).
+5. Optional: enable **Aktif otomatis di chat baru** to turn on safe Auto Mode for brand-new chats.
+
+Advanced fallback: tap **Opsi lanjutan: Impor cookies.txt** in Settings, or type `/zragy-login /path/to/cookies.txt` in chat.
+
+## Core Slash Commands (7) + Dynamic Account Models
 
 | Command | Action |
 | :--- | :--- |
 | `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |
+| `/zragy-login` | On Android, directs to **Settings > Application ZR > Gemini Web (ZRagy)** or imports `cookies.txt` when a path is given. On Desktop, opens an isolated browser window to sign in automatically. |
 | `/zragy-banana` | Lock the conversation to **Nano Banana 3** (`FEATURE_MODE_IMAGE_GENERATION = 14`) for image generation and editing. |
 | `/zragy-veo` | Lock the conversation to **Google Veo** (`FEATURE_MODE_VIDEO_GENERATION = 11`) for text-to-video and image-to-video (alias `/zragy-video`). |
 | `/zragy-off` | Turn off relay immediately and return to the local Antigravity model (keeps conversation binding intact). |
@@ -34,7 +47,7 @@ All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from 
 - `zragy_generate_video`: locked **Google Veo** text-to-video and image-to-video (`720p` H.264/AAC `.mp4`).
 - `zragy_history`: list, read, or bind existing Gemini Web conversations (`c_xxx`).
 - `zragy_model`: list, set default, or sync models and dynamic slash skills.
-- `zragy_account`: list, switch active account, or remove an account.
+- `zragy_account`: list, switch active account (`use`), remove (`remove`), or sign in (`login`, Desktop browser or `cookies_path`).
 - `zragy_status`: return JSON status summary.
 - `zragy_task_start` / `zragy_task_status`: standalone Gemini Web queries without toggling the active chat relay.
 
