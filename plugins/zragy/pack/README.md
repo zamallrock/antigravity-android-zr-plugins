@@ -10,6 +10,13 @@
 
 > Looking for **Antigravity Desktop** (macOS, Linux, Windows)? Use the 1-line CLI installer in [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.
 
+## Why ZRagy?
+
+- **Save local Antigravity quota:** Offload daily chat, web research, image generation, video generation, and document/image analysis to your Gemini Web account without paid API keys.
+- **Two-way context handoff:** Discuss and plan in Gemini Web (bound 1-to-1 to your Antigravity conversation ID), then run `/zragy-off` when you need local file edits, builds, or tests so the local model continues with full context.
+- **Built-in WebView login and failover:** Sign in directly in Settings without manual cookie extraction, switch accounts in one tap (green active dot), and fail over automatically on HTTP `429`.
+- **Lightweight native ARM64:** Three small stripped Pure Rust binaries linked only to `libc.so` and `libdl.so`.
+
 ## Installation (Android)
 
 1. Open **Antigravity ZR** on Android.

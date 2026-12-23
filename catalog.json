@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "marketplace": "antigravity-android-zr",
-  "updatedAt": "2026-12-23T06:30:00Z",
+  "updatedAt": "2026-12-23T06:36:00Z",
   "search": {
     "groups": [
       {
@@ -9,8 +9,8 @@
         "displayName": "Built for Antigravity ZR",
         "description": "9 proven native ARM64 plugins in English ZR Edition for Antigravity ZR on stock Android.",
         "memberIds": [
-          "antigravity-android-zr/plugin/zr-theme",
           "antigravity-android-zr/plugin/zragy",
+          "antigravity-android-zr/plugin/zr-theme",
           "antigravity-android-zr/plugin/github",
           "antigravity-android-zr/plugin/zr-ponytail",
           "antigravity-android-zr/plugin/zr-remotion",
@@ -22,29 +22,6 @@
       }
     ],
     "customizations": [
-      {
-        "id": "antigravity-android-zr/plugin/zr-theme",
-        "marketplace": "antigravity-android-zr",
-        "displayName": "ZR Theme",
-        "description": "Three WCAG AA dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with true transparent RGBA Home robot, Animated WebP Chat robot on Desktop, and live-expressive dual-monitor Chat robot on Android powered by pure-std Rust hooks.",
-        "version": "1.0.13-zr",
-        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.13-zr",
-        "author": {
-          "name": "zamallrock",
-          "url": "https://github.com/zamallrock"
-        },
-        "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
-        "repository": "https://github.com/zamallrock/antigravity-zr-theme",
-        "plugin": {
-          "hasHooks": true
-        },
-        "source": {
-          "archive": {
-            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/zr-theme.zip?v=1.0.13-zr"
-          }
-        },
-        "suggestedPrompts": []
-      },
       {
         "id": "antigravity-android-zr/plugin/zragy",
         "marketplace": "antigravity-android-zr",
@@ -71,6 +48,29 @@
           "Generate a clean minimalist logo using Nano Banana 3",
           "Create a short cinematic video using Google Veo"
         ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-theme",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Theme",
+        "description": "Three WCAG AA dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with true transparent RGBA Home robot, Animated WebP Chat robot on Desktop, and live-expressive dual-monitor Chat robot on Android powered by pure-std Rust hooks.",
+        "version": "1.0.13-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.13-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
+        "repository": "https://github.com/zamallrock/antigravity-zr-theme",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/zr-theme.zip?v=1.0.13-zr"
+          }
+        },
+        "suggestedPrompts": []
       },
       {
         "id": "antigravity-android-zr/plugin/github",
@@ -852,7 +852,7 @@
         "version": "1.2.0-zr",
         "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/pack/assets/logo.png?v=1.2.0-zr",
         "description": "Clean-room pure Rust ARM64 Gemini Web relay (9 MCP tools, 6 core slash skills + dynamic account models, locked Nano Banana 3 images, locked Google Veo 720p MP4 videos, multimodal Vision/file uploads, web search grounding, chat history, multi-account 429 failover, and built-in Android WebView login).",
-        "readme": "<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/pack/assets/logo.png?v=1.2.0-zr\" alt=\"ZRagy Logo\" width=\"320\" />\n</p>\n\n<h1 align=\"center\">ZRagy (<code>v1.2.0-zr</code>)</h1>\n\n<p align=\"center\">\n  Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your <strong>Gemini Web</strong> account quota (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.\n</p>\n\n> Looking for **Antigravity Desktop** (macOS, Linux, Windows)? Use the 1-line CLI installer in [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.\n\n## Installation (Android)\n\n1. Open **Antigravity ZR** on Android.\n2. Go to **Plugins > Marketplace > Built for Antigravity ZR**.\n3. Tap **Add** on **ZRagy** (precompiled native ARM64 binaries, zero extra Termux downloads).\n\n## Login & Multi-Account (Android)\n\n1. Open **Settings > Application ZR > Gemini Web (ZRagy)**.\n2. Tap **+ Tambah Akun Gemini Web** and sign in via the built-in WebView (no manual cookie extraction needed).\n3. ZRagy automatically detects your email, stores credentials with `0600` permissions, and syncs all available model slash commands.\n4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).\n5. Optional: enable **Aktif otomatis di chat baru** to turn on safe Auto Mode for brand-new chats.\n\nAdvanced fallback: tap **Opsi lanjutan: Impor cookies.txt** in Settings.\n\n## Core Slash Commands (6) + Dynamic Account Models\n\n| Command | Action |\n| :--- | :--- |\n| `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |\n| `/zragy-banana` | Lock the conversation to **Nano Banana 3** (`FEATURE_MODE_IMAGE_GENERATION = 14`) for image generation and editing. |\n| `/zragy-veo` | Lock the conversation to **Google Veo** (`FEATURE_MODE_VIDEO_GENERATION = 11`) for text-to-video and image-to-video (alias `/zragy-video`). |\n| `/zragy-off` | Turn off relay immediately and return to the local Antigravity model (keeps conversation binding intact). |\n| `/zragy-status` | Show relay ON/OFF state, active account email, model, daily request count, and binding state (0 local tokens). |\n| `/zragy-reset` | Clear the bound Gemini Web conversation ID and start fresh (0 local tokens). |\n\nAll model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from the currently active account (including Pro/Ultra models such as `carbon`, `deep-think`, and `ultra`).\n\n## MCP Tools (9)\n\n- `zragy_relay_chat`: chat, web search grounding, and multimodal Vision/file uploads (`files: [...]`) with automatic HTTP `429` failover.\n- `zragy_generate_image`: locked **Nano Banana 3** image generation and editing.\n- `zragy_generate_video`: locked **Google Veo** text-to-video and image-to-video (`720p` H.264/AAC `.mp4`).\n- `zragy_history`: list, read, or bind existing Gemini Web conversations (`c_xxx`).\n- `zragy_model`: list, set default, or sync models and dynamic slash skills.\n- `zragy_account`: list, switch active account (`use`), or remove an account (`remove`).\n- `zragy_status`: return JSON status summary.\n- `zragy_task_start` / `zragy_task_status`: standalone Gemini Web queries without toggling the active chat relay.\n\n## Android Output Paths\n\n- Config, accounts, relay bindings: `$HOME/.config/zragy/` (`0700` dirs, `0600` files)\n- Generated images (Nano Banana 3): `/storage/emulated/0/Pictures/ZRagy/`\n- Generated videos (Google Veo): `/storage/emulated/0/Movies/ZRagy/`\n\n## Source & License\n\nSource repository: [zamallrock/zragy](https://github.com/zamallrock/zragy). Licensed under [Apache License 2.0](LICENSE).\n",
+        "readme": "<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/pack/assets/logo.png?v=1.2.0-zr\" alt=\"ZRagy Logo\" width=\"320\" />\n</p>\n\n<h1 align=\"center\">ZRagy (<code>v1.2.0-zr</code>)</h1>\n\n<p align=\"center\">\n  Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your <strong>Gemini Web</strong> account quota (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.\n</p>\n\n> Looking for **Antigravity Desktop** (macOS, Linux, Windows)? Use the 1-line CLI installer in [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.\n\n## Why ZRagy?\n\n- **Save local Antigravity quota:** Offload daily chat, web research, image generation, video generation, and document/image analysis to your Gemini Web account without paid API keys.\n- **Two-way context handoff:** Discuss and plan in Gemini Web (bound 1-to-1 to your Antigravity conversation ID), then run `/zragy-off` when you need local file edits, builds, or tests so the local model continues with full context.\n- **Built-in WebView login and failover:** Sign in directly in Settings without manual cookie extraction, switch accounts in one tap (green active dot), and fail over automatically on HTTP `429`.\n- **Lightweight native ARM64:** Three small stripped Pure Rust binaries linked only to `libc.so` and `libdl.so`.\n\n## Installation (Android)\n\n1. Open **Antigravity ZR** on Android.\n2. Go to **Plugins > Marketplace > Built for Antigravity ZR**.\n3. Tap **Add** on **ZRagy** (precompiled native ARM64 binaries, zero extra Termux downloads).\n\n## Login & Multi-Account (Android)\n\n1. Open **Settings > Application ZR > Gemini Web (ZRagy)**.\n2. Tap **+ Tambah Akun Gemini Web** and sign in via the built-in WebView (no manual cookie extraction needed).\n3. ZRagy automatically detects your email, stores credentials with `0600` permissions, and syncs all available model slash commands.\n4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).\n5. Optional: enable **Aktif otomatis di chat baru** to turn on safe Auto Mode for brand-new chats.\n\nAdvanced fallback: tap **Opsi lanjutan: Impor cookies.txt** in Settings.\n\n## Core Slash Commands (6) + Dynamic Account Models\n\n| Command | Action |\n| :--- | :--- |\n| `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |\n| `/zragy-banana` | Lock the conversation to **Nano Banana 3** (`FEATURE_MODE_IMAGE_GENERATION = 14`) for image generation and editing. |\n| `/zragy-veo` | Lock the conversation to **Google Veo** (`FEATURE_MODE_VIDEO_GENERATION = 11`) for text-to-video and image-to-video (alias `/zragy-video`). |\n| `/zragy-off` | Turn off relay immediately and return to the local Antigravity model (keeps conversation binding intact). |\n| `/zragy-status` | Show relay ON/OFF state, active account email, model, daily request count, and binding state (0 local tokens). |\n| `/zragy-reset` | Clear the bound Gemini Web conversation ID and start fresh (0 local tokens). |\n\nAll model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from the currently active account (including Pro/Ultra models such as `carbon`, `deep-think`, and `ultra`).\n\n## MCP Tools (9)\n\n- `zragy_relay_chat`: chat, web search grounding, and multimodal Vision/file uploads (`files: [...]`) with automatic HTTP `429` failover.\n- `zragy_generate_image`: locked **Nano Banana 3** image generation and editing.\n- `zragy_generate_video`: locked **Google Veo** text-to-video and image-to-video (`720p` H.264/AAC `.mp4`).\n- `zragy_history`: list, read, or bind existing Gemini Web conversations (`c_xxx`).\n- `zragy_model`: list, set default, or sync models and dynamic slash skills.\n- `zragy_account`: list, switch active account (`use`), or remove an account (`remove`).\n- `zragy_status`: return JSON status summary.\n- `zragy_task_start` / `zragy_task_status`: standalone Gemini Web queries without toggling the active chat relay.\n\n## Android Output Paths\n\n- Config, accounts, relay bindings: `$HOME/.config/zragy/` (`0700` dirs, `0600` files)\n- Generated images (Nano Banana 3): `/storage/emulated/0/Pictures/ZRagy/`\n- Generated videos (Google Veo): `/storage/emulated/0/Movies/ZRagy/`\n\n## Source & License\n\nSource repository: [zamallrock/zragy](https://github.com/zamallrock/zragy). Licensed under [Apache License 2.0](LICENSE).\n",
         "skills": [
           {
             "name": "zragy",
