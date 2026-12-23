@@ -25,7 +25,7 @@
 
 ## Login & Multi-Account (Android)
 
-1. Open **Settings > Application ZR > Gemini Web (ZRagy)**.
+1. Open **Settings > Application ZR > ZRagy (Gemini Web)**.
 2. Tap **+ Tambah Akun Gemini Web** and sign in via the built-in WebView (no manual cookie extraction needed).
 3. ZRagy automatically detects your email, stores credentials with `0600` permissions, and syncs all available model slash commands.
 4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).
@@ -62,6 +62,12 @@ All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from 
 - Config, accounts, relay bindings: `$HOME/.config/zragy/` (`0700` dirs, `0600` files)
 - Generated images (Nano Banana 3): `/storage/emulated/0/Pictures/ZRagy/`
 - Generated videos (Google Veo): `/storage/emulated/0/Movies/ZRagy/`
+
+## Security & Privacy
+
+- **Conversations are recorded in Gemini Web:** All chats, uploaded files, and generated images/videos sent through ZRagy appear in your Google account's **Gemini Web history** (`https://gemini.google.com/app`) and follow your Google **Gemini Apps Activity** settings. Avoid sending confidential secrets through Gemini Web.
+- **Local security protections:** Credentials are stored locally with `0700`/`0600` permissions (never exposed to WebView JS or process `argv`, excluded from app backups), sensitive secret/key files and symlinks are automatically blocked from upload, and media downloads enforce strict `https://` Google host validation with HTTPS-only redirects.
+- **Unofficial web session notice:** ZRagy operates through your Gemini Web session (with automatic `RotateCookies` refresh) rather than a paid official API. Use interactively at normal pace and respect Google's Terms of Service.
 
 ## Tags
 
