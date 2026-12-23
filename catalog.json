@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "marketplace": "antigravity-android-zr",
-  "updatedAt": "2026-12-23T04:05:00Z",
+  "updatedAt": "2026-12-23T06:15:00Z",
   "search": {
     "groups": [
       {
@@ -861,6 +861,10 @@
           {
             "name": "zragy-banana",
             "description": "Lock Gemini Web to Nano Banana 3 (FEATURE_MODE_IMAGE_GENERATION = 14) for image generation and editing using Gemini Web quota."
+          },
+          {
+            "name": "zragy-login",
+            "description": "Sign in to a Gemini Web account on Desktop using an isolated browser window (or import a Netscape cookies.txt file) and sync dynamic model slash commands."
           },
           {
             "name": "zragy-off",
