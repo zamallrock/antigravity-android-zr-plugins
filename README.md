@@ -5,15 +5,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugins-8-8B5CF6" alt="8 plugins">
-  <img src="https://img.shields.io/badge/MCP%20tools-488-22D3EE" alt="488 MCP tools">
+  <img src="https://img.shields.io/badge/plugins-9-8B5CF6" alt="9 plugins">
+  <img src="https://img.shields.io/badge/MCP%20tools-497-22D3EE" alt="497 MCP tools">
   <img src="https://img.shields.io/badge/Android-ARM64%20stock-64748B" alt="Android ARM64 stock">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-FBBF24" alt="Apache 2.0 License"></a>
 </p>
 
 ---
 
-All eight plugins run locally on stock Android ARM64 without root or extra helper apps. Each archive ships with `plugin.json`, `assets/logo.svg`, and native ARM64 assets (`mcp_config.json` + `skills/` + `rules/AGENTS.md` for MCP plugins, `themes/` + transparent RGBA artwork + native Rust `hooks.json` for `zr-theme`, or native Rust `hooks.json` + `skills/` for `zr-ponytail`).
+All nine plugins run locally on stock Android ARM64 without root or extra helper apps. Each archive ships with `plugin.json`, `assets/logo.svg` (or `logo.png`), and native ARM64 assets (`mcp_config.json` + `skills/` + `rules/AGENTS.md` for MCP plugins, `themes/` + transparent RGBA artwork + native Rust `hooks.json` for `zr-theme`, or native Rust `hooks.json` + `skills/` for `zr-ponytail` and `zragy`).
 
 ## Catalog URL
 
@@ -23,11 +23,12 @@ Antigravity ZR loads the **Built for Antigravity ZR** shelf from:
 https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/catalog.json
 ```
 
-## Included plugins (8 plugins, 488 MCP tools + 7 Ponytail skills + 3 UI themes)
+## Included plugins (9 plugins, 497 MCP tools + 7 Ponytail skills + 3 UI themes)
 
 | Logo | Plugin | Version | Tools | What it does |
 | :---: | :--- | :--- | :---: | :--- |
 | <img src="https://raw.githubusercontent.com/zamallrock/antigravity-zr-theme/main/assets/logo.svg?v=1.0.13" width="32" height="32" alt="ZR Theme"> | **ZR Theme** (`zr-theme`) | `1.0.13-zr` | 3 themes + hooks | ZR theme suite ([zamallrock/antigravity-zr-theme](https://github.com/zamallrock/antigravity-zr-theme)): three WCAG AA dark presets (`ZR Obsidian`, `ZR Slate Purple`, `ZR Titanium`), true transparent RGBA Home robot, Animated WebP Chat robot on Desktop PC, and real-time live-expressive dual-monitor Chat robot on Android powered by a pure-Rust ARM64 hook (`0 MB` idle RAM) |
+| <img src="plugins/zragy/pack/assets/logo.png" width="32" height="32" alt="ZRagy"> | **ZRagy** (`zragy`) | `1.2.0-zr` | 9 + hooks | Pure Rust ARM64 Gemini Web relay ([zamallrock/zragy](https://github.com/zamallrock/zragy)): chat with 1-to-1 binding, 6 core slash skills + 100% dynamic account model skills, locked Nano Banana 3 images, locked Google Veo 720p MP4 videos, multimodal Vision/file uploads, web search, chat history, multi-account 429 failover, and built-in Android WebView login |
 | <img src="plugins/github/pack/assets/logo.svg" width="32" height="32" alt="ZR GitHub"> | **ZR GitHub** (`github`) | `2.4.1-android-zr` | 96 | Native ARM64 `github-mcp-server` with automatic token detection, fd-99 DNS support, and 1-command OAuth setup |
 | <img src="plugins/zr-ponytail/pack/assets/logo.svg" width="32" height="32" alt="ZR Ponytail"> | **ZR Ponytail** (`zr-ponytail`) | `5.4.1-zr` | 7 skills + hooks | Lazy senior dev mode ([Ponytail](https://github.com/DietrichGebert/ponytail) port): smallest diff, 15-language reuse-first codebase map, `/zrponytail*` skills, native Rust ARM64 hooks (`0 MB` idle RAM, real `transcript.jsonl` token tracking), and ZR Band |
 | <img src="plugins/zr-remotion/pack/assets/logo.svg" width="32" height="32" alt="ZR Remotion"> | **ZR Remotion** (`zr-remotion`) | `4.0.550-zr` | 10 | Shared Remotion `v4.0.550` engine, `musl` ARM64 Rust compositor, headless Chromium, GPU `h264_mediacodec` |
@@ -44,7 +45,7 @@ https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main
 
 ## First-time setup
 
-`zr-theme`, `zr-ponytail`, `zr-office`, and the 346 Rust tools in `craft-anything` work right away without extra downloads.
+`zr-theme`, `zragy`, `zr-ponytail`, `zr-office`, and the 346 Rust tools in `craft-anything` work right away without extra downloads.
 
 For the other plugins, install the base Termux packages once inside Antigravity ZR:
 
