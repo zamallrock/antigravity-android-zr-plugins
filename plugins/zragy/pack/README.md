@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="ZRagy Logo" width="320" />
 </p>
 
-<h1 align="center">ZRagy (<code>v1.2.0-zr</code>)</h1>
+<h1 align="center">ZRagy (<code>v1.3.0-zr</code>)</h1>
 
 <p align="center">
   Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your separate <strong>Gemini Web</strong> token/quota pool (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
@@ -13,7 +13,7 @@
 ## Why ZRagy?
 
 - **Separate token and quota pools:** Gemini Web and Antigravity have completely separate token/quota pools. Offloading daily chat, web research, Vision/file analysis, Nano Banana 3 images, and Google Veo videos to Gemini Web preserves your local Antigravity tokens for file edits, builds, and tests without paid API keys.
-- **Two-way context handoff:** Discuss and plan in Gemini Web (bound 1-to-1 to your Antigravity conversation ID), then run `/zragy-off` when you need local file edits, builds, or tests so the local model continues with full context.
+- **Direct 0-token hook & two-way context sync:** Normal chat goes straight from `zragy-hook` to Gemini Web (0 Antigravity tokens) with 1-to-1 conversation binding and watermarked two-way context sync. Hybrid AI Auto-Handoff automatically hands casual local edit, build, or test requests to Antigravity Local in the same turn while keeping relay ON; prefix with `@local` to force Antigravity Local immediately.
 - **Built-in WebView login and failover:** Sign in directly in Settings without manual cookie extraction, switch accounts in one tap (green active dot), and fail over automatically on HTTP `429`.
 - **Lightweight native ARM64:** Three small stripped Pure Rust binaries linked only to `libc.so` and `libdl.so`.
 
@@ -45,6 +45,12 @@ Advanced fallback: tap **Advanced: Import cookies.txt** in Settings.
 | `/zragy-reset` | Clear the bound Gemini Web conversation ID and start fresh (0 local tokens). |
 
 All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from the currently active account (including Pro/Ultra models such as `carbon`, `deep-think`, and `ultra`).
+
+**Fast-path bypass & chat indicators:** Prefix any message with `@local` (for example `@local fix this build error`) to send that single turn straight to Antigravity Local immediately while keeping ZRagy ON. Replies ending with `> [ZRagy | model | /agent | 0 Antigravity tokens]` were answered directly by **Gemini Web** (`0` Antigravity tokens); replies without that footer that run local tools were handled by **Antigravity Local** (via `@local` or Auto-Handoff, with relay still ON for the next normal chat).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.0-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
+</p>
 
 ## MCP Tools (9)
 
