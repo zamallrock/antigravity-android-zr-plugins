@@ -5,80 +5,75 @@
 <h1 align="center">ZRagy (<code>v1.3.3-zr</code>)</h1>
 
 <p align="center">
-  Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your separate <strong>Gemini Web</strong> token/quota pool (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
+  <strong>English</strong> | <a href="https://github.com/zamallrock/zragy/blob/main/README.id.md">Bahasa Indonesia</a>
 </p>
 
-> Looking for **Antigravity Desktop** (macOS, Linux, Windows)? Use the 1-line CLI installer in [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.
+<p align="center">
+  <strong>ZRagy</strong> is a clean-room Pure Rust ARM64 (<code>std</code>-only, zero external crates, Apache-2.0) plugin for <strong>Antigravity ZR (Android, no root)</strong>, connecting your separate Gemini Web quota (Free, Pro, or Ultra) while keeping each conversation bound and synced across both.
+</p>
+
+> Using **Antigravity Desktop** (macOS, Linux, Windows)? Install from [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.
 
 ## Why ZRagy?
 
-- **Separate token and quota pools:** Gemini Web and Antigravity have completely separate token/quota pools. Offloading daily chat, web research, Vision/file analysis, Nano Banana 3 images, and Google Veo videos to Gemini Web preserves your local Antigravity tokens for file edits, builds, and tests without paid API keys.
-- **Direct 0-token hook & two-way context sync:** Normal chat goes straight from `zragy-hook` to Gemini Web (0 Antigravity tokens) with 1-to-1 conversation binding and watermarked two-way context sync. Hybrid AI Auto-Handoff automatically hands casual local edit, build, or test requests to Antigravity Local in the same turn while keeping relay ON; prefix with `@local` to force Antigravity Local immediately.
-- **Built-in WebView login and failover:** Sign in directly in Settings without manual cookie extraction, switch accounts in one tap (green active dot), and fail over automatically on HTTP `429`.
-- **Lightweight native ARM64:** Three small stripped Pure Rust binaries linked only to `libc.so` and `libdl.so`.
+- **Separate Gemini Web quota (`0` Antigravity tokens):** Gemini Web and Antigravity use completely separate quota pools. Daily chat, Q&A, web search grounding, and document/file discussions run directly on your Gemini Web quota via `zragy-hook` (`/agent` with `/app` fallback), preserving local Antigravity tokens for coding, builds, and tests.
+- **1-to-1 bound & 2-way synced conversations (with Auto-Handoff):** Every Antigravity chat binds 1-to-1 to a single Gemini Web conversation (`c_xxx`) with watermarked delta sync (`last_synced_step_index`). Local coding tasks (`@local`, file paths, `git`, `cargo`, built-in slash commands, or casual edit requests) hand off to Antigravity Local without toggling `/zragy-off`, and the next normal message continues right back on the bound Gemini Web thread.
+- **Dynamic account models, file analysis & multi-account failover:** Syncs `/zragy-<model>` commands dynamically from your active Google account, supports multimodal file uploads up to `25 MB` (images, PDFs, Word/Excel/PowerPoint/ODF/RTF, videos, code), and switches or fails over automatically on HTTP `429`.
+- **Lightweight native ARM64 (`std`-only):** Three small stripped Pure Rust binaries (`zragy`, `zragy-hook`, `zragy-mcp`) linked only to `libc.so` and `libdl.so`.
 
-## Installation (Android)
+## Install & Login (Antigravity ZR Android)
 
-1. Open **Antigravity ZR** on Android.
-2. Go to **Plugins > Marketplace > Built for Antigravity ZR**.
-3. Tap **Add** on **ZRagy** (precompiled native ARM64 binaries, zero extra Termux downloads).
+1. Open **Plugins > Marketplace > Built for Antigravity ZR** and tap **Add** on **ZRagy** (precompiled ARM64, no root, zero extra Termux downloads).
+2. Open **Settings > Application ZR > ZRagy (Gemini Web)** and tap **+ Add Gemini Web Account** to sign in via the built-in WebView (`0600` credential storage and automatic model slash sync; **Advanced: Import cookies.txt** is available as fallback).
+3. Tap any connected account row to switch instantly (green dot = active, automatic HTTP `429` failover). Optional: enable **Auto-enable on new chats** (`initialNumSteps <= 3`, respects `/zragy-off`).
 
-## Login & Multi-Account (Android)
+## How Chat & Handoff Work
 
-1. Open **Settings > Application ZR > ZRagy (Gemini Web)**.
-2. Tap **+ Add Gemini Web Account** and sign in via the built-in WebView (no manual cookie extraction needed).
-3. ZRagy automatically detects your email, stores credentials with `0600` permissions, and syncs all available model slash commands.
-4. The currently active account shows a **green dot**. Tap any connected account row to switch instantly (with automatic HTTP `429` failover).
-5. Optional: enable **Auto-enable on new chats** to turn on safe Auto Mode for brand-new chats.
-
-Advanced fallback: tap **Advanced: Import cookies.txt** in Settings.
-
-## Core Slash Commands (6) + Dynamic Account Models
-
-| Command | Action |
-| :--- | :--- |
-| `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |
-| `/zragy-banana` | Lock the conversation to **Nano Banana 3** (`FEATURE_MODE_IMAGE_GENERATION = 14`) for image generation and editing. |
-| `/zragy-veo` | Lock the conversation to **Google Veo** (`FEATURE_MODE_VIDEO_GENERATION = 11`) for text-to-video and image-to-video (alias `/zragy-video`). |
-| `/zragy-off` | Turn off relay immediately and return to the local Antigravity model (keeps conversation binding intact). |
-| `/zragy-status` | Show relay ON/OFF state, active account email, model, daily request count, and binding state (0 local tokens). |
-| `/zragy-reset` | Clear the bound Gemini Web conversation ID and start fresh (0 local tokens). |
-
-All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from the currently active account (including Pro/Ultra models such as `carbon`, `deep-think`, and `ultra`).
-
-**Fast-path bypass & chat indicators:** Prefix any message with `@local` (for example `@local fix this build error`) to send that single turn straight to Antigravity Local immediately while keeping ZRagy ON. Replies ending with `> [ZRagy | model | /agent | 0 Antigravity tokens]` were answered directly by **Gemini Web** (`0` Antigravity tokens); replies without that footer that run local tools were handled by **Antigravity Local** (via `@local` or Auto-Handoff, with relay still ON for the next normal chat).
+Turn ZRagy on once per chat with `/zragy` (auto-best) or `/zragy-<model>` (for example `/zragy-neon`).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.3-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
 </p>
 
+| Chat Reply Indicator | Who Executed | Quota Used | Relay State After |
+| :--- | :--- | :--- | :--- |
+| Ends with `> [ZRagy \| model \| /agent \| 0 Antigravity tokens]` | **Gemini Web** | Gemini Web quota (`0` Antigravity tokens) | Stays **ON** |
+| No footer + local tools (`@local` / file paths / Auto-Handoff) | **Antigravity Local** | Antigravity quota | Stays **ON** (next normal chat returns to Gemini Web) |
+| No footer after `/zragy-off` | **Antigravity Local** | Antigravity quota | **OFF** (stays local until `/zragy` is turned on again) |
+
+## Slash Commands & Storage
+
+### Core Relay Commands
+
+| Command | Action |
+| :--- | :--- |
+| `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |
+| `/zragy-<slug>` | Dynamic model command synced from your active account (e.g. `auto`, `helium`, `neon`, `carbon`, `deep-think`, `ultra`). Stale commands are removed on switch. |
+| `@local <prompt>` | Bypass ZRagy for a single turn and run straight on Antigravity Local while keeping relay ON. |
+| `/zragy-off` | Turn off relay immediately and return to local Antigravity (keeps the bound Gemini Web thread intact). |
+| `/zragy-status` | Show relay ON/OFF, `Direct 0-token`, model, active account, `/agent` support, last transport, daily count, binding, and unsynced delta (0 local tokens). |
+| `/zragy-reset` | Clear bound Gemini Web thread ID and advance `last_synced_step_index` for a clean session (0 local tokens). |
+
+### Optional Media Commands
+
+- `/zragy-banana`: optional image generation/editing via Gemini Web (`FEATURE_MODE_IMAGE_GENERATION = 14`, direct 0-token inline preview).
+- `/zragy-veo` (alias `/zragy-video`): optional `720p` MP4 video generation via Gemini Web (`FEATURE_MODE_VIDEO_GENERATION = 11`, inline poster + preview link).
+- `/zragy save` (`1..N` or `all`): saves optional preview media from `$HOME/.config/zragy/cache/previews/` to `/storage/emulated/0/Pictures/ZRagy/` or `/storage/emulated/0/Movies/ZRagy/` (0 local tokens).
+
+**Storage:** Config/accounts/bindings live in `$HOME/.config/zragy/` (`0700` dirs, `0600` files); optional preview cache lives in `$HOME/.config/zragy/cache/previews/` (max 40 files).
+
 ## MCP Tools (9)
 
 - `zragy_relay_chat`: chat, web search grounding, and multimodal Vision/file uploads (`files: [...]`) with automatic HTTP `429` failover.
-- `zragy_generate_image`: locked **Nano Banana 3** image generation and editing.
-- `zragy_generate_video`: locked **Google Veo** text-to-video and image-to-video (`720p` H.264/AAC `.mp4`).
 - `zragy_history`: list, read, or bind existing Gemini Web conversations (`c_xxx`).
 - `zragy_model`: list, set default, or sync models and dynamic slash skills.
 - `zragy_account`: list, switch active account (`use`), or remove an account (`remove`).
 - `zragy_status`: return JSON status summary.
 - `zragy_task_start` / `zragy_task_status`: standalone Gemini Web queries without toggling the active chat relay.
+- `zragy_generate_image` / `zragy_generate_video`: optional **Nano Banana 3** image and **Google Veo** `720p` MP4 video tools.
 
-## Android Output Paths
+## Security & License
 
-- Config, accounts, relay bindings: `$HOME/.config/zragy/` (`0700` dirs, `0600` files)
-- Generated images (Nano Banana 3): `/storage/emulated/0/Pictures/ZRagy/`
-- Generated videos (Google Veo): `/storage/emulated/0/Movies/ZRagy/`
-
-## Security & Privacy
-
-- **Conversations are recorded in Gemini Web:** All chats, uploaded files, and generated images/videos sent through ZRagy appear in your Google account's **Gemini Web history** (`https://gemini.google.com/app`) and follow your Google **Gemini Apps Activity** settings. Avoid sending confidential secrets through Gemini Web.
-- **Local security protections:** Credentials are stored locally with `0700`/`0600` permissions (never exposed to WebView JS or process `argv`, excluded from app backups), sensitive secret/key files and symlinks are automatically blocked from upload, and media downloads enforce strict `https://` Google host validation with HTTPS-only redirects.
-- **Unofficial web session notice:** ZRagy operates through your Gemini Web session (with automatic `RotateCookies` refresh) rather than a paid official API. Use interactively at normal pace and respect Google's Terms of Service.
-
-## Tags
-
-`#ZRagy` `#Antigravity` `#AntigravityZR` `#GeminiWeb` `#NanoBanana` `#GoogleVeo` `#MCP` `#PureRust` `#Android`
-
-## Source & License
-
-Source repository: [zamallrock/zragy](https://github.com/zamallrock/zragy). Licensed under [Apache License 2.0](LICENSE).
+- **Gemini Web history:** Prompts, uploaded files, and generated media sent while ZRagy is active appear in your Google account's Gemini Web history (`https://gemini.google.com/app`) and follow your Gemini Apps Activity settings. Avoid sending confidential secrets.
+- **Local protections & session notice:** Credentials stay local with `0700`/`0600` permissions (never exposed to WebView JS or process `argv`, excluded from app backups), sensitive files and symlinks are blocked from upload, media downloads enforce verified `https://` Google domains with HTTPS-only redirects, and ZRagy uses your personal Gemini Web session (with `RotateCookies` refresh) rather than a paid API. Follow Google's Terms of Service.
+- Source repository: [zamallrock/zragy](https://github.com/zamallrock/zragy). Licensed under [Apache License 2.0](LICENSE).
