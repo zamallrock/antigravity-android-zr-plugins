@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="ZRagy Logo" width="320" />
 </p>
 
-<h1 align="center">ZRagy (<code>v1.3.1-zr</code>)</h1>
+<h1 align="center">ZRagy (<code>v1.3.2-zr</code>)</h1>
 
 <p align="center">
   Clean-room <strong>Pure Rust ARM64</strong> (<code>std</code>-only, zero external crates, Apache-2.0) plugin built for <strong>Antigravity ZR on stock Android (no root)</strong>. Connect your separate <strong>Gemini Web</strong> token/quota pool (Free, Pro, or Ultra) directly inside Antigravity ZR without paid API keys.
@@ -49,7 +49,7 @@ All model slash commands (`/zragy-<slug>`) are synced **100% dynamically** from 
 **Fast-path bypass & chat indicators:** Prefix any message with `@local` (for example `@local fix this build error`) to send that single turn straight to Antigravity Local immediately while keeping ZRagy ON. Replies ending with `> [ZRagy | model | /agent | 0 Antigravity tokens]` were answered directly by **Gemini Web** (`0` Antigravity tokens); replies without that footer that run local tools were handled by **Antigravity Local** (via `@local` or Auto-Handoff, with relay still ON for the next normal chat).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.1-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
+  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.2-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
 </p>
 
 ## MCP Tools (9)
