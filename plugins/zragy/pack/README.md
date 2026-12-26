@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="ZRagy Logo" width="320" />
 </p>
 
-<h1 align="center">ZRagy (<code>v1.3.4-zr</code>)</h1>
+<h1 align="center">ZRagy (<code>v1.3.5-zr</code>)</h1>
 
 <p align="center">
   <strong>English</strong> | <a href="https://github.com/zamallrock/zragy/blob/main/README.id.md">Bahasa Indonesia</a>
@@ -25,7 +25,7 @@
 <summary><strong>Proof from Antigravity engine log (0 Antigravity tokens on direct ZRagy turns)</strong></summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zamallrock/zragy/main/docs/images/zero-token-proof.png?v=1.3.4-zr" alt="Antigravity transcript.jsonl proof: 0 Antigravity tokens on direct ZRagy turns vs Local Auto-Handoff" width="100%" />
+  <img src="https://raw.githubusercontent.com/zamallrock/zragy/main/docs/images/zero-token-proof.png?v=1.3.5-zr" alt="Antigravity transcript.jsonl proof: 0 Antigravity tokens on direct ZRagy turns vs Local Auto-Handoff" width="100%" />
 </p>
 
 - **Direct ZRagy turns (`0` Antigravity tokens):** `zragy-hook` runs on `PreInvocation`, sends the prompt straight to Gemini Web, injects the reply via `metadata.user_markdown`, and returns `"terminationBehavior": "terminate"` before Antigravity invokes its LLM (`model: null`, no `PLANNER_RESPONSE`).
@@ -43,12 +43,13 @@
 Turn ZRagy on once per chat with `/zragy` (auto-best) or `/zragy-<model>` (for example `/zragy-neon`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.4-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
+  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.5-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
 </p>
 
 | Chat Reply Indicator | Who Executed | Quota Used | Relay State After |
 | :--- | :--- | :--- | :--- |
 | Ends with `> [ZRagy \| model \| /agent \| 0 Antigravity tokens]` | **Gemini Web** | Gemini Web quota (`0` Antigravity tokens) | Stays **ON** |
+| Ends with `> [ZRagy \| banana \| mcp]` or `> [ZRagy \| veo \| mcp]` | **Gemini Web (MCP)** | Gemini Web media quota + lightweight `flash_lite` bridge | Stays **ON** |
 | No footer + local tools (`@local` / file paths / Auto-Handoff) | **Antigravity Local** | Antigravity quota | Stays **ON** (next normal chat returns to Gemini Web) |
 | No footer after `/zragy-off` | **Antigravity Local** | Antigravity quota | **OFF** (stays local until `/zragy` is turned on again) |
 
