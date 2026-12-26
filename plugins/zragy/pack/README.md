@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="ZRagy Logo" width="320" />
 </p>
 
-<h1 align="center">ZRagy (<code>v1.3.3-zr</code>)</h1>
+<h1 align="center">ZRagy (<code>v1.3.4-zr</code>)</h1>
 
 <p align="center">
   <strong>English</strong> | <a href="https://github.com/zamallrock/zragy/blob/main/README.id.md">Bahasa Indonesia</a>
@@ -21,6 +21,17 @@
 - **Dynamic account models, file analysis & multi-account failover:** Syncs `/zragy-<model>` commands dynamically from your active Google account, supports multimodal file uploads up to `25 MB` (images, PDFs, Word/Excel/PowerPoint/ODF/RTF, videos, code), and switches or fails over automatically on HTTP `429`.
 - **Lightweight native ARM64 (`std`-only):** Three small stripped Pure Rust binaries (`zragy`, `zragy-hook`, `zragy-mcp`) linked only to `libc.so` and `libdl.so`.
 
+<details>
+<summary><strong>Proof from Antigravity engine log (0 Antigravity tokens on direct ZRagy turns)</strong></summary>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zamallrock/zragy/main/docs/images/zero-token-proof.png?v=1.3.4-zr" alt="Antigravity transcript.jsonl proof: 0 Antigravity tokens on direct ZRagy turns vs Local Auto-Handoff" width="100%" />
+</p>
+
+- **Direct ZRagy turns (`0` Antigravity tokens):** `zragy-hook` runs on `PreInvocation`, sends the prompt straight to Gemini Web, injects the reply via `metadata.user_markdown`, and returns `"terminationBehavior": "terminate"` before Antigravity invokes its LLM (`model: null`, no `PLANNER_RESPONSE`).
+- **When local tokens are used:** Only on `@local` / Auto-Handoff turns (file edits, `git`, terminal) where `terminate` is `false`, or `/zragy-veo` (lightweight `flash_lite` MCP bridge). The next normal chat turn returns immediately to `0` Antigravity tokens.
+</details>
+
 ## Install & Login (Antigravity ZR Android)
 
 1. Open **Plugins > Marketplace > Built for Antigravity ZR** and tap **Add** on **ZRagy** (precompiled ARM64, no root, zero extra Termux downloads).
@@ -32,7 +43,7 @@
 Turn ZRagy on once per chat with `/zragy` (auto-best) or `/zragy-<model>` (for example `/zragy-neon`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.3-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
+  <img src="https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.4-zr" alt="ZRagy Android Chat: Without Handoff vs With Auto-Handoff" width="520" />
 </p>
 
 | Chat Reply Indicator | Who Executed | Quota Used | Relay State After |
