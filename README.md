@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/plugins-7-8B5CF6" alt="7 plugins">
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzamallrock%2Fantigravity-android-zr-plugins%2Fmain%2Fcatalog.json&amp;query=%24.search.customizations.length&amp;label=plugins&amp;color=8B5CF6" alt="Plugins">
   <img src="https://img.shields.io/badge/MCP%20tools-474-22D3EE" alt="474 MCP tools">
   <img src="https://img.shields.io/badge/Android-ARM64%20stock-64748B" alt="Android ARM64 stock">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-FBBF24" alt="Apache 2.0 License"></a>
@@ -13,7 +13,7 @@
 
 ---
 
-All seven plugins run locally on stock Android ARM64 without root or extra helper apps. Each archive ships with `plugin.json`, `assets/logo.svg` (or `logo.png`), and native ARM64 assets (`mcp_config.json` + `skills/` + `rules/AGENTS.md` for MCP plugins, `themes/` + transparent RGBA artwork + native Rust `hooks.json` for `zr-theme`, native Rust `hooks.json` + `skills/` for `zragy`, or `rules/AGENTS.md` + `skills/` for `zr-prime`).
+Every plugin in this catalog runs locally on stock Android ARM64 without root or extra helper apps. Each archive ships with `plugin.json`, `assets/logo.svg` (or `logo.png`), and native ARM64 assets (`mcp_config.json` + `skills/` + `rules/AGENTS.md` for MCP plugins, `themes/` + transparent RGBA artwork + native Rust `hooks.json` for `zr-theme`, native Rust `hooks.json` + `skills/` for `zragy`, or `rules/AGENTS.md` + `skills/` for `zr-prime`).
 
 ## Catalog URL
 
@@ -23,7 +23,7 @@ Antigravity ZR loads the **Built for Antigravity ZR** shelf from:
 https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/catalog.json
 ```
 
-## Included plugins (7 plugins, 474 MCP tools + 13 Prime skills + 3 UI themes)
+## Included plugins
 
 | Logo | Plugin | Version | Tools | What it does |
 | :---: | :--- | :--- | :---: | :--- |

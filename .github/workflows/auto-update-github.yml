@@ -401,11 +401,6 @@ jobs:
               root_readme,
           )
           root_readme = re.sub(
-              r"## Included plugins \((\d+) plugins, \d+ MCP tools",
-              rf"## Included plugins (\g<1> plugins, {catalog_total_tools} MCP tools",
-              root_readme,
-          )
-          root_readme = re.sub(
               r"all \d+ GitHub tools appear\.",
               f"all {total_tools} GitHub tools appear.",
               root_readme,

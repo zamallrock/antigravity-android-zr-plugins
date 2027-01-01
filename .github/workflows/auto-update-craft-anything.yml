@@ -446,11 +446,6 @@ jobs:
               f'alt="{catalog_total_tools} MCP tools"',
               root_readme,
           )
-          root_readme = re.sub(
-              r"## Included plugins \((\d+) plugins, \d+ MCP tools",
-              rf"## Included plugins (\g<1> plugins, {catalog_total_tools} MCP tools",
-              root_readme,
-          )
           open("README.md", "w", encoding="utf-8").write(root_readme)
 
           # 4. Repack craft-anything.zip preserving ghidra-arm64 binaries and verifying CRC + 0755
