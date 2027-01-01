@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "marketplace": "antigravity-android-zr",
-  "updatedAt": "2027-01-01T19:59:53Z",
+  "updatedAt": "2027-01-01T20:35:21Z",
   "search": {
     "groups": [
       {
@@ -119,7 +119,7 @@
         "source": {
           "archive": {
             "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.2-android-zr",
-            "sha256": "df63fb4253208136d3a54fbf060ca89889fc1239441f512aba27adf975e10866"
+            "sha256": "5611fd09573a762f81e9dc9d4a52b54387f63f67d2000f1f1bb793069f63d40a"
           }
         },
         "suggestedPrompts": [
@@ -236,7 +236,7 @@
         "source": {
           "archive": {
             "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.2-android-zr",
-            "sha256": "df63fb4253208136d3a54fbf060ca89889fc1239441f512aba27adf975e10866"
+            "sha256": "5611fd09573a762f81e9dc9d4a52b54387f63f67d2000f1f1bb793069f63d40a"
           }
         },
         "suggestedPrompts": [

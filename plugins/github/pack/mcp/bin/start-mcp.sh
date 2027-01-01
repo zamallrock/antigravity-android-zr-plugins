@@ -26,6 +26,59 @@ export GIT_CONFIG_NOSYSTEM=1
 export GIT_EXEC_PATH="$PREFIX/libexec/git-core"
 export PATH="$PREFIX/bin:$HOME/runtime/bin:$HOME/.gemini/antigravity-app/bin:$HOME/.local/bin:/system/bin"
 
+validate_github_token() {
+    case "$1" in
+        ''|*[!A-Za-z0-9_.-]*) return 1 ;;
+    esac
+    return 0
+}
+
+read_netrc_github_field() {
+    field="$1"
+    [ -s "$HOME/.netrc" ] || return 1
+    /system/bin/awk -v want="$field" '
+        {
+            for (i = 1; i <= NF; i++) {
+                if ($i == "machine" && i + 1 <= NF) {
+                    in_gh = ($(i + 1) == "github.com")
+                    i++
+                } else if (in_gh && $i == want && i + 1 <= NF) {
+                    print $(i + 1)
+                    exit
+                }
+            }
+        }
+    ' "$HOME/.netrc" 2>/dev/null
+}
+
+sync_netrc_token() {
+    new_tok="$1"
+    validate_github_token "$new_tok" || return 0
+    cur_netrc_tok="$(read_netrc_github_field password || true)"
+    [ "$cur_netrc_tok" = "$new_tok" ] && return 0
+    netrc_login="$(read_netrc_github_field login || true)"
+    case "$netrc_login" in
+        ''|*[!A-Za-z0-9_.-]*) netrc_login="oauth2" ;;
+    esac
+    (
+        umask 077
+        tmp_netrc="$HOME/.netrc.tmp.$$"
+        if [ -f "$HOME/.netrc" ]; then
+            /system/bin/awk '
+                /^[[:space:]]*machine[[:space:]]+/ {
+                    skip = ($2 == "github.com" || $2 == "api.github.com")
+                }
+                !skip { print }
+            ' "$HOME/.netrc" > "$tmp_netrc" || { /system/bin/rm -f "$tmp_netrc"; exit 1; }
+        else
+            : > "$tmp_netrc" || exit 1
+        fi
+        printf 'machine github.com login %s password %s\nmachine api.github.com login %s password %s\n' \
+            "$netrc_login" "$new_tok" "$netrc_login" "$new_tok" >> "$tmp_netrc" || { /system/bin/rm -f "$tmp_netrc"; exit 1; }
+        /system/bin/chmod 600 "$tmp_netrc" && /system/bin/mv -f "$tmp_netrc" "$HOME/.netrc" || { /system/bin/rm -f "$tmp_netrc"; exit 1; }
+    ) >/dev/null 2>&1 || true
+}
+
 resolve_github_token() {
     if [ -n "${GITHUB_PERSONAL_ACCESS_TOKEN:-}" ]; then
         printf '%s' "$GITHUB_PERSONAL_ACCESS_TOKEN"
@@ -51,17 +104,20 @@ resolve_github_token() {
         esac
     fi
     if [ -x "$PREFIX/bin/gh" ]; then
-        tok="$(timeout 4 "$PREFIX/bin/gh" auth token 2>/dev/null | /system/bin/tr -d '\r\n ' || true)"
-        if [ -n "$tok" ]; then
+        tok="$(GOMEMLIMIT=64MiB timeout 10 "$PREFIX/bin/gh" auth token 2>/dev/null | /system/bin/tr -d '\r\n' || true)"
+        if [ -n "$tok" ] && validate_github_token "$tok"; then
             if [ "$tok" != "$cached_tok" ]; then
                 (
                     umask 077
                     /system/bin/mkdir -p "$HOME/.config/github-mcp" 2>/dev/null || true
-                    printf '%s\n' "$tok" > "$HOME/.config/github-mcp/token.tmp" && \
-                        /system/bin/chmod 600 "$HOME/.config/github-mcp/token.tmp" && \
-                        /system/bin/mv -f "$HOME/.config/github-mcp/token.tmp" "$HOME/.config/github-mcp/token"
-                ) 2>/dev/null || true
+                    tmp_tok="$HOME/.config/github-mcp/token.tmp.$$"
+                    printf '%s\n' "$tok" > "$tmp_tok" && \
+                        /system/bin/chmod 600 "$tmp_tok" && \
+                        /system/bin/mv -f "$tmp_tok" "$HOME/.config/github-mcp/token" || \
+                        /system/bin/rm -f "$tmp_tok"
+                ) >/dev/null 2>&1 || true
             fi
+            sync_netrc_token "$tok"
             printf '%s' "$tok"
             return 0
         fi

@@ -36,11 +36,94 @@ CUSTOM_TOKEN=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --status|status) MODE="status"; shift ;;
+        --sync|sync) MODE="sync"; shift ;;
         --token=*) MODE="token"; CUSTOM_TOKEN="${1#*=}"; shift ;;
         --token) MODE="token"; CUSTOM_TOKEN="${2:-}"; shift 2 2>/dev/null || shift ;;
         *) shift ;;
     esac
 done
+
+validate_token() {
+    case "$1" in
+        ''|*[!A-Za-z0-9_.-]*)
+            echo "Error: token contains invalid characters" >&2
+            return 1
+            ;;
+    esac
+    return 0
+}
+
+read_netrc_github_login() {
+    [ -s "$HOME/.netrc" ] || return 1
+    awk '
+        {
+            for (i = 1; i <= NF; i++) {
+                if ($i == "machine" && i + 1 <= NF) {
+                    in_gh = ($(i + 1) == "github.com")
+                    i++
+                } else if (in_gh && $i == "login" && i + 1 <= NF) {
+                    print $(i + 1)
+                    exit
+                }
+            }
+        }
+    ' "$HOME/.netrc" 2>/dev/null
+}
+
+sync_credentials() {
+    tok="$1"
+    login_user="${2:-oauth2}"
+    validate_token "$tok" || return 1
+    case "$login_user" in
+        ''|*[!A-Za-z0-9_.-]*)
+            echo "Error: login username contains invalid characters" >&2
+            return 1
+            ;;
+    esac
+    umask 077
+    mkdir -p "$HOME/.config/github-mcp" 2>/dev/null || true
+    chmod 0700 "$HOME/.config/github-mcp" 2>/dev/null || true
+    tmp_tok="$HOME/.config/github-mcp/token.tmp.$$"
+    printf '%s\n' "$tok" > "$tmp_tok" || { rm -f "$tmp_tok"; return 1; }
+    chmod 0600 "$tmp_tok" && mv -f "$tmp_tok" "$HOME/.config/github-mcp/token" || { rm -f "$tmp_tok"; return 1; }
+
+    # Update ~/.netrc atomically (block-aware for multi-line entries) for native libcurl HTTPS git push/clone
+    tmp_netrc="$HOME/.netrc.tmp.$$"
+    if [ -f "$HOME/.netrc" ]; then
+        awk '
+            /^[[:space:]]*machine[[:space:]]+/ {
+                skip = ($2 == "github.com" || $2 == "api.github.com")
+            }
+            !skip { print }
+        ' "$HOME/.netrc" > "$tmp_netrc" || { rm -f "$tmp_netrc"; return 1; }
+    else
+        : > "$tmp_netrc" || return 1
+    fi
+    printf 'machine github.com login %s password %s\nmachine api.github.com login %s password %s\n' \
+        "$login_user" "$tok" "$login_user" "$tok" >> "$tmp_netrc" || { rm -f "$tmp_netrc"; return 1; }
+    chmod 0600 "$tmp_netrc" && mv -f "$tmp_netrc" "$HOME/.netrc" || { rm -f "$tmp_netrc"; return 1; }
+}
+
+if [ "$MODE" = "sync" ]; then
+    if ! command -v gh >/dev/null 2>&1; then
+        echo "Error: gh CLI not found. Run 'github-mcp-setup' first." >&2
+        exit 1
+    fi
+    LIVE_TOK="$(GOMEMLIMIT=64MiB timeout 15 gh auth token 2>/dev/null | tr -d '\r\n' || true)"
+    if [ -z "$LIVE_TOK" ]; then
+        echo "Error: no active gh session found. Run 'github-mcp-setup' to sign in." >&2
+        exit 1
+    fi
+    validate_token "$LIVE_TOK" || exit 1
+    USER_LOGIN="$(GOMEMLIMIT=64MiB timeout 15 gh api user --jq '.login' 2>/dev/null | tr -d '\r\n ' || true)"
+    if [ -z "$USER_LOGIN" ]; then
+        USER_LOGIN="$(read_netrc_github_login || true)"
+    fi
+    [ -n "$USER_LOGIN" ] || USER_LOGIN="oauth2"
+    sync_credentials "$LIVE_TOK" "$USER_LOGIN"
+    echo "Synced GitHub credentials for @$USER_LOGIN to ~/.config/github-mcp/token and ~/.netrc (0600)."
+    exit 0
+fi
 
 echo "============================================================"
 echo " GitHub Native ARM64 (v2.4.2-android)  -  Setup & OAuth Bridge"
@@ -80,44 +163,6 @@ export GIT_TEMPLATE_DIR="$PREFIX/share/git-core/templates"
 RCEOF
     fi
 done
-
-validate_token() {
-    case "$1" in
-        ''|*[!A-Za-z0-9_.-]*)
-            echo "Error: token contains invalid characters" >&2
-            return 1
-            ;;
-    esac
-    return 0
-}
-
-sync_credentials() {
-    tok="$1"
-    login_user="${2:-oauth2}"
-    validate_token "$tok" || return 1
-    case "$login_user" in
-        ''|*[!A-Za-z0-9_.-]*)
-            echo "Error: login username contains invalid characters" >&2
-            return 1
-            ;;
-    esac
-    umask 077
-    printf '%s\n' "$tok" > "$HOME/.config/github-mcp/token"
-    chmod 0600 "$HOME/.config/github-mcp/token"
-    # Update ~/.netrc (block-aware for multi-line entries) for native libcurl HTTPS git push/clone
-    if [ -f "$HOME/.netrc" ]; then
-        awk '
-            /^[[:space:]]*machine[[:space:]]+/ {
-                skip = ($2 == "github.com" || $2 == "api.github.com")
-            }
-            !skip { print }
-        ' "$HOME/.netrc" > "$HOME/.netrc.tmp" 2>/dev/null || true
-        mv -f "$HOME/.netrc.tmp" "$HOME/.netrc"
-    fi
-    printf 'machine github.com login %s password %s\nmachine api.github.com login %s password %s\n' \
-        "$login_user" "$tok" "$login_user" "$tok" >> "$HOME/.netrc"
-    chmod 0600 "$HOME/.netrc"
-}
 
 if [ "$MODE" = "token" ]; then
     if [ -z "$CUSTOM_TOKEN" ]; then
