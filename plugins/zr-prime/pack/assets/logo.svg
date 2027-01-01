@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="zr-prime-logo-title">
+  <title id="zr-prime-logo-title">ZR Prime logo</title>
+  <defs>
+    <linearGradient id="zr_prime_bg" x1="28" y1="28" x2="484" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10152B"/>
+      <stop offset="55%" stop-color="#080A16"/>
+      <stop offset="100%" stop-color="#05060D"/>
+    </linearGradient>
+    <radialGradient id="zr_prime_aurora_tl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 120) rotate(45) scale(290)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zr_prime_aurora_br" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 380) rotate(45) scale(265)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#22D3EE" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#05060D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zr_prime_tile_rim" x1="30" y1="30" x2="482" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#64748B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.56"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_medal_bg" x1="330" y1="330" x2="454" y2="454" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18122E"/>
+      <stop offset="100%" stop-color="#070510"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_medal_ring" x1="318" y1="318" x2="466" y2="466" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_top" x1="560" y1="305" x2="455" y2="642" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_leg" x1="600" y1="560" x2="780" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#7E22CE"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_zbot" x1="295" y1="684" x2="580" y2="684" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_zdiag" x1="520" y1="381" x2="215" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9D5FF"/>
+      <stop offset="48%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+
+    <!-- Prime Aegis Shield Gradients -->
+    <radialGradient id="zr_prime_glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+      <stop offset="58%" stop-color="#22D3EE" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zr_prime_bevel_l" x1="114" y1="128" x2="224" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_bevel_r" x1="224" y1="78" x2="334" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8B4FE"/>
+      <stop offset="46%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_core" x1="142" y1="120" x2="306" y2="322" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2240"/>
+      <stop offset="52%" stop-color="#0B0F20"/>
+      <stop offset="100%" stop-color="#060812"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_chev_top" x1="164" y1="146" x2="284" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_chev_bot" x1="164" y1="204" x2="284" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="52%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="zr_prime_gold" x1="210" y1="268" x2="238" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="60%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Antigravity ZR Base Squircle Tile -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_prime_bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_prime_aurora_tl)"/>
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#zr_prime_aurora_br)"/>
+  <rect x="30" y="30" width="452" height="452" rx="106" stroke="url(#zr_prime_tile_rim)" stroke-width="4"/>
+  <path d="M 148 33 H 364" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Soft Ambient Glow -->
+  <circle cx="224" cy="212" r="152" fill="url(#zr_prime_glow)"/>
+
+  <!-- Sculpted Dual-Bevel Prime Aegis Shield -->
+  <path d="M 224 78 L 114 130 L 124 248 C 128 292, 170 326, 224 346 Z" fill="url(#zr_prime_bevel_l)"/>
+  <path d="M 224 78 L 334 130 L 324 248 C 320 292, 278 326, 224 346 Z" fill="url(#zr_prime_bevel_r)"/>
+  <line x1="224" y1="78" x2="224" y2="104" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.5"/>
+
+  <!-- Recessed Obsidian Shield Core -->
+  <path d="M 224 102 L 136 144 L 144 244 C 148 278, 182 306, 224 322 C 266 306, 300 278, 304 244 L 312 144 Z" fill="url(#zr_prime_core)"/>
+  <!-- Subtle left-half obsidian sheen -->
+  <path d="M 224 102 L 136 144 L 144 244 C 148 278, 182 306, 224 322 Z" fill="#FFFFFF" fill-opacity="0.04"/>
+  <path d="M 224 102 L 136 144 L 144 244 C 148 278, 182 306, 224 322 C 266 306, 300 278, 304 244 L 312 144 Z" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Twin Bold Ascending Prime Rank Chevrons -->
+  <path d="M 224 142 L 284 194 L 263 214 L 224 180 L 185 214 L 164 194 Z" fill="url(#zr_prime_chev_top)"/>
+  <path d="M 224 198 L 284 250 L 263 270 L 224 236 L 185 270 L 164 250 Z" fill="url(#zr_prime_chev_bot)"/>
+  <!-- Warm Amber Keystone -->
+  <polygon points="224,264 239,282 224,300 209,282" fill="url(#zr_prime_gold)"/>
+
+  <!-- Official ZR Reactor Medallion Badge -->
+  <circle cx="392" cy="392" r="86" fill="#05060D"/>
+  <circle cx="392" cy="392" r="74" fill="url(#zr_prime_medal_bg)" stroke="url(#zr_prime_medal_ring)" stroke-width="5.5"/>
+  <circle cx="392" cy="392" r="64" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <g transform="translate(392 392) scale(0.188) translate(-501.5 -512)">
+    <path d="M 544 554 L 672 554 L 830 730 L 700 730 Z" fill="url(#zr_prime_leg)"/>
+    <path d="M 205 294 L 658 294 A 138 138 0 0 1 658 570 L 552 570 L 497 642 L 380 642 L 506 483 L 651 483 A 51 51 0 0 0 651 381 L 261 381 Z" fill="url(#zr_prime_top)"/>
+    <path d="M 288 730 L 362 638 L 580 638 L 580 730 Z" fill="url(#zr_prime_zbot)"/>
+    <path d="M 445 381 L 564 381 L 292 730 L 173 730 Z" fill="url(#zr_prime_zdiag)"/>
+  </g>
+</svg>

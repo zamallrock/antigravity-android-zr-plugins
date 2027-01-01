@@ -1,0 +1,18 @@
+{
+  "name": "zr-office",
+  "displayName": "ZR Office",
+  "version": "1.0.1-zr",
+  "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+    "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+    "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+    "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+  ],
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins"
+}

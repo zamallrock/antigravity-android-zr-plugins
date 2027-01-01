@@ -1,0 +1,5 @@
+[build]
+rustflags = [
+  "-C", "target-feature=+lse",
+  "-C", "link-arg=-Wl,-z,max-page-size=16384"
+]

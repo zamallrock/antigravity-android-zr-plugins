@@ -1,0 +1,772 @@
+{
+  "schema": 1,
+  "marketplace": "antigravity-android-zr",
+  "updatedAt": "2027-01-01T19:59:53Z",
+  "search": {
+    "groups": [
+      {
+        "id": "built-for-android-zr",
+        "displayName": "Built for Antigravity ZR",
+        "description": "10 proven native ARM64 plugins in English ZR Edition for Antigravity ZR on stock Android.",
+        "memberIds": [
+          "antigravity-android-zr/plugin/zragy",
+          "antigravity-android-zr/plugin/zr-prime",
+          "antigravity-android-zr/plugin/zr-theme",
+          "antigravity-android-zr/plugin/github",
+          "antigravity-android-zr/plugin/zr-remotion",
+          "antigravity-android-zr/plugin/craft-anything",
+          "antigravity-android-zr/plugin/zr-office"
+        ]
+      }
+    ],
+    "customizations": [
+      {
+        "id": "antigravity-android-zr/plugin/zragy",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZRagy",
+        "description": "ZRagy is a clean-room Pure Rust plugin for Antigravity Desktop and Antigravity ZR (Android) that lets you use your separate Gemini Web quota at 0 Antigravity tokens while keeping each conversation bound 1-to-1 and synced two-way with local coding (with @local and automatic local handoff).",
+        "version": "1.3.10-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/pack/assets/logo.png?v=1.3.10-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://zamallrock.github.io/zragy/",
+        "repository": "https://github.com/zamallrock/zragy",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/zragy.zip?v=1.3.10-zr",
+            "sha256": "d0d61e44b0cf91c1099c68821021ac41d6315aab43577804733263a8058d51df"
+          }
+        },
+        "suggestedPrompts": [
+          "Check my ZRagy relay status, bound Gemini Web thread, and synced models",
+          "List my connected Gemini Web accounts and active model tier",
+          "Inspect or bind a recent Gemini Web conversation from my history"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-prime",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Prime",
+        "description": "Standalone engineering rules and 13 zr-* skills for Antigravity Desktop (macOS, Linux, Windows) and Antigravity ZR (Android): Rust, TypeScript, UI polish, SVG icons and logos, debugging, TDD, E2E testing, code review, security audits, secret scanning, mobile security, Git workflows, and human copywriting.",
+        "version": "1.1.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-prime/pack/assets/logo.svg?v=1.1.0-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/zr-prime",
+        "repository": "https://github.com/zamallrock/zr-prime",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-prime/zr-prime.zip?v=1.1.0-zr",
+            "sha256": "4946c36af3b474bfccfc1c7b885c5c1023da12d4394559b801992475ea33864b"
+          }
+        },
+        "suggestedPrompts": [
+          "Trace the root cause of this failing test, add a regression test with zr-tdd, and verify the fix",
+          "Review this git diff with zr-code-review and check for OWASP, mobile, and secret-leak risks",
+          "Audit and refine this landing page with zr-ui-polish, validate its SVG icons with zr-svg-polish, and tighten the README with zr-copywriting"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-theme",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Theme",
+        "description": "Three dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with WCAG AA body, syntax, and button-fill contrast, transparent RGBA Home artwork, and reactive dual-monitor Chat robot driven by pure-std Rust hooks.",
+        "version": "1.0.14-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.14-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
+        "repository": "https://github.com/zamallrock/antigravity-zr-theme",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/zr-theme.zip?v=1.0.14-zr",
+            "sha256": "81022b0dce2f4df8016d86f2db52873cb46feda4f57e6eab3656d7aa9f6ee21a"
+          }
+        },
+        "suggestedPrompts": []
+      },
+      {
+        "id": "antigravity-android-zr/plugin/github",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR GitHub",
+        "description": "97 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "version": "2.4.2-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.2-android-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.2-android-zr",
+            "sha256": "df63fb4253208136d3a54fbf060ca89889fc1239441f512aba27adf975e10866"
+          }
+        },
+        "suggestedPrompts": [
+          "Check my GitHub authentication status and list my recent repositories",
+          "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+          "Create a new branch, commit updated files, and open a pull request"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-remotion",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Remotion",
+        "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+        "version": "4.0.553-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v=4.0.553-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://www.remotion.dev",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/zr-remotion.zip?v=4.0.553-zr",
+            "sha256": "4a406c7935616adad05215855b0421e39555cea6d0b7080fa1a5405288340ad2"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+          "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+          "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/craft-anything",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Craft Anything",
+        "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+        "version": "0.7.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v=0.7.0-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.7.0-zr",
+            "sha256": "4e05b62516249a740f9e5650d60d98ea0ce962aee7666fa10aad20e699a5ba67"
+          }
+        },
+        "suggestedPrompts": [
+          "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+          "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+          "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+        ]
+      },
+      {
+        "id": "antigravity-android-zr/plugin/zr-office",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Office",
+        "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/pack/assets/logo.svg?v=1.0.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/zr-office.zip?v=1.0.1-zr",
+            "sha256": "9bb92413cdf53253ef860e8923b0dcd30b9fc59d561e901fc3e48a48b0597280"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+          "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+          "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+          "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+        ]
+      }
+    ]
+  },
+  "details": {
+    "antigravity-android-zr/plugin/github": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/github",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR GitHub",
+        "description": "97 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "version": "2.4.2-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.2-android-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/github.zip?v=2.4.2-android-zr",
+            "sha256": "df63fb4253208136d3a54fbf060ca89889fc1239441f512aba27adf975e10866"
+          }
+        },
+        "suggestedPrompts": [
+          "Check my GitHub authentication status and list my recent repositories",
+          "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+          "Create a new branch, commit updated files, and open a pull request"
+        ]
+      },
+      "plugin": {
+        "name": "github",
+        "displayName": "ZR GitHub",
+        "version": "2.4.2-android-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/github/pack/assets/logo.svg?v=2.4.2-android-zr",
+        "description": "97 native ARM64 GitHub MCP tools (repositories, branches, commits, pull requests, code reviews, issues, Actions CI/CD, Dependabot, code search, and security) plus Android Bionic Git/GH OAuth bridge without Docker.",
+        "readme": "# ZR GitHub (`v2.4.2-android-zr`) - Native ARM64 MCP Server & Git/OAuth Bridge for Android\n\nNative **ARM64 (`aarch64`)** plugin for **Antigravity ZR for Android** that runs GitHub's official **`github-mcp-server` (`v2.4.2`) with all 97 MCP tools** locally without Docker, combining automatic credential discovery (`gh`, `.netrc`, PAT) with Android Bionic fixes for `git` and `gh`.\n\n## Why Native ARM64 on Android?\n\nOn desktop, running GitHub's local MCP server usually requires **Docker** (`ghcr.io/github/github-mcp-server`), which cannot run on stock Android devices. This **Built for Antigravity ZR** edition includes:\n\n| Component | Description |\n| :--- | :--- |\n| **`github-mcp-server` (`v2.4.2` ARM64)** | Native `aarch64` binary with all **21 toolsets enabled (97 MCP tools)**: Repositories, Branches, Commits, Pull Requests, Code Review, Issues, GitHub Actions CI/CD, Dependabot, Code Security, Discussions, Gists, and Projects. |\n| **Auto-Credential Discovery (`<2 ms`)** | `start-mcp.sh` automatically detects existing tokens from `~/.config/gh/hosts.yml`, `~/.netrc`, `~/.config/github-mcp/token`, or `GITHUB_PERSONAL_ACCESS_TOKEN` / `GH_TOKEN`. |\n| **`github-mcp-setup` (1 Command)** | Installs `git` and `gh` if missing, launches GitHub OAuth device flow (`https://github.com/login/device`) directly in your Android browser via `xdg-open`, and configures `GODEBUG=netdns=cgo`, `GIT_EXEC_PATH`, and `~/.netrc` (`0600`) so `git push` works reliably without `/bin/sh` or DNS failures. |\n| **Always-Green Zero-Day Mode** | On a fresh phone before signing in, the MCP server starts in `<1 s` with green status and exposes `github_android_status` to guide 1-command OAuth login. |\n\n## Quick Activation\n\n1. Install with one tap from **Plugins / Marketplace -> Built for Antigravity ZR -> GitHub ZR (ARM64)**.\n2. If you already signed in with `gh` on this device, **all 97 tools activate immediately**.\n3. If you have not linked your GitHub account yet, run once in terminal:\n\n```bash\ngithub-mcp-setup\n```\n",
+        "skills": [
+          {
+            "name": "github",
+            "description": "Native Android ARM64 GitHub MCP Server (v2.4.2, 97 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "github",
+            "originalServerName": "github",
+            "pluginName": "github",
+            "pluginVersion": "2.4.2-android-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# GitHub Native ARM64 Rules (Android)\n\nWhen the `github` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `github` MCP Tools for GitHub API Operations:**\n   - Use the `github` MCP server's 97 native ARM64 tools (`get_me`, `search_repositories`, `get_file_contents`, `create_or_update_file`, `push_files`, `list_pull_requests`, `create_pull_request`, `pull_request_read`, `list_issues`, `create_issue`, `actions_list`, `get_job_logs`, etc.) instead of scraping HTML or requiring Docker.\n   - If only `github_android_status` is listed (unauthenticated fresh install), run `github-mcp-setup` via `run_command` (which launches the Android browser OAuth device flow via `xdg-open` and syncs credentials automatically).\n\n2. **Android Bionic `git` & `gh` Environment Rules:**\n   - When running `git` or `gh` directly in `run_command` on Android (`com.agy.zr`), always ensure:\n     ```bash\n     export PREFIX=\"/data/user/0/com.agy.zr/files/usr\"\n     export PATH=\"$PREFIX/bin:/data/user/0/com.agy.zr/files/runtime/bin:$PATH\"\n     export GODEBUG=\"netdns=cgo\"\n     export GIT_CONFIG_NOSYSTEM=1\n     export GIT_EXEC_PATH=\"$PREFIX/libexec/git-core\"\n     export SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\"\n     ```\n   - Never rely on `!gh auth git-credential` in `.gitconfig` on Android (Git invokes `/bin/sh`, which does not exist on unrooted Android); `github-mcp-setup` configures `~/.netrc` (`0600`) so `git clone` and `git push` authenticate natively in-process via `libcurl`.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED",
+            "content": "# GitHub Native ARM64 Rules (Android)\n\nWhen the `github` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `github` MCP Tools for GitHub API Operations:**\n   - Use the `github` MCP server's 97 native ARM64 tools (`get_me`, `search_repositories`, `get_file_contents`, `create_or_update_file`, `push_files`, `list_pull_requests`, `create_pull_request`, `pull_request_read`, `list_issues`, `create_issue`, `actions_list`, `get_job_logs`, etc.) instead of scraping HTML or requiring Docker.\n   - If only `github_android_status` is listed (unauthenticated fresh install), run `github-mcp-setup` via `run_command` (which launches the Android browser OAuth device flow via `xdg-open` and syncs credentials automatically).\n\n2. **Android Bionic `git` & `gh` Environment Rules:**\n   - When running `git` or `gh` directly in `run_command` on Android (`com.agy.zr`), always ensure:\n     ```bash\n     export PREFIX=\"/data/user/0/com.agy.zr/files/usr\"\n     export PATH=\"$PREFIX/bin:/data/user/0/com.agy.zr/files/runtime/bin:$PATH\"\n     export GODEBUG=\"netdns=cgo\"\n     export GIT_CONFIG_NOSYSTEM=1\n     export GIT_EXEC_PATH=\"$PREFIX/libexec/git-core\"\n     export SSL_CERT_FILE=\"$PREFIX/etc/tls/cert.pem\"\n     ```\n   - Never rely on `!gh auth git-credential` in `.gitconfig` on Android (Git invokes `/bin/sh`, which does not exist on unrooted Android); `github-mcp-setup` configures `~/.netrc` (`0600`) so `git clone` and `git push` authenticate natively in-process via `libcurl`.\n"
+          }
+        ],
+        "suggestedPrompts": [
+          "Check my GitHub authentication status and list my recent repositories",
+          "Inspect open pull requests, review comments, and latest GitHub Actions workflow runs",
+          "Create a new branch, commit updated files, and open a pull request"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/craft-anything": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/craft-anything",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Craft Anything",
+        "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+        "version": "0.7.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v=0.7.0-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.7.0-zr",
+            "sha256": "4e05b62516249a740f9e5650d60d98ea0ce962aee7666fa10aad20e699a5ba67"
+          }
+        },
+        "suggestedPrompts": [
+          "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+          "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+          "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+        ]
+      },
+      "plugin": {
+        "name": "craft-anything",
+        "displayName": "ZR Craft Anything",
+        "version": "0.7.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/craft-anything/pack/assets/logo.svg?v=0.7.0-zr",
+        "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+        "readme": "# ZR Craft Anything (`v0.7.0-zr`) - Native Rust ARM64 + Optional Ghidra 12.1.4\n\nNative plugin for **Antigravity ZR for Android (`aarch64-linux-android`)** combining upstream **Craft Anything `v0.7.0`** (`334` pure-Rust tools) with **`craft-zr-plus`** (`12` specialized ARM64 tools) for **346 unified Rust MCP tools**, plus native **ARM64 Ghidra 12.1.4** binaries (`decompile` and `sleigh`).\n\n> [!TIP]\n> **Two-Tier Architecture (Low RAM & Zero Bloat):**\n> 1. **Tier 1 - Instant 100% Rust Engine (Ready immediately, 0 extra downloads, `<50 MB` RAM):** All **346 MCP tools** work out of the box with zero Java, Python, or Node.js overhead: Rust disassembler and pseudo-C decompiler, DEX/APK, Electron/JS, `.NET` and **NativeAOT**, **WASM**, **CUDA/PTX**, **ESP32/UF2/DeviceTree**, **Godot `.pck`**, **Unity `IL2CPP`**, **`.dol`/retro/firmware -> ELF** converter, and deterministic **RL `.har` mock server**.\n> 2. **Tier 2 - Native ARM64 Ghidra 12.1.4 Power-Up (On demand):** When you need deep C++ struct/vtable recovery, SLEIGH analysis, or batch headless decompilation with `ghidra_headless_run`, simply say **\"Install Ghidra\"** (or run `craft-ghidra-setup`).\n\n## What Is Included in `v0.7.0-zr`\n\n| Component | Description |\n| :--- | :--- |\n| **`craft-anything-cli` `v0.7.0` + `craft-zr-plus`** | Pure-Rust ARM64 `stdio` multiplexer and binary engine (`PIE`, linked only to Bionic `libc.so`/`libdl.so`) exposing **346 unified MCP tools** (`100% <= 64` prefixed characters; automatically maps `native_fn_references_list`, `native_fn_instructions_list`, and `native_rizin_session_cmd_run`, and fills missing `prompts/get` defaults). |\n| **`retro_to_elf_convert` Synthesizer (0 Java)** | Converts **GameCube/Wii (`.dol`)**, **16-bit DOS (`.com`)**, **ESP32 (`0xE9`)**, **UF2**, and **raw ROMs** into mapped standard **ELF** executables with virtual addresses and symbols ready for immediate Rust or Ghidra decompilation. |\n| **Specialized IoT, GPU & Game Parsers** | `firmware_esp_uf2_show`, `firmware_dtb_fit_show` (`.dtb` and U-Boot `FIT`), `gpu_cuda_ptx_show` (LZ4 `nvcc` fatbin + `PTX` kernels), `game_godot_pck_extract`, `game_il2cpp_meta_show` (`v24-v39`), `nativeaot_metadata_show`, `formats_beam_show`, and `js_release_audit`. |\n| **Docker-Free RL Mock Environments (`rl_har_env_*`)** | `rl_har_env_build` turns `.har` captures into OpenAPI + `reward_checks.json` packages, and `rl_har_env_serve` launches an in-memory deterministic Rust HTTP mock server (`127.0.0.1`, `<2 MB` RAM) with `/__rl/reset`, `/__rl/trace`, and `/__rl/evaluate`. |\n| **Ghidra 12.1.4 ARM64 + `ghidra_headless_run`** | Native ARM64 C++ `decompile` and `sleigh` binaries, `craft-ghidra-setup` installer, and mobile-safe `ghidra_headless_run` runner (`512M` default RAM cap with `-XX:+UseSerialGC` and dot-free `$PREFIX/tmp` scratch paths). |\n",
+        "skills": [
+          {
+            "name": "craft-anything",
+            "description": "Investigate how shipped software, firmware, consoles, GPUs, games, and web APIs work (ELF/PE/Mach-O, APK/DEX, Electron .asar, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, GameCube/Wii .dol, Erlang BEAM, and RL HAR mocks) using Craft Anything v0.7.0 + craft-zr-plus's 346 native Rust MCP tools."
+          },
+          {
+            "name": "craft-rebuild",
+            "description": "Study, port, and rebuild applications, games, consoles/firmware, Electron bundles, websites, or native tools into a clean modern codebase (including Android ARM64, Web, React/Vite, Rust, Godot 4, or Kotlin/Compose) using Craft Anything v0.7.0's Study -> Brief -> Build -> Check workflow in Deep or Clean-Room mode."
+          },
+          {
+            "name": "ghidra-arm64",
+            "description": "Install on demand, configure, and run native Android ARM64 Ghidra 12.1.4 (decompile, sleigh, analyzeHeadless, ghidra_headless_run, retro_to_elf_convert, and Craft Anything Deep Ghidra integration) inside Antigravity ZR for Android while respecting mobile RAM and storage constraints."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "craft-anything",
+            "originalServerName": "craft-anything",
+            "pluginName": "craft-anything",
+            "pluginVersion": "0.7.0-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# Craft Anything v0.7.0 + craft-zr-plus + Ghidra ARM64 Rules (Antigravity ZR - v0.7.0-zr)\n\nWhen the `craft-anything` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Craft Anything v0.7.0 + craft-zr-plus Native Rust MCP Tools (346 Tools, `<50 MB` RAM):**\n   - For compiled or packaged targets (`.so`, `.exe`, `.dll`, Mach-O, `.apk`/`.dex`, Electron `.asar`, `.NET` & **NativeAOT**, `.wasm`), use `core_target_open`, `core_target_triage`, and the format-specific MCP tools instead of ad-hoc `strings`/`hexdump` guesses.\n   - **Specialized Niche, Console/Firmware & RL Tools (100% Rust, 0 Java/Node/Docker):**\n     - **IoT / Embedded Firmware:** Use `firmware_esp_uf2_show` for ESP8266/ESP32 (`0xE9` app images, `esp_app_desc_t`, partition tables) and UF2 microcontroller images, and `firmware_dtb_fit_show` for DeviceTree (`.dtb`) and U-Boot `FIT` images.\n     - **GPU, Games, BEAM & JS Exposure:** Use `gpu_cuda_ptx_show` (CUDA `fatbin`/LZ4 PTX & kernels), `game_godot_pck_extract` (Godot 3/4 `.pck`), `game_il2cpp_meta_show` (Unity `global-metadata.dat` v24–v39), `nativeaot_metadata_show` (`.NET NativeAOT` & `ReadyToRun`), `formats_beam_show` (Erlang/Elixir `.beam`), and `js_release_audit` (source maps, leaked keys, Electron flags).\n     - **Consoles / Retro / Raw Firmware -> ELF Without Java:** Call `retro_to_elf_convert` on GameCube/Wii `.dol`, DOS `.com`, ESP32, UF2, or raw ROMs to synthesize a mapped standard `.elf` in `$PREFIX/tmp/craft-elf/`, then open it immediately with `core_target_open` + `native_functions_decompile` (or `ghidra_headless_run`).\n     - **RL & Stateful Mock API Environments:** Use `rl_har_env_build` to turn `.har` captures into OpenAPI + `reward_checks.json` packages, and `rl_har_env_serve` to run the deterministic stateful HTTP mock & RL evaluator on `127.0.0.1` in pure Rust without Docker.\n\n2. **Built-in Decompiler + Proactive Ghidra 12.1.4 ARM64 Recommendation:**\n   - `craft-anything` includes a fast, zero-dependency Rust disassembler and pseudo-C engine that works immediately out of the box with low RAM usage (`<50 MB`).\n   - Full **Ghidra 12.1.4** (`$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC`) is an optional power-up installed on demand (`ghidra_headless_run` and Deep mode). Whenever the user starts a reverse-engineering task and `$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC/support/analyzeHeadless` does not exist:\n     1. Perform initial triage/decompilation immediately using Craft Anything's built-in Rust tools (and `retro_to_elf_convert` when needed).\n     2. Proactively let the user know they can say **\"Install Ghidra\"** (`craft-ghidra-setup`) to unlock NSA's full C/C++ decompiler and `ghidra_headless_run`.\n\n3. **Android Sandbox & Dot-Free Paths:**\n   - Never modify, overwrite, or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live in `$PREFIX/bin` (`craft-zr-plus`, `craft-anything-cli`, `craft-ghidra-setup`, `analyzeHeadless`).\n   - Keep Ghidra and synthesized ELF scratch paths under dot-free directories (`$PREFIX/tmp`, `$PREFIX/tmp/craft-elf`, `$PREFIX/tmp/ghidra-projects`).\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED",
+            "content": "# Craft Anything v0.7.0 + craft-zr-plus + Ghidra ARM64 Rules (Antigravity ZR - v0.7.0-zr)\n\nWhen the `craft-anything` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Craft Anything v0.7.0 + craft-zr-plus Native Rust MCP Tools (346 Tools, `<50 MB` RAM):**\n   - For compiled or packaged targets (`.so`, `.exe`, `.dll`, Mach-O, `.apk`/`.dex`, Electron `.asar`, `.NET` & **NativeAOT**, `.wasm`), use `core_target_open`, `core_target_triage`, and the format-specific MCP tools instead of ad-hoc `strings`/`hexdump` guesses.\n   - **Specialized Niche, Console/Firmware & RL Tools (100% Rust, 0 Java/Node/Docker):**\n     - **IoT / Embedded Firmware:** Use `firmware_esp_uf2_show` for ESP8266/ESP32 (`0xE9` app images, `esp_app_desc_t`, partition tables) and UF2 microcontroller images, and `firmware_dtb_fit_show` for DeviceTree (`.dtb`) and U-Boot `FIT` images.\n     - **GPU, Games, BEAM & JS Exposure:** Use `gpu_cuda_ptx_show` (CUDA `fatbin`/LZ4 PTX & kernels), `game_godot_pck_extract` (Godot 3/4 `.pck`), `game_il2cpp_meta_show` (Unity `global-metadata.dat` v24–v39), `nativeaot_metadata_show` (`.NET NativeAOT` & `ReadyToRun`), `formats_beam_show` (Erlang/Elixir `.beam`), and `js_release_audit` (source maps, leaked keys, Electron flags).\n     - **Consoles / Retro / Raw Firmware -> ELF Without Java:** Call `retro_to_elf_convert` on GameCube/Wii `.dol`, DOS `.com`, ESP32, UF2, or raw ROMs to synthesize a mapped standard `.elf` in `$PREFIX/tmp/craft-elf/`, then open it immediately with `core_target_open` + `native_functions_decompile` (or `ghidra_headless_run`).\n     - **RL & Stateful Mock API Environments:** Use `rl_har_env_build` to turn `.har` captures into OpenAPI + `reward_checks.json` packages, and `rl_har_env_serve` to run the deterministic stateful HTTP mock & RL evaluator on `127.0.0.1` in pure Rust without Docker.\n\n2. **Built-in Decompiler + Proactive Ghidra 12.1.4 ARM64 Recommendation:**\n   - `craft-anything` includes a fast, zero-dependency Rust disassembler and pseudo-C engine that works immediately out of the box with low RAM usage (`<50 MB`).\n   - Full **Ghidra 12.1.4** (`$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC`) is an optional power-up installed on demand (`ghidra_headless_run` and Deep mode). Whenever the user starts a reverse-engineering task and `$PREFIX/opt/ghidra/ghidra_12.1.4_PUBLIC/support/analyzeHeadless` does not exist:\n     1. Perform initial triage/decompilation immediately using Craft Anything's built-in Rust tools (and `retro_to_elf_convert` when needed).\n     2. Proactively let the user know they can say **\"Install Ghidra\"** (`craft-ghidra-setup`) to add NSA's full C/C++ decompiler and `ghidra_headless_run`.\n\n3. **Android Sandbox & Dot-Free Paths:**\n   - Never modify, overwrite, or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live in `$PREFIX/bin` (`craft-zr-plus`, `craft-anything-cli`, `craft-ghidra-setup`, `analyzeHeadless`).\n   - Keep Ghidra and synthesized ELF scratch paths under dot-free directories (`$PREFIX/tmp`, `$PREFIX/tmp/craft-elf`, `$PREFIX/tmp/ghidra-projects`).\n"
+          }
+        ],
+        "suggestedPrompts": [
+          "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+          "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+          "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/zr-theme": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-theme",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Theme",
+        "description": "Three dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with WCAG AA body, syntax, and button-fill contrast, transparent RGBA Home artwork, and reactive dual-monitor Chat robot driven by pure-std Rust hooks.",
+        "version": "1.0.14-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.14-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-zr-theme",
+        "repository": "https://github.com/zamallrock/antigravity-zr-theme",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/zr-theme.zip?v=1.0.14-zr",
+            "sha256": "81022b0dce2f4df8016d86f2db52873cb46feda4f57e6eab3656d7aa9f6ee21a"
+          }
+        },
+        "suggestedPrompts": []
+      },
+      "plugin": {
+        "name": "zr-theme",
+        "displayName": "ZR Theme",
+        "version": "1.0.14-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-theme/pack/assets/logo.svg?v=1.0.14-zr",
+        "description": "Three dark themes (ZR Obsidian, ZR Slate Purple, ZR Titanium) with WCAG AA body, syntax, and button-fill contrast, transparent RGBA Home artwork, and reactive dual-monitor Chat robot driven by pure-std Rust hooks.",
+        "readme": "<p align=\"center\">\n  <img src=\"assets/logo.svg\" width=\"96\" height=\"96\" alt=\"ZR Theme logo\">\n</p>\n\n<h1 align=\"center\">ZR Theme</h1>\n\n<p align=\"center\">\n  <strong>English</strong> | <a href=\"README.id.md\">Bahasa Indonesia</a>\n</p>\n\n<p align=\"center\">\n  Antigravity UI theme plugin by <strong>zamallrock</strong> for <strong>Antigravity Desktop</strong> (Windows, macOS, Linux) and <strong>Antigravity ZR (Android)</strong>.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/zamallrock/antigravity-zr-theme/releases/latest\"><img src=\"https://img.shields.io/github/v/release/zamallrock/antigravity-zr-theme?label=release&color=6D28D9\" alt=\"Latest release\"></a>\n  <a href=\"rust-src/zr_theme_cli.rs\"><img src=\"https://img.shields.io/badge/Rust-std--only-B7410E?logo=rust&logoColor=white\" alt=\"Pure Rust (std-only)\"></a>\n  <img src=\"https://img.shields.io/badge/Desktop%20%2B%20Android-compatible-0E7490\" alt=\"Desktop and Android\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-FBBF24\" alt=\"Apache 2.0 License\"></a>\n</p>\n\n---\n\nZR Theme installs three dark presets without patching `app.asar`. Body text, syntax tokens, semantic colors, and white-on-primary button fills pass WCAG AA (`>= 4.5:1`), paired with transparent RGBA Robot ZR artwork. Color and contrast boundaries live in [DESIGN.md](./DESIGN.md).\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/zamallrock/antigravity-zr-theme/main/docs/images/zr-theme-desktop.jpg\" alt=\"ZR Theme Desktop preview mockup\" width=\"100%\" height=\"auto\">\n  <br><sub>Desktop preview mockup. The animated WebP chat background renders natively without JS.</sub>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/zamallrock/antigravity-zr-theme/main/docs/images/zr-theme-android.jpg\" alt=\"ZR Theme live on Antigravity ZR Android screenshots\" width=\"100%\" height=\"auto\">\n  <br><sub>On-device Android captures running inside Antigravity ZR.</sub>\n</p>\n\n## Presets\n\n`primary` (`#9333EA`) is reserved for solid button fills with white text (`5.38:1`). Links and focus outlines on elevated dark cards (`cardStrong`) use `link` or `borderStrong`.\n\n| Preset | Mode | Background | Card | Primary (Fill) | Body Contrast | Button Contrast |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| **ZR Obsidian** | Dark | `#0E0F16` | `#171824` | `#9333EA` | `17.4:1` | `5.4:1` |\n| **ZR Slate Purple** | Dark | `#12101C` | `#1C182B` | `#9333EA` | `17.0:1` | `5.4:1` |\n| **ZR Titanium** | Dark | `#111319` | `#1B1E28` | `#9333EA` | `16.7:1` | `5.4:1` |\n\n## Artwork and Motion\n\n- **Desktop (Windows, macOS, Linux):**\n  - **Home (`assets/home-zr-0.webp`):** `1600x900` (`16:9`) transparent RGBA Robot ZR framed above the greeting pill.\n  - **Chat (`assets/chat-zr-2b.webp`):** `1280x720` (`16:9`) transparent Animated WebP (`36` frames, `323 KB`, 4-second loop) with blinking eyes, scrolling code inside Monitor 2, keyboard taps, and a pulsing antenna LED. It plays natively in Antigravity Desktop with zero JS injection, so pause and reduced-motion controls follow the host Desktop client.\n- **Android ([Antigravity ZR](https://github.com/zamallrock/antigravity-android-zr)):**\n  - **Mobile Home (`assets/home-zr-0-mobile.webp`):** `960x1440` portrait transparent RGBA Robot ZR centered on Mobile Home.\n  - **Live Chat Robot (`assets/live-zr-2b.webp` and `assets/live-zr-2b-think.webp`):** two static `640x480` transparent RGBA frames driven by the Android host canvas and synced to typing, UI state, and the short-lived ARM64 Rust hook (`bin/zr-theme-hook`, which exits after each event) across `Idle`, `Thinking`, `Typing / Tools`, and `Done`. You can turn off the chat canvas anytime in **Settings > Application ZR**.\n\n## Install\n\n### Antigravity Desktop (Windows, macOS, Linux)\n\nInstall directly through the CLI:\n\n```bash\nagy plugin install https://github.com/zamallrock/antigravity-zr-theme\n```\n\nOr download a prebuilt binary or plugin bundle from [GitHub Releases](https://github.com/zamallrock/antigravity-zr-theme/releases/latest), or compile the zero-dependency Rust CLI yourself:\n\n```bash\nrustc -O rust-src/zr_theme_cli.rs -o zr-theme\n./zr-theme verify\n./zr-theme install\n./zr-theme status\n```\n\nThen open **Settings > Appearance > Preset** and pick **ZR Obsidian**, **ZR Slate Purple**, or **ZR Titanium**.\n\n### Antigravity ZR (Android)\n\nOpen **Plugins > Marketplace > Built for Antigravity ZR**, install **ZR Theme**, then choose **ZR Obsidian**, **ZR Slate Purple**, or **ZR Titanium** under **Settings > Appearance > Preset**.\n\n## Pure Rust Source (`rust-src/`)\n\nBoth tools use only the Rust standard library (`std`, zero external crates):\n\n- `rust-src/zr_theme_cli.rs`: cross-platform installer, status checker, and WCAG 2.x contrast verifier for `themes/*.json`.\n- `rust-src/zr_theme_hook.rs`: Antigravity lifecycle hook (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`) that atomically writes `robot-state.json` (shipped prebuilt as `bin/zr-theme-hook` with `hooks.json` in the Android package).\n\n## License\n\nCopyright 2026 zamallrock. Licensed under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE).\n",
+        "skills": [],
+        "mcpServers": [],
+        "rules": [],
+        "suggestedPrompts": [],
+        "hooksJson": "{\n  \"zr-theme\": {\n    \"SessionStart\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-theme-hook session-start\",\n        \"timeout\": 5\n      }\n    ],\n    \"PreInvocation\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-theme-hook pre-invocation\",\n        \"timeout\": 5\n      }\n    ],\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"./bin/zr-theme-hook pre-tool-use\",\n            \"timeout\": 5\n          }\n        ]\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"./bin/zr-theme-hook post-tool-use\",\n            \"timeout\": 5\n          }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zr-theme-hook stop\",\n        \"timeout\": 5\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "antigravity-android-zr/plugin/zr-office": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-office",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Office",
+        "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/pack/assets/logo.svg?v=1.0.1-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/zr-office.zip?v=1.0.1-zr",
+            "sha256": "9bb92413cdf53253ef860e8923b0dcd30b9fc59d561e901fc3e48a48b0597280"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+          "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+          "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+          "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+        ]
+      },
+      "plugin": {
+        "name": "zr-office",
+        "displayName": "ZR Office",
+        "version": "1.0.1-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-office/pack/assets/logo.svg?v=1.0.1-zr",
+        "description": "12 native ARM64 Rust MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize, and audit Word (.docx), Excel (.xlsx with live formulas), PowerPoint (.pptx preserving institutional templates), and PDF 1.4 with 6 built-in profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher, Corporate).",
+        "readme": "# ZR Office (`v1.0.1-zr`) - Native Rust ARM64 Document Suite\n\nNative **Android ARM64 Bionic** MCP Server & CLI engineered in **100% pure Rust** (zero Python, zero LibreOffice, zero C-FFI dependencies) to create, read, format, normalize, and audit the complete Microsoft Office suite directly on Android:\n\n- **Word (`.docx`)**: Full creation with 6 built-in profiles (**APA 7 Letter (`apa7`)**, **APA 7 A4 (`apa7_a4`)**, **IEEE (`ieee`)**, **Vancouver (`vancouver`)**, **Teacher (`docente`)**, **Corporate (`corporativo`)**), cover pages, automatic TOC fields, headings, inline `**bold**`/`*italic*`, real Word lists, pure-white **APA 7 format** tables (`tblHeader` + `cantSplit`), embedded PNG/JPEG figures locked with `keepNext` + *`Note.`*, hanging-indent references, plus full **typographic QA auditing (`docx_audit`)** and **automated repair (`docx_normalize`)**.\n- **Excel (`.xlsx`)**: Multi-sheet workbooks with real Excel formulas (`=SUM`, `=AVERAGE`, `=IF`, arithmetic), currency/decimal/percent number formatting, frozen header panes, auto-filters, bold total rows, auto-fit column widths, and workbook reading.\n- **PowerPoint (`.pptx`)**: Clean 16:9 deck creation (4 editorial themes + pure-white APA tables + aspect-fit images), **surgical institutional template editing (`pptx_edit_template`)** that preserves 100% of university/corporate banners and logos, and deck auditing (`pptx_read_audit`).\n- **PDF 1.4 (`pdf_export`)**: Zero-dependency pure-Rust PDF generator with WinAnsi typography, Letter/A4 margins, APA horizontal-rule tables, page numbers, and optional print-ready HTML preview.\n\n## 12 Native Rust MCP Tools\n\n`office_status` · `office_list_templates` · `docx_create` · `docx_read` · `docx_audit` · `docx_normalize` · `xlsx_create` · `xlsx_read` · `pptx_create` · `pptx_edit_template` · `pptx_read_audit` · `pdf_export`\n\n## CLI Usage on Android\n\n```sh\nzr-office status\nzr-office templates\nzr-office audit-docx thesis.docx apa7\nzr-office read-docx report.docx\nzr-office read-xlsx budget.xlsx\nzr-office audit-pptx defense.pptx\n```\n\nBuilt for **Antigravity ZR for Android** and compatible via MCP stdio (both `Content-Length` and NDJSON framing) on Android ARM64.\n",
+        "skills": [
+          {
+            "name": "zr-office",
+            "description": "Complete native Rust ARM64 Microsoft Office Suite for Android (Word .docx, Excel .xlsx, PowerPoint .pptx, PDF 1.4). Use whenever the user wants to create, read, edit, format, normalize, or audit academic theses/monographs (APA 7, IEEE, Vancouver), teacher exams/rubrics/gradebooks, corporate reports/CVs/budgets, or institutional PowerPoint decks offline on Android."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "zr-office",
+            "originalServerName": "zr-office",
+            "pluginName": "zr-office",
+            "pluginVersion": "1.0.1-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZR Office - Document Quality Rules\n\nWhen creating, editing, or auditing Office documents (`.docx`, `.xlsx`, `.pptx`, `.pdf`) with `zr-office` on Antigravity ZR for Android, always follow these rules:\n\n1. **Use the Native Rust MCP Tools (`docx_create`, `docx_audit`, `docx_normalize`, `xlsx_create`, `pptx_create`, `pptx_edit_template`, `pdf_export`)** instead of improvising heavy Python scripts on Android.\n2. **Human Editorial Aesthetics (Zero Generic AI Styling):**\n   - In academic documents (`apa7`, `apa7_a4`, `ieee`, `vancouver`), always use pure-white **APA 7 format** tables (only top, under-header, and bottom thin black horizontal rules; no vertical borders and no dark navy header fills).\n   - Write titles and notes (`Note.`) concisely and naturally, without changelog phrasing (*\"includes...\"*, *\"updated with...\"*, *\"separated from...\"*) or excessive parenthetical jargon.\n   - When the user supplies an **institutional `.pptx` template** (university or corporate), always use **`pptx_edit_template`** to preserve existing headers, crests, colors, and untouched slides; never cover logos or add unrequested slides.\n3. **Mandatory Word Pagination Integrity:**\n   - Every `Figure N` and `Table N` must carry `keepNext` across its bold label, italic non-bold title, and image/table so it never splits across two pages.\n   - Every table must include `tblHeader` (repeating header row) and `cantSplit` on every row.\n4. **Live Formulas in Excel:**\n   - Never hardcode static calculated totals where an Excel formula belongs (`=SUM(...)`, `=AVERAGE(...)`, `=IF(...)`, `=B2*C2`).\n5. **Mandatory Pre-Delivery Audit:**\n   - Always run `docx_audit` (or `pptx_read_audit`) on the final output before delivering it to the user, and fix any paper size (Letter/A4), margin, mixed-font, or numbering findings.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED",
+            "content": "# ZR Office - Document Quality Rules\n\nWhen creating, editing, or auditing Office documents (`.docx`, `.xlsx`, `.pptx`, `.pdf`) with `zr-office` on Antigravity ZR for Android, always follow these rules:\n\n1. **Use the Native Rust MCP Tools (`docx_create`, `docx_audit`, `docx_normalize`, `xlsx_create`, `pptx_create`, `pptx_edit_template`, `pdf_export`)** instead of improvising heavy Python scripts on Android.\n2. **Human Editorial Aesthetics (Zero Generic AI Styling):**\n   - In academic documents (`apa7`, `apa7_a4`, `ieee`, `vancouver`), always use pure-white **APA 7 format** tables (only top, under-header, and bottom thin black horizontal rules; no vertical borders and no dark navy header fills).\n   - Write titles and notes (`Note.`) concisely and naturally, without changelog phrasing (*\"includes...\"*, *\"updated with...\"*, *\"separated from...\"*) or excessive parenthetical jargon.\n   - When the user supplies an **institutional `.pptx` template** (university or corporate), always use **`pptx_edit_template`** to preserve existing headers, crests, colors, and untouched slides; never cover logos or add unrequested slides.\n3. **Mandatory Word Pagination Integrity:**\n   - Every `Figure N` and `Table N` must carry `keepNext` across its bold label, italic non-bold title, and image/table so it never splits across two pages.\n   - Every table must include `tblHeader` (repeating header row) and `cantSplit` on every row.\n4. **Live Formulas in Excel:**\n   - Never hardcode static calculated totals where an Excel formula belongs (`=SUM(...)`, `=AVERAGE(...)`, `=IF(...)`, `=B2*C2`).\n5. **Mandatory Pre-Delivery Audit:**\n   - Always run `docx_audit` (or `pptx_read_audit`) on the final output before delivering it to the user, and fix any paper size (Letter/A4), margin, mixed-font, or numbering findings.\n"
+          }
+        ],
+        "suggestedPrompts": [
+          "Create a complete academic Word document (.docx) in APA 7 format (Letter size, 1-inch margins, Times New Roman 12 pt, APA table, figure note, and hanging-indent references) and verify it with docx_audit",
+          "Generate an Excel workbook (.xlsx) with live formulas (=SUM, =AVERAGE, =IF), frozen headers, and formatted totals for a budget or gradebook",
+          "Update my institutional PowerPoint template (.pptx) while keeping all original banners and crests intact, and insert a clean white APA table",
+          "Audit an existing Word document (.docx) against APA 7 rules and automatically repair layout, font, margin, or table issues with docx_normalize"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/zr-remotion": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-remotion",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Remotion",
+        "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+        "version": "4.0.553-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v=4.0.553-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://www.remotion.dev",
+        "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/zr-remotion.zip?v=4.0.553-zr",
+            "sha256": "4a406c7935616adad05215855b0421e39555cea6d0b7080fa1a5405288340ad2"
+          }
+        },
+        "suggestedPrompts": [
+          "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+          "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+          "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+        ]
+      },
+      "plugin": {
+        "name": "zr-remotion",
+        "displayName": "ZR Remotion",
+        "version": "4.0.553-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-remotion/pack/assets/logo.svg?v=4.0.553-zr",
+        "description": "10 native ARM64 Rust MCP tools and ported Remotion 4.0 engine for Android (musl Rust compositor, headless Chromium, GPU h264_mediacodec) with official Remotion skills for programmatic React/TypeScript videos at 60 FPS.",
+        "readme": "# ZR Remotion (`v4.0.553-zr`) - Native ARM64 Remotion 4.0 Studio\n\n**Ported Remotion 4.0 ARM64 engine for Android Bionic, native Rust MCP server (`<5 MB` RAM), and official Remotion skills** to build, preview live, and render programmatic **React & TypeScript videos at 60 FPS** directly on Android.\n\n## Android ARM64 Architecture\n\nOn Android (`com.agy.zr`), installing desktop Remotion packages directly fails because:\n1. Node reports `process.platform === \"android\"`, which blocks `@remotion/renderer` and `@remotion/cli`.\n2. The native Rust compositor (`@remotion/compositor-linux-arm64-musl`) requires `/lib/ld-linux-aarch64.so.1` along with `libc.musl`, `libstdc++`, and `libz`.\n3. Remotion attempts to download desktop Linux glibc Chrome Headless Shell, which crashes under Android SELinux.\n4. Shared storage paths such as `/sdcard/Video` are mounted `noexec`, preventing binaries inside `node_modules` from executing.\n\n**`zr-remotion` solves all four barriers automatically:**\n- **Shared Engine at `$PREFIX/opt/remotion-engine`:** Avoids downloading `400 MB` per project and lets lightweight `<50 KB` projects live directly in `/sdcard/Video`.\n- **Isolated `musl` ARM64 Micro-Runtime (`~2 MB`):** Runs Remotion 4.0's official Rust compositor and FFmpeg 7.1 (`remotionshm`) at native ARMv8.1-A speed.\n- **Preload Bridge (`android-preload.cjs`):** Maps `android -> linux-arm64`, keeps `@esbuild/android-arm64`, and routes headless rendering to native ARM64 Chromium (`--no-sandbox --disable-gpu --disable-dev-shm-usage`).\n- **Hardware MediaCodec:** Optionally encodes the final `.mp4` with `h264_mediacodec`.\n\n## 10 Native Rust MCP Tools (`zr-remotion`)\n\n| Tool | Function |\n| :--- | :--- |\n| `remotion_status` | Checks ARM64 engine health, Chromium, FFmpeg (`h264_mediacodec`), `musl` compositor, and active studio servers. |\n| `remotion_setup` | One-step installer for `chromium`, `ffmpeg`, `remotion-engine`, and the `musl` ARM64 runtime. |\n| `remotion_project_create` | Scaffolds lightweight React/TS projects (`saas_launch`, `apple_keynote`, `viral_reels_9_16`, `code_walkthrough`, `data_charts`). |\n| `remotion_composition_write` | Writes `.tsx` scenes and registers `<Composition>` entries in `src/Root.tsx`. |\n| `remotion_compositions_list` | Bundles and lists all registered compositions, dimensions, FPS, and `defaultProps`. |\n| `remotion_still_render` | Renders an exact keyframe to `.png`/`.jpeg` in `<2 s` for fast visual QA. |\n| `remotion_render_video` | Exports `.mp4`/`.webm`/`.gif` at 30/60 FPS with optional `gpu_mediacodec` acceleration. |\n| `remotion_studio_server` | Starts, inspects, or stops **Remotion Studio** on `127.0.0.1:3100` and opens it in Android browser via `xdg-open`. |\n| `remotion_captions_generate` | Generates word-by-word `@remotion/captions` data (plus optional TTS narration). |\n| `remotion_cli_exec` | Runs any official `@remotion/cli` command through the Android ARM64 bridge. |\n",
+        "skills": [
+          {
+            "name": "zr-remotion",
+            "description": "Native Android ARM64 Remotion 4.0 Studio & Official Remotion Skills guide. Use whenever creating, designing, previewing, or rendering programmatic React/TypeScript videos, SaaS product launches, Apple/Keynote trailers, 9:16 kinetic-caption Reels/TikToks, animated code walkthroughs, charts, maps, or motion graphics (`remotion_status`, `remotion_setup`, `remotion_project_create`, `remotion_composition_write`, `remotion_still_render`, `remotion_render_video`, `remotion_studio_server`, `remotion_captions_generate`)."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "zr-remotion",
+            "originalServerName": "zr-remotion",
+            "pluginName": "zr-remotion",
+            "pluginVersion": "4.0.553-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZR Remotion Rules (Native Rust ARM64 + Ported Remotion 4.0 Engine)\n\nWhen the `zr-remotion` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `zr-remotion` Rust MCP Tools for Programmatic React/TypeScript Videos:**\n   - Check `remotion_status` first; if `engine_ready` is `false`, call `remotion_setup` (or run `zr-remotion-setup`) once to configure the shared Remotion 4.0 engine in `$PREFIX/opt/remotion-engine`, the `musl`-bridged ARM64 Rust compositor, native `chromium`, and `ffmpeg` (`h264_mediacodec`).\n   - Scaffold projects with `remotion_project_create` (safe on `/sdcard/Video` and `/storage/emulated/0/Documents/` despite Android `noexec`, because `node_modules` stays inside `$PREFIX/opt/remotion-engine/node_modules`).\n   - Author scenes with `remotion_composition_write`, visually verify key frames in `<2s` using `remotion_still_render` + `read_file` before full renders, launch live browser previews with `remotion_studio_server`, and export final `.mp4` videos with `remotion_render_video` (with optional `gpu_mediacodec: true` hardware encoding).\n\n2. **Mandatory Remotion Frame-Deterministic Animation Rules:**\n   - **NEVER use CSS `transition`, CSS `@keyframes` / `animation`, Tailwind `animate-*` classes, `setTimeout`, or `requestAnimationFrame`** because headless parallel rendering evaluates frames out of order, so CSS/timer animations flicker or freeze.\n   - Drive **100% of motion** mathematically from `useCurrentFrame()` and `useVideoConfig()` (`fps`, `width`, `height`, `durationInFrames`) using `spring()`, `interpolate(..., { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })`, `Easing.bezier()`, `<Sequence>`, and `@remotion/transitions` (`<TransitionSeries>`).\n   - Keep `useCurrentFrame()` in leaf animated components rather than re-rendering massive static trees every frame.\n\n3. **Android Sandbox & Bionic Safety:**\n   - Never run raw `npm install remotion` directly inside `/sdcard/` (`noexec` filesystem blocks native binaries). Always rely on `zr-remotion`'s shared `$PREFIX/opt/remotion-engine` runtime.\n   - Never let Remotion download desktop Linux glibc Chrome Headless Shell; `zr-remotion` automatically routes all headless rendering through `/data/user/0/com.agy.zr/files/runtime/bin/chrome` (`--no-sandbox --disable-gpu --disable-dev-shm-usage`) and the `musl`-bridged `@remotion/compositor-linux-arm64-musl`.\n   - Never modify or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live exclusively in `$PREFIX/bin/{zr-remotion,zr-remotion-setup}`.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED",
+            "content": "# ZR Remotion Rules (Native Rust ARM64 + Ported Remotion 4.0 Engine)\n\nWhen the `zr-remotion` plugin is enabled on Antigravity ZR for Android:\n\n1. **Prefer Native `zr-remotion` Rust MCP Tools for Programmatic React/TypeScript Videos:**\n   - Check `remotion_status` first; if `engine_ready` is `false`, call `remotion_setup` (or run `zr-remotion-setup`) once to configure the shared Remotion 4.0 engine in `$PREFIX/opt/remotion-engine`, the `musl`-bridged ARM64 Rust compositor, native `chromium`, and `ffmpeg` (`h264_mediacodec`).\n   - Scaffold projects with `remotion_project_create` (safe on `/sdcard/Video` and `/storage/emulated/0/Documents/` despite Android `noexec`, because `node_modules` stays inside `$PREFIX/opt/remotion-engine/node_modules`).\n   - Author scenes with `remotion_composition_write`, visually verify key frames in `<2s` using `remotion_still_render` + `read_file` before full renders, launch live browser previews with `remotion_studio_server`, and export final `.mp4` videos with `remotion_render_video` (with optional `gpu_mediacodec: true` hardware encoding).\n\n2. **Mandatory Remotion Frame-Deterministic Animation Rules:**\n   - **NEVER use CSS `transition`, CSS `@keyframes` / `animation`, Tailwind `animate-*` classes, `setTimeout`, or `requestAnimationFrame`** because headless parallel rendering evaluates frames out of order, so CSS/timer animations flicker or freeze.\n   - Drive **100% of motion** mathematically from `useCurrentFrame()` and `useVideoConfig()` (`fps`, `width`, `height`, `durationInFrames`) using `spring()`, `interpolate(..., { extrapolateLeft: \"clamp\", extrapolateRight: \"clamp\" })`, `Easing.bezier()`, `<Sequence>`, and `@remotion/transitions` (`<TransitionSeries>`).\n   - Keep `useCurrentFrame()` in leaf animated components rather than re-rendering massive static trees every frame.\n\n3. **Android Sandbox & Bionic Safety:**\n   - Never run raw `npm install remotion` directly inside `/sdcard/` (`noexec` filesystem blocks native binaries). Always rely on `zr-remotion`'s shared `$PREFIX/opt/remotion-engine` runtime.\n   - Never let Remotion download desktop Linux glibc Chrome Headless Shell; `zr-remotion` automatically routes all headless rendering through `/data/user/0/com.agy.zr/files/runtime/bin/chrome` (`--no-sandbox --disable-gpu --disable-dev-shm-usage`) and the `musl`-bridged `@remotion/compositor-linux-arm64-musl`.\n   - Never modify or delete anything inside `/data/user/0/com.agy.zr/files/runtime/bin/`; CLI wrappers live exclusively in `$PREFIX/bin/{zr-remotion,zr-remotion-setup}`.\n"
+          }
+        ],
+        "suggestedPrompts": [
+          "Create a 15-second 60 FPS SaaS or Keynote promo video with spring physics, glossy cards, and rolling counters using Remotion",
+          "Build a vertical video with word-by-word kinetic captions (@remotion/captions) and export a GPU-accelerated MP4",
+          "Start Remotion Studio live in my Android browser to preview and edit React scenes frame by frame"
+        ]
+      }
+    },
+    "antigravity-android-zr/plugin/zragy": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zragy",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZRagy",
+        "description": "ZRagy is a clean-room Pure Rust plugin for Antigravity Desktop and Antigravity ZR (Android) that lets you use your separate Gemini Web quota at 0 Antigravity tokens while keeping each conversation bound 1-to-1 and synced two-way with local coding (with @local and automatic local handoff).",
+        "version": "1.3.10-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/pack/assets/logo.png?v=1.3.10-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://zamallrock.github.io/zragy/",
+        "repository": "https://github.com/zamallrock/zragy",
+        "plugin": {
+          "hasHooks": true
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/zragy.zip?v=1.3.10-zr",
+            "sha256": "d0d61e44b0cf91c1099c68821021ac41d6315aab43577804733263a8058d51df"
+          }
+        },
+        "suggestedPrompts": [
+          "Check my ZRagy relay status, bound Gemini Web thread, and synced models",
+          "List my connected Gemini Web accounts and active model tier",
+          "Inspect or bind a recent Gemini Web conversation from my history"
+        ]
+      },
+      "plugin": {
+        "name": "zragy",
+        "displayName": "ZRagy",
+        "version": "1.3.10-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/pack/assets/logo.png?v=1.3.10-zr",
+        "description": "ZRagy is a clean-room Pure Rust plugin for Antigravity Desktop and Antigravity ZR (Android) that lets you use your separate Gemini Web quota at 0 Antigravity tokens while keeping each conversation bound 1-to-1 and synced two-way with local coding (with @local and automatic local handoff).",
+        "readme": "<p align=\"center\">\n  <img src=\"assets/logo.png\" alt=\"ZRagy Logo\" width=\"320\" />\n</p>\n\n<h1 align=\"center\">ZRagy (<code>v1.3.10-zr</code>)</h1>\n\n<p align=\"center\">\n  <strong>English</strong> | <a href=\"https://github.com/zamallrock/zragy/blob/main/README.id.md\">Bahasa Indonesia</a>\n</p>\n\n<p align=\"center\">\n  <strong>ZRagy</strong> is a clean-room Pure Rust ARM64 (<code>std</code>-only, zero external crates, Apache-2.0) plugin for <strong>Antigravity ZR (Android, no root)</strong>, connecting your separate Gemini Web quota (Free, Pro, or Ultra) while keeping each conversation bound and synced across both.\n</p>\n\n> Using **Antigravity Desktop** (macOS, Linux, Windows)? Install from [zamallrock/zragy](https://github.com/zamallrock/zragy): `agy plugin install https://github.com/zamallrock/zragy`.\n\n## Why ZRagy?\n\n- **Separate Gemini Web quota (`0` Antigravity tokens):** Gemini Web and Antigravity use completely separate quota pools. Daily chat, Q&A, web search grounding, and document/file discussions run directly on your Gemini Web quota via `zragy-hook` (`/agent` with `/app` fallback), preserving local Antigravity tokens for coding, builds, and tests.\n- **1-to-1 bound & 2-way synced conversations (with Auto-Handoff):** Every Antigravity chat binds 1-to-1 to a single Gemini Web conversation (`c_xxx`) with watermarked delta sync (`last_synced_step_index`). Local coding tasks (`@local`, file paths, `git`, `cargo`, built-in slash commands, or casual edit requests) hand off to Antigravity Local without toggling `/zragy-off`, and the next normal message continues right back on the bound Gemini Web thread.\n- **Dynamic account models, file analysis & multi-account failover:** Syncs `/zragy-<model>` commands dynamically from your active Google account, supports multimodal file uploads up to `25 MB` (images, PDFs, Word/Excel/PowerPoint/ODF/RTF, videos, code), and switches or fails over automatically on HTTP `429`.\n- **Lightweight native ARM64 (`std`-only):** Three small stripped Pure Rust binaries (`zragy`, `zragy-hook`, `zragy-mcp`) linked only to `libc.so` and `libdl.so`.\n\n<details>\n<summary><strong>Proof from Antigravity engine log (0 Antigravity tokens on direct ZRagy turns)</strong></summary>\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/zamallrock/zragy/main/docs/images/zero-token-proof.png?v=1.3.10-zr\" alt=\"Antigravity transcript.jsonl proof: 0 Antigravity tokens on direct ZRagy turns vs Local Auto-Handoff\" width=\"100%\" />\n</p>\n\n- **Direct ZRagy turns (`0` Antigravity tokens):** `zragy-hook` runs on `PreInvocation`, sends the prompt straight to Gemini Web, injects the reply via `metadata.user_markdown`, and returns `\"terminationBehavior\": \"terminate\"` before Antigravity invokes its LLM (`model: null`, no `PLANNER_RESPONSE`).\n- **When local tokens are used:** Only on `@local` / Auto-Handoff turns (file edits, `git`, terminal) where `terminate` is `false`, or `/zragy-veo` (lightweight `flash_lite` MCP bridge). The next normal chat turn returns immediately to `0` Antigravity tokens.\n</details>\n\n## Install & Login (Antigravity ZR Android)\n\n1. Open **Plugins > Marketplace > Built for Antigravity ZR** and tap **Add** on **ZRagy** (precompiled ARM64, no root, zero extra Termux downloads).\n2. Open **Settings > Application ZR > ZRagy (Gemini Web)** and tap **+ Add Gemini Web Account** to sign in via the built-in WebView (`0600` credential storage and automatic model slash sync; **Advanced: Import cookies.txt** is available as fallback).\n3. Tap any connected account row to switch instantly (green dot = active, automatic HTTP `429` failover). Optional: enable **Auto-enable on new chats** (`initialNumSteps <= 3`, respects `/zragy-off`).\n\n## How Chat & Handoff Work\n\nTurn ZRagy on once per chat with `/zragy` (auto-best) or `/zragy-<model>` (for example `/zragy-neon`).\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zragy/docs/chat-handoff-android.png?v=1.3.10-zr\" alt=\"ZRagy Android Chat: Without Handoff vs With Auto-Handoff\" width=\"520\" />\n</p>\n\n| Chat Reply Indicator | Who Executed | Quota Used | Relay State After |\n| :--- | :--- | :--- | :--- |\n| Ends with `> [ZRagy \\| model \\| /agent \\| 0 Antigravity tokens]` | **Gemini Web** | Gemini Web quota (`0` Antigravity tokens) | Stays **ON** |\n| Ends with `> [ZRagy \\| banana \\| mcp]` or `> [ZRagy \\| veo \\| mcp]` | **Gemini Web (MCP)** | Gemini Web media quota + lightweight `flash_lite` bridge | Stays **ON** |\n| No footer + local tools (`@local` / file paths / Auto-Handoff) | **Antigravity Local** | Antigravity quota | Stays **ON** (next normal chat returns to Gemini Web) |\n| No footer after `/zragy-off` | **Antigravity Local** | Antigravity quota | **OFF** (stays local until `/zragy` is turned on again) |\n\n## Slash Commands & Storage\n\n### Core Relay Commands\n\n| Command | Action |\n| :--- | :--- |\n| `/zragy` | Enable Gemini Web relay using `auto-best` (highest available tier). |\n| `/zragy-<slug>` | Dynamic model command synced from your active account (e.g. `auto`, `helium`, `neon`, `carbon`, `deep-think`, `ultra`). Stale commands are removed on switch. |\n| `@local <prompt>` | Bypass ZRagy for a single turn and run straight on Antigravity Local while keeping relay ON. |\n| `/zragy-status` | Show relay ON/OFF, `Direct 0-token`, model, active account, `/agent` support, last transport, daily count, binding, and unsynced delta (0 local tokens). |\n| `/zragy-doctor` | Run local ZRagy diagnostics (manifest, hooks, MCP, binaries, permissions, context budget) at 0 local tokens. CLI also supports `zragy doctor --network --json`. |\n| `/zragy-off` | Turn off relay immediately and return to local Antigravity (keeps the bound Gemini Web thread intact). |\n| `/zragy-reset` | Clear bound Gemini Web thread ID and advance `last_synced_step_index` for a clean session (0 local tokens). |\n\n### Optional Media Commands\n\n- `/zragy-banana`: optional image generation/editing via Gemini Web (`FEATURE_MODE_IMAGE_GENERATION = 14`, direct 0-token inline preview).\n- `/zragy-veo` (alias `/zragy-video`): optional `720p` MP4 video generation via Gemini Web (`FEATURE_MODE_VIDEO_GENERATION = 11`, inline poster + preview link).\n- `/zragy save` (`1..N` or `all`): saves optional preview media from `$HOME/.config/zragy/cache/previews/` to `/storage/emulated/0/Pictures/ZRagy/` or `/storage/emulated/0/Movies/ZRagy/` (0 local tokens).\n\n**Storage:** Config/accounts/bindings live in `$HOME/.config/zragy/` (`0700` dirs, `0600` files); optional preview cache lives in `$HOME/.config/zragy/cache/previews/` (max 40 files).\n\n## MCP Tools (9)\n\n- `zragy_relay_chat`: chat, web search grounding, and multimodal Vision/file uploads (`files: [...]`) with automatic HTTP `429` failover.\n- `zragy_history`: list, read, or bind existing Gemini Web conversations (`c_xxx`).\n- `zragy_model`: list, set default, or sync models and dynamic slash skills.\n- `zragy_account`: list, switch active account (`use`), or remove an account (`remove`).\n- `zragy_status`: return JSON status summary (pass `doctor: true` and optional `network: true` for diagnostics).\n- `zragy_task_start` / `zragy_task_status`: standalone Gemini Web queries without toggling the active chat relay.\n- `zragy_generate_image` / `zragy_generate_video`: optional **Nano Banana 3** image and **Google Veo** `720p` MP4 video tools.\n\n## Security & License\n\n- **Gemini Web history:** Prompts, uploaded files, and generated media sent while ZRagy is active appear in your Google account's Gemini Web history (`https://gemini.google.com/app`) and follow your Gemini Apps Activity settings. Avoid sending confidential secrets.\n- **Local protections & session notice:** Credentials stay local with `0700`/`0600` permissions (never exposed to WebView JS or process `argv`, excluded from app backups), sensitive files and symlinks are blocked from upload, media downloads enforce verified `https://` Google domains with HTTPS-only redirects, generic HTTP 200 Gemini Web errors trigger one bounded auto-retry (to Nano Banana 3 for image prompts without overwriting your bound text thread, or to `/app` otherwise), and ZRagy uses your personal Gemini Web session (with `RotateCookies` refresh) rather than a paid API. Follow Google's Terms of Service.\n- Source repository: [zamallrock/zragy](https://github.com/zamallrock/zragy). Licensed under [Apache License 2.0](LICENSE).\n",
+        "skills": [
+          {
+            "name": "zragy",
+            "description": "Route chat, web search, files, and history to Gemini Web quota with 1-to-1 binding."
+          },
+          {
+            "name": "zragy-banana",
+            "description": "Generate or edit images via Gemini Web Nano Banana 3 (0 Antigravity tokens)."
+          },
+          {
+            "name": "zragy-doctor",
+            "description": "Run ZRagy plugin, hook, MCP, account, and context diagnostics."
+          },
+          {
+            "name": "zragy-off",
+            "description": "Turn off ZRagy relay and return to local Antigravity (keeps thread binding)."
+          },
+          {
+            "name": "zragy-reset",
+            "description": "Clear the bound Gemini Web conversation ID and start fresh."
+          },
+          {
+            "name": "zragy-status",
+            "description": "Show ZRagy relay status, active account, model, daily count, and binding."
+          },
+          {
+            "name": "zragy-veo",
+            "description": "Generate text-to-video or image-to-video via Gemini Web Google Veo."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "zragy",
+            "originalServerName": "zragy",
+            "pluginName": "zragy",
+            "pluginVersion": "1.3.10-zr"
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZRagy Plugin Rules\n\n- Always use `ServerName: \"zragy_zragy\"` (never `\"zragy\"`) for `call_mcp_tool`.\n- `zragy-hook` runs normal chat and `/zragy-banana` directly at 0 Antigravity tokens (`@local`, file paths, `git`, `cargo`, and `[[ZRAGY_HANDOFF_LOCAL]]` pass to local Antigravity while keeping relay ON).\n- When `zragy-hook` delegates to the host model (Google Veo or fallback), do NOT answer directly; delegate to a `flash_lite` subagent:\n  - Images/editing: `zragy_generate_image` (`prompt`, `session_key`, optional `aspect_ratio`, `files`).\n  - Video: `zragy_generate_video` (`prompt`, `session_key`, optional `files`).\n  - Chat/Vision/web/files: `zragy_relay_chat` (`session_key`, `message`, `model`, optional `files`).\n- Do NOT use local `image-generator` or `search_web` while ZRagy is active.\n- Pass `prior_context` only on `sync: prior_context`, and `local_context` only once on `sync: local_context`. Never retry failed/timed-out ZRagy MCP calls.\n- Preserve inline `![...](file:///...)` previews, `file://` links, and trailing `> [ZRagy | ...]` footers (users save via `/zragy save`). Never log, commit, or print cookies from `~/.config/zragy/accounts/`.\n"
+            },
+            "content": "# ZRagy Plugin Rules\n\n- Always use `ServerName: \"zragy_zragy\"` (never `\"zragy\"`) for `call_mcp_tool`.\n- `zragy-hook` runs normal chat and `/zragy-banana` directly at 0 Antigravity tokens (`@local`, file paths, `git`, `cargo`, and `[[ZRAGY_HANDOFF_LOCAL]]` pass to local Antigravity while keeping relay ON).\n- When `zragy-hook` delegates to the host model (Google Veo or fallback), do NOT answer directly; delegate to a `flash_lite` subagent:\n  - Images/editing: `zragy_generate_image` (`prompt`, `session_key`, optional `aspect_ratio`, `files`).\n  - Video: `zragy_generate_video` (`prompt`, `session_key`, optional `files`).\n  - Chat/Vision/web/files: `zragy_relay_chat` (`session_key`, `message`, `model`, optional `files`).\n- Do NOT use local `image-generator` or `search_web` while ZRagy is active.\n- Pass `prior_context` only on `sync: prior_context`, and `local_context` only once on `sync: local_context`. Never retry failed/timed-out ZRagy MCP calls.\n- Preserve inline `![...](file:///...)` previews, `file://` links, and trailing `> [ZRagy | ...]` footers (users save via `/zragy save`). Never log, commit, or print cookies from `~/.config/zragy/accounts/`.\n"
+          }
+        ],
+        "suggestedPrompts": [
+          "Check my ZRagy relay status, bound Gemini Web thread, and synced models",
+          "List my connected Gemini Web accounts and active model tier",
+          "Inspect or bind a recent Gemini Web conversation from my history"
+        ],
+        "hooksJson": "{\n  \"zragy\": {\n    \"PreInvocation\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"./bin/zragy-hook\",\n        \"timeout\": 180\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "antigravity-android-zr/plugin/zr-prime": {
+      "customization": {
+        "id": "antigravity-android-zr/plugin/zr-prime",
+        "marketplace": "antigravity-android-zr",
+        "displayName": "ZR Prime",
+        "description": "Standalone engineering rules and 13 zr-* skills for Antigravity Desktop (macOS, Linux, Windows) and Antigravity ZR (Android): Rust, TypeScript, UI polish, SVG icons and logos, debugging, TDD, E2E testing, code review, security audits, secret scanning, mobile security, Git workflows, and human copywriting.",
+        "version": "1.1.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-prime/pack/assets/logo.svg?v=1.1.0-zr",
+        "author": {
+          "name": "zamallrock",
+          "url": "https://github.com/zamallrock"
+        },
+        "homepage": "https://github.com/zamallrock/zr-prime",
+        "repository": "https://github.com/zamallrock/zr-prime",
+        "plugin": {
+          "hasHooks": false
+        },
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-prime/zr-prime.zip?v=1.1.0-zr",
+            "sha256": "4946c36af3b474bfccfc1c7b885c5c1023da12d4394559b801992475ea33864b"
+          }
+        },
+        "suggestedPrompts": [
+          "Trace the root cause of this failing test, add a regression test with zr-tdd, and verify the fix",
+          "Review this git diff with zr-code-review and check for OWASP, mobile, and secret-leak risks",
+          "Audit and refine this landing page with zr-ui-polish, validate its SVG icons with zr-svg-polish, and tighten the README with zr-copywriting"
+        ]
+      },
+      "plugin": {
+        "name": "zr-prime",
+        "displayName": "ZR Prime",
+        "version": "1.1.0-zr",
+        "logo": "https://raw.githubusercontent.com/zamallrock/antigravity-android-zr-plugins/main/plugins/zr-prime/pack/assets/logo.svg?v=1.1.0-zr",
+        "description": "Standalone engineering rules and 13 zr-* skills for Antigravity Desktop (macOS, Linux, Windows) and Antigravity ZR (Android): Rust, TypeScript, UI polish, SVG icons and logos, debugging, TDD, E2E testing, code review, security audits, secret scanning, mobile security, Git workflows, and human copywriting.",
+        "readme": "<p align=\"center\">\n  <img src=\"assets/logo.svg\" width=\"96\" height=\"96\" alt=\"ZR Prime logo\">\n</p>\n\n<h1 align=\"center\">ZR Prime</h1>\n\n<p align=\"center\">\n  <strong>English</strong> | <a href=\"README.id.md\">Bahasa Indonesia</a>\n</p>\n\n<p align=\"center\">\n  Four always-on engineering rules and 13 <code>zr-*</code> skills for <strong>Antigravity Desktop</strong> (macOS, Linux, Windows) and <strong>Antigravity ZR (Android)</strong>.\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/skills-13%20zr--*-6D28D9\" alt=\"13 zr-* skills\">\n  <img src=\"https://img.shields.io/badge/Desktop%20%2B%20Android-compatible-0E7490\" alt=\"Desktop and Android compatible\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-FBBF24\" alt=\"Apache 2.0 License\"></a>\n</p>\n\n---\n\nZR Prime ships as a plain bundle of Markdown rules, skill runbooks, JSON metadata, and an SVG logo. There are no compiled binaries, no shell hooks, and no runtime setup scripts, so the exact same folder installs on Desktop and Android.\n\nI built it because I wanted the agent to stop patching symptoms and claiming tests passed without running them. Every skill focuses on steps that actually hold up during real coding, UI cleanup, review, and release work.\n\n## Install\n\n### Antigravity Desktop (macOS, Linux, Windows)\n\nInstall from GitHub with the CLI:\n\n```bash\nagy plugin install https://github.com/zamallrock/zr-prime\n```\n\nIf you prefer copying the folder by hand, place `plugin.json` directly inside the target directory (not nested under `zr-prime/zr-prime/`), then restart Antigravity Desktop:\n\n| Platform | Target path |\n| :--- | :--- |\n| macOS / Linux | `~/.gemini/config/plugins/zr-prime/` |\n| Windows | `%USERPROFILE%\\.gemini\\config\\plugins\\zr-prime\\` |\n\nOn macOS and Linux, keep directory permissions at `0700` and file permissions at `0600`.\n\n### Antigravity ZR (Android)\n\nOpen **Plugins > Marketplace > Built for Antigravity ZR** and tap **Add** on **ZR Prime**. It activates right away with no extra downloads or setup commands.\n\nIf copying manually on Android, place the folder at `$HOME/.gemini/config/plugins/zr-prime/` with modes `0700` for directories and `0600` for files.\n\n## Always-on rules (`rules/AGENTS.md`)\n\nThese four rules stay active whenever ZR Prime is enabled:\n\n1. Read affected files, callers, types, and tests before editing two or more files or changing core behavior, then write a short ordered plan.\n2. Reproduce a bug or failing test and trace its root cause before editing code. Stop and rethink assumptions after two failed fix attempts.\n3. Run fresh verification commands after the final edit and report the real output and exit code before saying anything is done.\n4. Keep user-facing UI readable and accessible (WCAG AA contrast, `>= 44x44px` tap targets, zero horizontal overflow across mobile and desktop, working keyboard focus). Apply `zr-ui-polish` for layout and UI refinement, `zr-svg-polish` for custom SVG icons and logos, and `zr-copywriting` for READMEs, landing pages, GitHub replies, and public posts.\n\n## Workflow order and skills (13)\n\nThe Antigravity UI lists skill folders alphabetically. In daily work, follow this seven-stage order from implementation through release:\n\n1. **Plan and code:** `rules/AGENTS.md`, `zr-rust`, `zr-typescript`\n2. **UI and visual assets:** `zr-ui-polish`, `zr-svg-polish`\n3. **Debug:** `zr-debugging`\n4. **Test:** `zr-tdd`, `zr-e2e-testing`\n5. **Review and security:** `zr-code-review`, `zr-security-audit`, `zr-secrets-guard`, `zr-mobile-security`\n6. **Git and PR:** `zr-git-workflow`\n7. **Docs and publish:** `zr-copywriting`\n\n| Stage | Skill | Scope |\n| :---: | :--- | :--- |\n| 1 | `zr-rust` | Typed error handling (`thiserror` or std `Display + Error`), ownership and `unsafe` invariants, Tokio async pitfalls, Desktop and Android ARM64 builds, and Cargo checks |\n| 1 | `zr-typescript` | Strict `tsconfig` flags, `unknown` boundary narrowing without `any` or blind casts, discriminated unions with `assertNever`, safe async error handling, and ESM/CJS compatibility |\n| 2 | `zr-ui-polish` | Three-tier UI triage, `4px` spacing rhythm, neutral surfaces, WCAG AA contrast checker (Python stdlib), `>= 44x44px` mobile targets, localization/RTL logical CSS, and desktop/mobile Chromium verification |\n| 2 | `zr-svg-polish` | Original `24x24` UI icons and `512x512` logos, optical balance, `currentColor` theming, unique `<defs>` IDs, Python stdlib XML/security validator, and light/dark multi-size contact sheets |\n| 3 | `zr-debugging` | Four-phase root-cause debugging across Rust, Node/TypeScript, Python, and shell on Desktop and Android Bionic, with a five-field root-cause report |\n| 4 | `zr-tdd` | RED-GREEN-REFACTOR loop, anti-rationalization checks, and fresh command-output verification before claiming work passes |\n| 4 | `zr-e2e-testing` | Critical user journeys, locator priority (`getByRole`, `getByLabel`, `getByTestId`), deterministic waits without fixed sleeps, mobile/desktop overflow checks, and headless Desktop/Android execution |\n| 5 | `zr-code-review` | Four-pass PR and git diff review with `[blocking]`, `[important]`, `[nit]`, and `[question]` severity labels and a clear verdict |\n| 5 | `zr-security-audit` | Trust-boundary mapping, STRIDE threat modeling, OWASP checks (IDOR, injection, path traversal with `realpath`, SSRF, crypto), and CI/CD hardening |\n| 5 | `zr-secrets-guard` | Zero-Docker secret scanning (including `--staged` blob checks via `git show`), `0700`/`0600` and Windows ACL hygiene, CI secret backends, and leak rotation steps |\n| 5 | `zr-mobile-security` | OWASP MASVS hardening for Android Manifest/IPC, WebView settings, Keystore/Keychain storage, App Links, OAuth PKCE, and APK checks |\n| 6 | `zr-git-workflow` | Automated `git bisect run`, `git worktree`, `git reflog` recovery, local interactive rebase with autosquash, cherry-pick, and Android Bionic Git setup |\n| 7 | `zr-copywriting` | 53 prose pattern checks, voice calibration, Draft-Audit-Final loop, 11 inline rules, and an 18-item human-writing checklist |\n\n## License\n\nCopyright 2026 zamallrock. Licensed under the [Apache License 2.0](./LICENSE).\n",
+        "skills": [
+          {
+            "name": "zr-code-review",
+            "description": "Structured four-pass pull request and git diff review protocol covering context, correctness, edge cases, security escalation, performance, and test quality with clear severity labels and actionable verdict output. Use when reviewing PRs, diffs, branches, or code quality before merge without editing the code yourself."
+          },
+          {
+            "name": "zr-copywriting",
+            "description": "Clean human copywriting and anti-AI-writing rules for headlines, product copy, READMEs, landing pages, CTAs, GitHub replies, and public posts. Enforces factual evidence, natural voice, Draft-Audit-Final loop, and all 53 prose pattern checks."
+          },
+          {
+            "name": "zr-debugging",
+            "description": "Four-phase systematic root-cause debugging, failure isolation, and cross-stack diagnostics (Rust, Node/TypeScript, Python, shell on Desktop and Android Bionic). Use when investigating reproducible bugs, crashes, panics, failing tests, or performance regressions before proposing fixes."
+          },
+          {
+            "name": "zr-e2e-testing",
+            "description": "End-to-end testing runbook covering user-journey scope, accessible locator hierarchy, deterministic waiting without fixed sleeps, responsive mobile/desktop layout assertions, headless Desktop and Android Chrome execution, and flake triage. Use when writing, running, or stabilizing browser, HTTP/UI, or full-stack E2E tests."
+          },
+          {
+            "name": "zr-git-workflow",
+            "description": "Safe advanced Git workflows covering interactive rebase, autosquash, cherry-pick, automated git bisect, worktrees, reflog recovery, and cross-platform Desktop/Android Bionic Git hygiene. Use when reorganizing local commit history, locating regression commits, managing parallel worktrees, or recovering deleted commits/branches."
+          },
+          {
+            "name": "zr-mobile-security",
+            "description": "Hands-on OWASP MASVS mobile security implementation and hardening for Android (Manifest, IPC, WebView, Keystore, network config, APK checks), iOS (Keychain, ATS, Universal Links), and cross-platform apps (React Native, Flutter). Use when implementing or reviewing mobile storage, WebViews, deep links, mobile OAuth/PKCE, or Android/iOS manifests."
+          },
+          {
+            "name": "zr-rust",
+            "description": "Production Rust 1.75+ / 2024 systems engineering runbook covering typed error handling, ownership and unsafe invariants, Tokio async pitfalls, cross-platform Desktop and Android ARM64 builds, and mandatory Cargo verification gates. Use when designing, implementing, refactoring, or hardening Rust crates, CLIs, libraries, or async services."
+          },
+          {
+            "name": "zr-secrets-guard",
+            "description": "Cross-platform secrets hygiene, native pre-commit/pre-push secret scanning (no Docker required), file permission hardening, CI/CD secret vault patterns, and credential-leak incident response. Use when scanning diffs/repos for credentials, securing .env/keys/tokens, configuring secret backends, or rotating leaked secrets."
+          },
+          {
+            "name": "zr-security-audit",
+            "description": "Structured application and CI/CD security audit runbook covering trust-boundary mapping, STRIDE threat modeling, OWASP checks (access control, IDOR, injection, path traversal, SSRF, crypto), supply chain hardening, and severity-ranked reporting. Use when running security audits, threat models, vulnerability assessments, or verifying auth/authz controls."
+          },
+          {
+            "name": "zr-svg-polish",
+            "description": "Design, refine, validate, and visually inspect clean original SVG UI icons, badges, and app or plugin logos aligned to a project design system. Enforces consistent viewBox grids, optical balance, stroke and fill discipline, SVG security hygiene, and multi-size light/dark preview verification. Use when creating or polishing SVG icons, logos, or vector UI assets."
+          },
+          {
+            "name": "zr-tdd",
+            "description": "Enforce test-driven development (RED-GREEN-REFACTOR), anti-rationalization guardrails, and fresh command-output verification before claiming work complete. Use when implementing new features, fixing bugs with regression tests, or validating commit readiness across Rust, TypeScript, Python, or shell projects."
+          },
+          {
+            "name": "zr-typescript",
+            "description": "Strict TypeScript engineering runbook covering strict tsconfig baselines, runtime boundary validation without any or blind casts, discriminated unions with exhaustive checks, safe async error handling, and cross-platform ESM/CJS module compatibility. Use when designing, implementing, refactoring, or hardening TypeScript applications, libraries, or shared type contracts."
+          },
+          {
+            "name": "zr-ui-polish",
+            "description": "Audit and refine web pages, dashboards, landing pages, and mobile WebView UIs to remove generic visual clutter, enforce 4px spacing discipline, WCAG AA contrast, and >= 44x44px touch targets, and verify fixes visually across desktop and mobile viewports. Use when designing, reviewing, or polishing user-facing interfaces without breaking working logic."
+          }
+        ],
+        "mcpServers": [],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ZR Prime Engineering Rules\n\nApply these four gates while `zr-prime` is enabled:\n\n1. **Plan Before Multi-File Edits:** Read affected files, callers, types, and existing tests before changing 2+ files or core behavior. Write a brief ordered plan naming target files, edge cases, and verification commands before editing.\n2. **Root Cause Before Fixes:** Reproduce any bug, crash, or test failure and trace the exact root cause before writing a patch. If two fix attempts fail, stop patching symptoms and re-examine assumptions or architecture.\n3. **Evidence Before Completion:** Never claim a build, test, lint, or fix passed without running the fresh verification command after the final edit and checking its full output and exit code. For bugfixes, verify a regression test or targeted check reproduces the original failure and passes after the fix.\n4. **Clean UI, Accessibility, and Copy:** When editing user-facing UI, docs, or comments, enforce WCAG AA contrast (4.5:1 normal text, 3:1 large text and UI controls), `>= 44x44px` tap targets, zero horizontal overflow across mobile and desktop viewports, working keyboard focus, and concise fact-based prose without em dashes, filler buzzwords, or redundant boilerplate comments. Apply `zr-ui-polish` for UI/layout refinement, `zr-svg-polish` for custom SVG icons and logos, and `zr-copywriting` (Draft, Audit, Final loop) for READMEs, landing pages, GitHub replies, and public posts.\n\n## Skill Routing Order\n\n1. Plan and code: `zr-rust`, `zr-typescript`\n2. UI and visual assets: `zr-ui-polish`, `zr-svg-polish`\n3. Debug: `zr-debugging`\n4. Test: `zr-tdd`, `zr-e2e-testing`\n5. Review and security: `zr-code-review`, `zr-security-audit`, `zr-secrets-guard`, `zr-mobile-security`\n6. Git and PR: `zr-git-workflow`\n7. Docs and publish: `zr-copywriting`\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED",
+            "content": "# ZR Prime Engineering Rules\n\nApply these four gates while `zr-prime` is enabled:\n\n1. **Plan Before Multi-File Edits:** Read affected files, callers, types, and existing tests before changing 2+ files or core behavior. Write a brief ordered plan naming target files, edge cases, and verification commands before editing.\n2. **Root Cause Before Fixes:** Reproduce any bug, crash, or test failure and trace the exact root cause before writing a patch. If two fix attempts fail, stop patching symptoms and re-examine assumptions or architecture.\n3. **Evidence Before Completion:** Never claim a build, test, lint, or fix passed without running the fresh verification command after the final edit and checking its full output and exit code. For bugfixes, verify a regression test or targeted check reproduces the original failure and passes after the fix.\n4. **Clean UI, Accessibility, and Copy:** When editing user-facing UI, docs, or comments, enforce WCAG AA contrast (4.5:1 normal text, 3:1 large text and UI controls), `>= 44x44px` tap targets, zero horizontal overflow across mobile and desktop viewports, working keyboard focus, and concise fact-based prose without em dashes, filler buzzwords, or redundant boilerplate comments. Apply `zr-ui-polish` for UI/layout refinement, `zr-svg-polish` for custom SVG icons and logos, and `zr-copywriting` (Draft, Audit, Final loop) for READMEs, landing pages, GitHub replies, and public posts.\n\n## Skill Routing Order\n\n1. Plan and code: `zr-rust`, `zr-typescript`\n2. UI and visual assets: `zr-ui-polish`, `zr-svg-polish`\n3. Debug: `zr-debugging`\n4. Test: `zr-tdd`, `zr-e2e-testing`\n5. Review and security: `zr-code-review`, `zr-security-audit`, `zr-secrets-guard`, `zr-mobile-security`\n6. Git and PR: `zr-git-workflow`\n7. Docs and publish: `zr-copywriting`\n"
+          }
+        ],
+        "suggestedPrompts": [
+          "Trace the root cause of this failing test, add a regression test with zr-tdd, and verify the fix",
+          "Review this git diff with zr-code-review and check for OWASP, mobile, and secret-leak risks",
+          "Audit and refine this landing page with zr-ui-polish, validate its SVG icons with zr-svg-polish, and tighten the README with zr-copywriting"
+        ]
+      }
+    }
+  }
+}

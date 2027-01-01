@@ -1,0 +1,17 @@
+{
+  "name": "craft-anything",
+  "displayName": "ZR Craft Anything",
+  "version": "0.7.0-zr",
+  "description": "346 native ARM64 Rust MCP tools (upstream Craft Anything v0.7.0 + craft-zr-plus) for static software inspection, binary and firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro-to-ELF), clean-room rebuilding, stateful RL HAR mock servers, and Android ARM64 Ghidra 12.1.4.",
+  "author": {
+    "name": "zamallrock"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Triage and inspect this ELF binary, Android APK, or Electron bundle and explain its architecture with evidence",
+    "Convert this .dol, ESP32, or UF2 firmware image to standard ELF in Rust and decompile its core functions",
+    "Build a deterministic RL mock API environment from my .har capture and start the Rust evaluation server"
+  ],
+  "homepage": "https://github.com/zamallrock/antigravity-android-zr-plugins",
+  "repository": "https://github.com/zamallrock/antigravity-android-zr-plugins"
+}

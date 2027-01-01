@@ -1,0 +1,17 @@
+{
+  "name": "zr-prime",
+  "displayName": "ZR Prime",
+  "version": "1.1.0-zr",
+  "description": "Standalone engineering rules and 13 zr-* skills for Antigravity Desktop (macOS, Linux, Windows) and Antigravity ZR (Android): Rust, TypeScript, UI polish, SVG icons and logos, debugging, TDD, E2E testing, code review, security audits, secret scanning, mobile security, Git workflows, and human copywriting.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Trace the root cause of this failing test, add a regression test with zr-tdd, and verify the fix",
+    "Review this git diff with zr-code-review and check for OWASP, mobile, and secret-leak risks",
+    "Audit and refine this landing page with zr-ui-polish, validate its SVG icons with zr-svg-polish, and tighten the README with zr-copywriting"
+  ],
+  "author": {
+    "name": "zamallrock"
+  },
+  "homepage": "https://github.com/zamallrock/zr-prime",
+  "repository": "https://github.com/zamallrock/zr-prime"
+}
