@@ -58,6 +58,8 @@ These four rules stay active whenever ZR Prime is enabled:
 3. Run fresh verification commands after the final edit and report the real output and exit code before saying anything is done.
 4. Keep user-facing UI readable and accessible (WCAG AA contrast, `>= 44x44px` tap targets, zero horizontal overflow across mobile and desktop, working keyboard focus). Apply `zr-ui-polish` for layout and UI refinement, `zr-svg-polish` for custom SVG icons and logos, and `zr-copywriting` for READMEs, landing pages, GitHub replies, and public posts.
 
+Severity stays calibrated: `[blocking]` and `Request Changes` apply only to reproducible functional bugs/regressions, exploitable security flaws or tracked secret leaks, and broken builds/tests/release integrity. Theoretical hardening, rare edge cases, and style notes stay `[advisory]` or `[nit]`, and reviews avoid over-hardening filters or allowlists in ways that break real user workflows.
+
 ## Workflow order and skills (13)
 
 The Antigravity UI lists skill folders alphabetically. In daily work, follow this seven-stage order from implementation through release:
@@ -79,7 +81,7 @@ The Antigravity UI lists skill folders alphabetically. In daily work, follow thi
 | 3 | `zr-debugging` | Four-phase root-cause debugging across Rust, Node/TypeScript, Python, and shell on Desktop and Android Bionic, with a five-field root-cause report |
 | 4 | `zr-tdd` | RED-GREEN-REFACTOR loop, anti-rationalization checks, and fresh command-output verification before claiming work passes |
 | 4 | `zr-e2e-testing` | Critical user journeys, locator priority (`getByRole`, `getByLabel`, `getByTestId`), deterministic waits without fixed sleeps, mobile/desktop overflow checks, and headless Desktop/Android execution |
-| 5 | `zr-code-review` | Four-pass PR and git diff review with `[blocking]`, `[important]`, `[nit]`, and `[question]` severity labels and a clear verdict |
+| 5 | `zr-code-review` | Four-pass PR and git diff review with `[blocking]`, `[advisory]`, `[nit]`, and `[question]` severity labels (`[blocking]` reserved for reproducible bugs, exploitable security/secret leaks, and build/test/release-integrity failures) and a clear verdict |
 | 5 | `zr-security-audit` | Trust-boundary mapping, STRIDE threat modeling, OWASP checks (IDOR, injection, path traversal with `realpath`, SSRF, crypto), and CI/CD hardening |
 | 5 | `zr-secrets-guard` | Zero-Docker secret scanning (including `--staged` blob checks via `git show`), `0700`/`0600` and Windows ACL hygiene, CI secret backends, and leak rotation steps |
 | 5 | `zr-mobile-security` | OWASP MASVS hardening for Android Manifest/IPC, WebView settings, Keystore/Keychain storage, App Links, OAuth PKCE, and APK checks |

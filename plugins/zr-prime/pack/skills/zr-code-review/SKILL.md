@@ -37,6 +37,7 @@ Review code changes systematically so real bugs, edge-case regressions, security
    - Security quick-check: parameterized SQL, no shell interpolation, canonical path checks, authz on state changes, no hardcoded secrets. Escalate full findings to `zr-security-audit`, `zr-secrets-guard`, or `zr-mobile-security`.
    - Performance: N+1 queries, unbounded loops/allocations, blocking I/O in async paths, unnecessary clones/re-renders.
    - Maintainability: skip formatting bikeshedding already enforced by linters; flag misleading names, duplicated business logic, or dead code.
+   - Anti-over-hardening: before requesting a stricter filter, parser, or allowlist, verify it will not break real user workflows (such as regional auth/SSO redirects, 2FA sub-frames, or valid query characters), and do not ask to refactor stable passing code for theoretical hardening or style preference.
 
 4. **Pass 4: Test Quality and Evidence**
    - Confirm tests assert observable behavior rather than private implementation details.
@@ -47,9 +48,9 @@ Review code changes systematically so real bugs, edge-case regressions, security
 
 Tag every finding with exactly one bracketed label:
 
-- `[blocking]` Must fix before merge (bug, crash, data loss, security flaw, broken contract, missing critical regression test).
-- `[important]` Should fix now or track explicitly before release (edge-case gap, performance issue, poor error handling, missing edge-case test).
-- `[nit]` Optional clarity or naming improvement; does not block merge.
+- `[blocking]` Must fix before merge (`Request Changes`), strictly limited to three verifiable categories: (1) reproducible functional bug, crash, data loss, or broken contract/regression; (2) exploitable security vulnerability with a concrete exploit path, or real secret/credential in tracked files or history; (3) failing build, failing test/CI check, missing regression test for a confirmed bugfix, or broken release/artifact integrity (signatures, checksums, packaging).
+- `[advisory]` Non-blocking improvement worth applying or tracking at the author's discretion (defensive hardening without an exploit path, rare theoretical edge cases, performance tweaks, minor parity gaps, error-message clarity). Never triggers `Request Changes`.
+- `[nit]` Optional naming, formatting, or prose polish; never blocks merge.
 - `[question]` Clarification needed on intent, assumptions, or tradeoff.
 
 ## Required Output Format
@@ -63,8 +64,8 @@ One to three sentences stating what the change does and the overall risk.
 ### [blocking]
 - `file:line`: Defect description, failure/exploit impact, and concrete fix.
 
-### [important]
-- `file:line`: Issue description, impact, and suggested fix.
+### [advisory]
+- `file:line`: Non-blocking suggestion, rationale, and optional fix.
 
 ### [nit]
 - `file:line`: Brief optional suggestion.
@@ -84,6 +85,7 @@ Omit empty severity subsections only when there are zero findings in that tier, 
 ## Safety
 
 - Do not approve a diff with unresolved `[blocking]` defects or unverified claims about passing checks.
+- Never return `Request Changes` when `[blocking]` is empty ("None found."); return `Approve` (or `Comment` only when an unresolved `[question]` prevents sign-off).
 - Focus feedback on code behavior, evidence, and concrete fixes rather than personal criticism.
 
 ## Resources

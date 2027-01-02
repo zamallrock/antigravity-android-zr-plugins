@@ -58,6 +58,8 @@ Keempat aturan ini aktif selama ZR Prime dinyalakan:
 3. Jalankan ulang perintah verifikasi setelah edit terakhir, lalu laporkan output asli dan exit code-nya sebelum menyatakan pekerjaan selesai.
 4. Jaga UI agar terbaca dan aksesibel (kontras WCAG AA, area sentuh `>= 44x44px`, tanpa overflow horizontal di mobile maupun desktop, fokus keyboard berfungsi). Pakai `zr-ui-polish` untuk merapikan layout dan UI, `zr-svg-polish` untuk ikon dan logo SVG orisinal, serta `zr-copywriting` untuk README, landing page, balasan GitHub, dan postingan publik.
 
+Kalibrasi severity tetap terukur: `[blocking]` dan `Request Changes` hanya untuk bug fungsional/regresi yang dapat direproduksi, celah keamanan yang bisa dieksploitasi atau kebocoran secret di file tracked, serta kegagalan build/tes/integritas rilis. Hardening teoritis, edge case langka, dan catatan gaya cukup berlabel `[advisory]` atau `[nit]` tanpa over-hardening yang berisiko memutus alur pengguna nyata.
+
 ## Urutan alur kerja dan 13 skill
 
 Antigravity menampilkan folder skill secara alfabetis. Untuk pemakaian sehari-hari, urutannya mengikuti tujuh tahap ini:
@@ -79,7 +81,7 @@ Antigravity menampilkan folder skill secara alfabetis. Untuk pemakaian sehari-ha
 | 3 | `zr-debugging` | Debugging akar masalah empat tahap di Rust, Node/TypeScript, Python, dan shell (Desktop serta Android Bionic) lengkap dengan format laporan lima bagian |
 | 4 | `zr-tdd` | Siklus RED-GREEN-REFACTOR, pencegahan jalan pintas, dan verifikasi ulang output perintah terbaru sebelum menyatakan lulus |
 | 4 | `zr-e2e-testing` | Alur pengguna utama, urutan locator (`getByRole`, `getByLabel`, `getByTestId`), wait deterministik tanpa sleep statis, cek overflow mobile/desktop, dan eksekusi headless |
-| 5 | `zr-code-review` | Review PR dan git diff empat tahap dengan label `[blocking]`, `[important]`, `[nit]`, dan `[question]` beserta verdict jelas |
+| 5 | `zr-code-review` | Review PR dan git diff empat tahap dengan label `[blocking]`, `[advisory]`, `[nit]`, dan `[question]` (`[blocking]` khusus bug terverifikasi, celah keamanan/secret tracked, dan kegagalan build/tes/integritas rilis) beserta verdict jelas |
 | 5 | `zr-security-audit` | Pemetaan trust boundary, threat model STRIDE, cek OWASP (IDOR, injection, path traversal dengan `realpath`, SSRF, kripto), dan pengamanan CI/CD |
 | 5 | `zr-secrets-guard` | Pemindaian secret tanpa Docker (termasuk mode `--staged` lewat `git show`), izin `0700`/`0600` dan ACL Windows, backend secret CI, serta rotasi saat bocor |
 | 5 | `zr-mobile-security` | Hardening OWASP MASVS untuk Android Manifest/IPC, WebView, Keystore/Keychain, App Links, OAuth PKCE, dan cek APK |

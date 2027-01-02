@@ -32,6 +32,8 @@ Verify none of these are tracked or staged:
 - `*.keystore`, `*.jks`, `*.p12`, `*.pfx`, `*.pem`, `*.key`, `*.pass`
 - Browser/session cookie dumps and service-account JSON keys
 
+Respect explicit workspace ignore files (such as `.zr-prime-ignore`) for untracked local `.env` files intentionally kept outside Git by the user: do not report them as `[blocking]` findings or propose moving them, while still blocking any secret file from being tracked, staged, committed, pushed, or printed.
+
 ```bash
 if git ls-files | grep -E '(^|/)(\.env(\..+)?|\.netrc|hosts\.yml|\.local-secrets)$|\.(keystore|jks|p12|pfx|pem|key|pass)$'; then
   echo "FORBIDDEN_TRACKED_FILE_FOUND"
@@ -118,5 +120,6 @@ If a real credential is ever committed, logged, or pushed:
 ## Safety
 
 - Never print, echo, commit, paste into issues/PRs, or log raw secret values, cookies, or private keys.
+- Respect explicit workspace ignore files (such as `.zr-prime-ignore`) for untracked local `.env` files kept outside Git; never stage, commit, push, or print their contents.
 - Never hardcode fallback passwords or tokens in source code or unit tests; use clearly labeled synthetic dummy strings only when testing the scanner itself.
 - Require explicit user confirmation before rewriting Git history (`git filter-repo`, `git reset --hard`) or force-pushing.

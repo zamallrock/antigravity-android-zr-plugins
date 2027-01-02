@@ -144,7 +144,7 @@ For each file:
 3. Make clear decision:
    - [GOOD] Approve
    - Comment (minor suggestions)
-   - Request Changes (must address)
+   - Request Changes (only when at least one `[blocking]` finding exists)
 4. Offer to pair if complex
 ```
 
@@ -216,9 +216,9 @@ Instead of stating problems, ask questions to encourage thinking:
 ```markdown
 Use labels to indicate priority:
 
-[blocking] - Must fix before merge
-[important] - Should fix, discuss if disagree
-[nit] - Nice to have, not blocking
+[blocking] - Must fix before merge (strictly: functional bug/crash/regression, exploitable security flaw or tracked secret leak, build/test/release-integrity failure)
+[advisory] - Defensive hardening, theoretical edge cases, or minor parity; non-blocking
+[nit] - Optional clarity or style polish; non-blocking
 [question] - Clarification needed on intent or tradeoff
 
 Example:
@@ -492,6 +492,7 @@ When author disagrees with your feedback:
 ## Common Pitfalls
 
 - **Perfectionism**: Blocking PRs for minor style preferences
+- **Severity Inflation / Over-Hardening**: Marking theoretical hardening or style preferences as `[blocking]` or adding brittle restrictions that break real user flows
 - **Scope Creep**: "While you're at it, can you also..."
 - **Inconsistency**: Different standards for different people
 - **Delayed Reviews**: Letting PRs sit for days
@@ -512,8 +513,8 @@ When author disagrees with your feedback:
 ### [blocking]
 - `file:line`: [Defect, impact, and concrete fix] (or "None found.")
 
-### [important]
-- `file:line`: [Issue, impact, and suggested fix]
+### [advisory]
+- `file:line`: [Non-blocking suggestion, rationale, and optional fix]
 
 ### [nit]
 - `file:line`: [Optional clarity improvement]

@@ -50,7 +50,8 @@ webView.settings.apply {
 }
 ```
 
-- Override `shouldOverrideUrlLoading` (and `WKNavigationDelegate` on iOS) with an explicit `https` scheme check and exact host allowlist (`uri.host in allowedHosts`, never `url.contains("example.com")`).
+- For **app-owned fixed-origin WebViews**, override `shouldOverrideUrlLoading` (and `WKNavigationDelegate` on iOS) with an explicit `https` scheme check and exact host allowlist (`uri.host in allowedHosts`, never `url.contains("example.com")`).
+- For **general auth/SSO or multi-region login WebViews** (where providers redirect across regional domains such as `accounts.google.co.id`, IdP/2FA/CAPTCHA hosts, or `about:blank`/`about:srcdoc` sub-frames), avoid brittle `.com`-only allowlists that silently break sign-in. Enforce `https` on main-frame navigations, reject `userInfo@`, loopback/private/IP literals, and local hostnames, parse hosts safely without rejecting valid query characters, and log redacted rejections.
 - Never expose `@JavascriptInterface` (Android) or `WKScriptMessageHandler` (iOS) to arbitrary third-party or HTTP pages; validate message schemas and origin inside every bridge method.
 - Never run third-party OAuth sign-in inside an embedded WebView; use Custom Tabs (`androidx.browser`) / `ASWebAuthenticationSession` with PKCE.
 - Clear cookies, cache, and form data on logout.
@@ -91,4 +92,5 @@ stat -c '%a %n' <secret-dir> <secret-file>
 ## Safety
 
 - Do not disable TLS verification, weaken sandbox permissions, or ship `debuggable="true"` even temporarily in release branches.
+- Avoid over-hardening working mobile flows: treat theoretical hardening ideas without a concrete exploit path as non-blocking `[advisory]` notes rather than breaking verified user journeys.
 - Test deep links, WebViews, and APK signing using isolated debug/staging accounts and test keystores kept outside Git.

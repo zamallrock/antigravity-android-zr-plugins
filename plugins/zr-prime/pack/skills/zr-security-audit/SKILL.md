@@ -88,6 +88,12 @@ Report each confirmed finding with:
 
 Note residual risks and checks that could not be run in the current environment.
 
+### Severity Calibration and Anti-Over-Hardening
+
+- Rank findings as `Critical` or `High` (`[blocking]`) only when backed by a concrete, reproducible exploit scenario or a confirmed secret leak in tracked files or release artifacts.
+- Rank defense-in-depth suggestions, theoretical gaps without an exploit path, and minor hygiene items as `Low` / `[advisory]` (non-blocking).
+- Verify every recommended network, parser, or auth restriction against real user workflows (regional SSO/auth domains, 2FA/CAPTCHA sub-frames, valid query characters) so hardening never breaks production sign-in or core features.
+
 ## Safety
 
 - Audit only authorized local code, repos, and test environments; do not run intrusive tests against production without written approval.
