@@ -493,7 +493,7 @@ When author disagrees with your feedback:
 
 - **Perfectionism**: Blocking PRs for minor style preferences
 - **Severity Inflation / Over-Hardening**: Marking theoretical hardening or style preferences as `[blocking]` or adding brittle restrictions that break real user flows
-- **Scope Creep**: "While you're at it, can you also..."
+- **Scope Creep / Unrequested Refactors**: Asking to refactor stable out-of-scope code ("While you're at it, can you also...") or modifying working files unrelated to the task
 - **Inconsistency**: Different standards for different people
 - **Delayed Reviews**: Letting PRs sit for days
 - **Ghosting**: Requesting changes then disappearing

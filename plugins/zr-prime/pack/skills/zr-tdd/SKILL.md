@@ -19,6 +19,7 @@ Write one failing test first, implement the minimal passing code, refactor while
 - Investigating an unknown bug before the root cause is identified (use `zr-debugging` first)
 - Writing browser or multi-page user-journey end-to-end suites (use `zr-e2e-testing`)
 - Making pure prose or documentation edits with no executable code or validation scripts (use `zr-copywriting`)
+- Making trivial 1-to-5 line config, metadata, version-sync, or obvious single-site fixes where a direct targeted check or smoke command already proves correctness
 - Running read-only questions or one-line inspections with no edits
 
 ## Four-Step Loop
@@ -32,12 +33,12 @@ Write one failing test first, implement the minimal passing code, refactor while
 ### 2. GREEN: Write the Minimal Code to Pass
 
 - Write only enough code to make the failing test pass and satisfy the stated requirement.
-- Avoid speculative options, extra abstractions, or unrelated edits.
+- Avoid speculative options, extra abstractions, or unrelated edits (strict Scope Lock: never modify or reformat stable working code outside the task).
 - Re-run the targeted test and verify exit code `0`.
 
 ### 3. REFACTOR: Clean Up While Green
 
-- Remove duplication, clarify naming, and simplify branching only after tests pass.
+- Remove duplication, clarify naming, and simplify branching only inside touched code after tests pass; do not refactor untouched stable modules.
 - Preserve behavior strictly; re-run the relevant test suite after every refactor edit.
 
 ### 4. VERIFY: Fresh Evidence Gate
@@ -61,8 +62,8 @@ Write one failing test first, implement the minimal passing code, refactor while
 
 | Shortcut to reject | Required action |
 | --- | --- |
-| "Change is too small to test" | Write one focused assertion; small changes still regress silently |
-| "I will write tests after implementing" | Stop and write the failing test first so failure behavior is actually proven |
+| "Logic fix is too small to test" | Add one focused test or targeted repro assertion for executable behavior changes (docs, metadata, and trivial config edits only need a direct parse/smoke check) |
+| "I will write tests after implementing" | For new business logic and non-trivial bugfixes, write the failing test first so failure behavior is actually proven |
 | "Tests passed before my final cleanup" | Re-run fresh after the final edit before reporting green |
 | "Looks green because it did not crash" | Assert exact expected values, error paths, and edge cases |
 

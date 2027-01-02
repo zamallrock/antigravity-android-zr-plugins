@@ -1,7 +1,7 @@
 {
   "name": "zr-prime",
   "displayName": "ZR Prime",
-  "version": "1.1.1-zr",
+  "version": "1.1.2-zr",
   "description": "Standalone engineering rules and 13 zr-* skills for Antigravity Desktop (macOS, Linux, Windows) and Antigravity ZR (Android): Rust, TypeScript, UI polish, SVG icons and logos, debugging, TDD, E2E testing, code review, security audits, secret scanning, mobile security, Git workflows, and human copywriting.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -25,7 +25,7 @@ Review code changes systematically so real bugs, edge-case regressions, security
 
 1. **Pass 1: Context and Scope**
    - Read the PR description, linked requirement/issue, and test/CI status.
-   - Check diff scope: flag unrelated refactors or oversized diffs (>400 lines) that hide risk.
+   - Check diff scope and Scope Lock: flag unrelated refactors, unrequested edits to stable working code, or oversized diffs (>400 lines) that hide risk (tag as `[blocking]` if unrequested edits alter locked behavior or risk regressions; `[advisory]` for harmless drift).
    - Confirm files live in the expected directories with no leftover debug files or scratch artifacts.
 
 2. **Pass 2: Correctness and Edge Cases**

@@ -61,7 +61,7 @@ Build memory-safe, predictable Rust code that compiles cleanly across Desktop (m
 
 ## Verification Ladder
 
-Run these commands fresh after the final edit (adapt `--workspace` or `--crate` as needed):
+During rapid local iteration (especially on constrained Android ARM64 devices), run targeted `cargo check` and `cargo test <test_name>`. Run the full ladder fresh before committing core changes or cutting a release:
 
 ```bash
 cargo fmt --check
@@ -81,5 +81,6 @@ Report the exact exit code and pass/fail test count observed. If a crate has no 
 ## Safety
 
 - Do not disable Clippy lints globally (`#![allow(clippy::all)]`) to hide defects; narrow `#[allow(...)]` to the single item with a brief reason.
+- Respect Scope Lock: avoid refactoring, renaming, or reformatting working modules outside the requested task.
 - Never hardcode API keys, tokens, or TLS private keys in Rust source or `build.rs`.
 - Keep test artifacts and temporary files in `std::env::temp_dir()` (or `tempfile::TempDir`), never inside user config directories or shared storage.

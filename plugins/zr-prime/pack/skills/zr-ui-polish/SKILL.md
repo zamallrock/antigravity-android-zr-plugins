@@ -22,7 +22,7 @@ Refine user-facing layouts so hierarchy, contrast, spacing, and mobile ergonomic
 
 ## Core Principles
 
-1. **Inspect the rendered UI first:** render real desktop (`1280px`) and mobile (`360px` to `390px`) previews whenever a browser or headless Chromium renderer is available. Source markup alone hides clipping, baseline drift, and contrast problems.
+1. **Inspect the rendered UI proportionally:** render desktop (`1280px`) and mobile (`360px` to `390px`) previews for **Full Pass** redesigns, new pages/components, or layout geometry changes when Chromium/browser tooling is available. For minor **Surgical Polish** tweaks (copy, colors, single-token fixes) or constrained Android/mobile shells, run fast static checks (WCAG contrast script, CSS/HTML validation) instead of spawning headless Chromium unnecessarily.
 2. **Three-tier triage before editing:**
    - **Full Pass:** widespread container clutter, broken hierarchy, contrast failures, or mobile overflow. Run all 7 ordered passes below.
    - **Surgical Polish:** solid base layout with localized defects. Fix only the audited findings and preserve the existing palette, typography, and structure.
@@ -34,7 +34,7 @@ Refine user-facing layouts so hierarchy, contrast, spacing, and mobile ergonomic
    - Primary focal point per viewport
    - Explicit untouched boundary (components, brand colors, and behavior preserved)
    Pause for user confirmation on heavy rewrites unless the user already asked for direct execution.
-4. **Preserve working behavior:** never break JS event handlers, form `name` attributes, ARIA roles, routes, data bindings, or locked brand tokens while refining visuals.
+4. **Preserve working behavior and scope:** never break JS event handlers, form `name` attributes, ARIA roles, routes, data bindings, or locked brand tokens, and never refactor unrelated screens or stable sections outside the audited target.
 5. **Accessibility and mobile floor:** enforce WCAG AA contrast (`>= 4.5:1` for normal text, `>= 3:1` for large text and interactive control borders or icons), `>= 44x44px` touch targets on mobile, `scrollWidth <= clientWidth` at `360px`, `390px`, and `1280px`, clear `:focus-visible` outlines, and `prefers-reduced-motion` support.
 
 ## Ordered 7-Pass Polish Sequence
@@ -51,6 +51,8 @@ Apply changes in this exact order so later tweaks do not undo earlier layout fix
 
 ## Visual Verification Gate
 
+Match verification weight to change scope: run full desktop/mobile Chromium captures for Full Pass redesigns or layout/responsive changes; for minor Surgical Polish tweaks (especially on Android/mobile), static WCAG contrast + HTML/CSS checks suffice.
+
 After editing, verify rendered output before reporting completion:
 
 - **Desktop preview:** capture at `1280x900` (inspect spacing, focal hierarchy, line lengths, alignment).
@@ -60,7 +62,7 @@ After editing, verify rendered output before reporting completion:
 
 ## Completion Checklist
 
-- [ ] Rendered desktop and mobile previews were inspected (before and after when redesigning)
+- [ ] Verification matches scope (rendered desktop/mobile previews for Full Pass or layout changes; WCAG contrast and static checks for minor Surgical Polish)
 - [ ] Triage level (Full Pass, Surgical Polish, or Keep As-Is) matches actual defect severity
 - [ ] Working handlers, ARIA semantics, routes, and locked brand tokens remained intact
 - [ ] Spacing follows a consistent `4px` scale without redundant nested cards

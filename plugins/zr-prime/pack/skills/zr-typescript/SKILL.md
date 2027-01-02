@@ -38,7 +38,7 @@ Enable these flags in `tsconfig.json` whenever starting a project or tightening 
 }
 ```
 
-When migrating a legacy repository incrementally, turn on new strict flags per package or override file rather than adding global suppressions.
+Apply the full strict baseline to new packages or opted-in modules. On existing repositories, adopt strict flags incrementally per package or override file and never enable disruptive flags (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`) globally or rewrite working legacy files outside the requested task.
 
 ## Engineering Rules
 

@@ -53,12 +53,12 @@ If copying manually on Android, place the folder at `$HOME/.gemini/config/plugin
 
 These four rules stay active whenever ZR Prime is enabled:
 
-1. Read affected files, callers, types, and tests before editing two or more files or changing core behavior, then write a short ordered plan.
+1. **Scope lock and proportional planning:** never touch or refactor working code outside the request; read affected files and write a short ordered plan before complex multi-file or core behavior changes, skipping ceremonial planning for trivial 1-to-3 file edits.
 2. Reproduce a bug or failing test and trace its root cause before editing code. Stop and rethink assumptions after two failed fix attempts.
-3. Run fresh verification commands after the final edit and report the real output and exit code before saying anything is done.
-4. Keep user-facing UI readable and accessible (WCAG AA contrast, `>= 44x44px` tap targets, zero horizontal overflow across mobile and desktop, working keyboard focus). Apply `zr-ui-polish` for layout and UI refinement, `zr-svg-polish` for custom SVG icons and logos, and `zr-copywriting` for READMEs, landing pages, GitHub replies, and public posts.
+3. Run fresh verification commands after the final edit and report the real output and exit code before saying anything is done, matching depth to risk (targeted checks for small edits; full build, test, and E2E suites before releases or core changes).
+4. Keep user-facing UI readable and accessible (WCAG AA contrast, `>= 44x44px` tap targets, zero horizontal overflow across mobile and desktop, working keyboard focus). Use full `zr-ui-polish`, `zr-svg-polish`, and `zr-copywriting` passes for substantive changes, and lightweight contrast, XML, or 5-point prose checks for minor tweaks.
 
-Severity stays calibrated: `[blocking]` and `Request Changes` apply only to reproducible functional bugs/regressions, exploitable security flaws or tracked secret leaks, and broken builds/tests/release integrity. Theoretical hardening, rare edge cases, and style notes stay `[advisory]` or `[nit]`, and reviews avoid over-hardening filters or allowlists in ways that break real user workflows.
+Severity and scope stay calibrated: `[blocking]` and `Request Changes` apply only to reproducible functional bugs/regressions, exploitable security flaws or tracked secret leaks, and broken builds/tests/release integrity. Theoretical hardening, rare edge cases, and style notes stay `[advisory]` or `[nit]`, and reviews avoid over-hardening filters or unrequested refactors on stable code.
 
 ## Workflow order and skills (13)
 

@@ -53,12 +53,12 @@ Kalau ingin menyalin manual di Android, taruh folder di `$HOME/.gemini/config/pl
 
 Keempat aturan ini aktif selama ZR Prime dinyalakan:
 
-1. Baca file terdampak, caller-nya, definisi tipe, dan tes yang ada sebelum mengubah dua file atau lebih maupun perilaku inti, lalu tulis rencana singkat berurutan.
+1. **Scope lock dan rencana proporsional:** jangan ubah atau refactor kode yang sudah berjalan normal di luar permintaan; baca file terdampak dan tulis rencana singkat berurutan sebelum mengubah logika inti atau banyak file, tanpa rencana berlebihan untuk edit ringan 1 sampai 3 file.
 2. Reproduksi bug atau tes yang gagal dan lacak akar masalahnya dulu sebelum menulis patch. Berhenti dan tinjau ulang asumsi kalau dua percobaan perbaikan gagal.
-3. Jalankan ulang perintah verifikasi setelah edit terakhir, lalu laporkan output asli dan exit code-nya sebelum menyatakan pekerjaan selesai.
-4. Jaga UI agar terbaca dan aksesibel (kontras WCAG AA, area sentuh `>= 44x44px`, tanpa overflow horizontal di mobile maupun desktop, fokus keyboard berfungsi). Pakai `zr-ui-polish` untuk merapikan layout dan UI, `zr-svg-polish` untuk ikon dan logo SVG orisinal, serta `zr-copywriting` untuk README, landing page, balasan GitHub, dan postingan publik.
+3. Jalankan ulang perintah verifikasi setelah edit terakhir, lalu laporkan output asli dan exit code-nya sesuai tingkat risiko (cek terarah untuk edit kecil; build, tes, dan E2E penuh sebelum rilis atau perubahan inti).
+4. Jaga UI agar terbaca dan aksesibel (kontras WCAG AA, area sentuh `>= 44x44px`, tanpa overflow horizontal di mobile maupun desktop, fokus keyboard berfungsi). Pakai alur penuh `zr-ui-polish`, `zr-svg-polish`, dan `zr-copywriting` untuk perubahan besar, dan cek cepat (kontras, XML, atau 5 poin prosa) untuk revisi ringan.
 
-Kalibrasi severity tetap terukur: `[blocking]` dan `Request Changes` hanya untuk bug fungsional/regresi yang dapat direproduksi, celah keamanan yang bisa dieksploitasi atau kebocoran secret di file tracked, serta kegagalan build/tes/integritas rilis. Hardening teoritis, edge case langka, dan catatan gaya cukup berlabel `[advisory]` atau `[nit]` tanpa over-hardening yang berisiko memutus alur pengguna nyata.
+Kalibrasi severity dan cakupan tetap terukur: `[blocking]` dan `Request Changes` hanya untuk bug fungsional/regresi yang dapat direproduksi, celah keamanan yang bisa dieksploitasi atau kebocoran secret di file tracked, serta kegagalan build/tes/integritas rilis. Hardening teoritis, edge case langka, dan catatan gaya cukup berlabel `[advisory]` atau `[nit]` tanpa over-hardening atau permintaan refactor pada kode stabil di luar cakupan.
 
 ## Urutan alur kerja dan 13 skill
 

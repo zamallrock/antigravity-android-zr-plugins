@@ -76,8 +76,11 @@ webView.settings.apply {
 Run these checks against source and built Android artifacts when tools are present:
 
 ```bash
-# Static check for common Android/WebView footguns (grep exit 1 = clean, exit 0 = findings found)
-grep -rnE 'debuggable="true"|allowBackup="true"|usesCleartextTraffic="true"|exported="true"|javaScriptEnabled\s*=\s*true|allowFileAccess\s*=\s*true|allowContentAccess\s*=\s*true|allowFileAccessFromFileURLs\s*=\s*true|allowUniversalAccessFromFileURLs\s*=\s*true|MIXED_CONTENT_ALWAYS_ALLOW|JavascriptInterface|TrustManager|HostnameVerifier' .
+# High-signal Android/WebView defects (grep exit 1 = clean; verify any hit directly)
+grep -rnE 'debuggable="true"|allowBackup="true"|usesCleartextTraffic="true"|allowFileAccessFromFileURLs\s*=\s*true|allowUniversalAccessFromFileURLs\s*=\s*true|MIXED_CONTENT_ALWAYS_ALLOW|TrustManager|HostnameVerifier' .
+
+# Context-dependent flags (legitimate in WebView apps or launcher/intent components; review origin/caller guards instead of flagging blindly)
+grep -rnE 'exported="true"|javaScriptEnabled\s*=\s*true|JavascriptInterface|allowFileAccess\s*=\s*true|allowContentAccess\s*=\s*true' .
 
 # Verify APK signature and certificate chain (Android build output)
 apksigner verify --verbose --print-certs app-release.apk

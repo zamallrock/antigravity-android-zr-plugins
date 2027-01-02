@@ -24,8 +24,8 @@ Write clear, specific, human-sounding prose backed by real evidence. Use this sk
 - Two rules apply to everything below:
   - **Never invent facts** (R-17, R-36, R-38). A rewrite adds no fact, name, number, date, quote, or citation that is not in the source text or supplied by the user. Specificity comes from the source or the user, not from the rewrite. If a sentence needs real detail to work, ask for it or write the plain version without it.
   - **Do not over-sterilize.** Avoiding AI patterns is half the job. Copy with no voice is as obviously machine-made as copy full of AI tells (R-37). When a user supplies a voice, keep it.
-- Load `resources/pattern-catalog.md` to scan all 53 patterns (Tone & Voice: 21, Rhythm & Structure: 15, Honesty & Evidence: 4, Hygiene & Markdown: 13) before finalizing longer copy.
-- Run the "Draft, audit, final" loop and every line in the "Copywriting Skill Checklist" before delivering prose.
+- **Fast Path (Short replies, PR/release notes, minor 1-to-5 line README edits):** skip loading `resources/pattern-catalog.md` and run a quick 5-point check: (1) real verified facts only, (2) natural concise voice without chatbot filler, (3) zero em dashes (`R-02`) and zero marketing buzzwords (`R-16`), (4) specific action wording, and (5) leave untouched surrounding sections intact.
+- **Full Pass (Landing pages, launch posts, full READMEs, public announcements):** load `resources/pattern-catalog.md` to scan all 53 patterns (Tone & Voice: 21, Rhythm & Structure: 15, Honesty & Evidence: 4, Hygiene & Markdown: 13) and run the "Draft, audit, final" loop and "Copywriting Skill Checklist" before finalizing.
 
 ## Core Copywriting Rules (Standalone)
 

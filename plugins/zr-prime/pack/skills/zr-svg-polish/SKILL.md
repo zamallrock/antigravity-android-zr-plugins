@@ -57,6 +57,8 @@ Run the pure Python 3 stdlib validator in `resources/svg-craft-playbook.md` befo
 
 ### 6. Multi-Size Light and Dark Visual Inspection
 
+Run full Chromium contact-sheet rendering when authoring new logos, new icon sets, or major path/geometry changes. For minor attribute, `<defs>` ID, metadata, or color fixes on an already-verified SVG (especially on Android/mobile), the fast Python XML/security validator (`0` errors) plus diff review is sufficient.
+
 Generate a contact sheet with the playbook's Python snippet and render it via headless Chromium (`--headless --no-sandbox --disable-gpu --disable-dev-shm-usage`). Inspect the rendered PNG directly:
 
 - UI icons: `16px`, `24px`, `32px`, `48px` on `#FFFFFF`, `#F4F5F7`, `#0E0F16`, and `#181B28`
@@ -72,7 +74,7 @@ Confirm zero clipped edges, even visual weight across sibling icons, sharp small
 - [ ] All `<defs>` IDs are unique and prefixed to avoid inline DOM collisions
 - [ ] UI icons use `currentColor` and proper `aria-hidden` / `aria-label` / `<title>` semantics
 - [ ] Security validator reports 0 errors (no `<script>`, `on*`, `<foreignObject>`, unsafe URIs, or external loads)
-- [ ] Rendered light/dark multi-size contact sheet inspected visually with zero defects
+- [ ] Visual verification matches scope (light/dark contact sheet rendered for new assets or geometry changes; XML/security validator and diff review for minor tweaks)
 
 ## Safety
 
